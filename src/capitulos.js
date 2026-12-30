@@ -1,5 +1,6 @@
 // Capítulos 6 a 20 y las persecuciones del capítulo 2. Cada misión es una lista de pasos que se cumplen en orden.
 // Personajes, bandas, negocios y hechos son ficticios; los barrios y las vías sí existen.
+import {fijo} from './elenco.js';
 import {M,calleEn,enLinea,alt,piso,choca,prepara,adentro,INT} from './datos.js';
 import {TIPOS} from './vehiculos.js';
 import {ropa,ropaMoto} from './gente.js';
@@ -7,7 +8,7 @@ const {hypot,sin,cos,atan2,PI,min,max,random:az}=Math;
 const A='Andrés',N='Doña Nubia',Y='Yuli',R='Inspectora Rentería',K='El Mono',H='Don Hernán',KE='Kevin',F='La Flaca',C='Chucho',D='El Doctor',S='Samir',G='Sargento Duque',PA='Padre Emilio';
 export const CAPS2={6:'La deuda del Mono',7:'Dos ruedas',8:'Pintura fresca',9:'La inspectora sola',10:'Un señor muy elegante',11:'Kevin',12:'Radio Palmar',13:'Caña quemada',14:'El sapo',15:'La noche larga',16:'Yuli vuelve',17:'La grabación',18:'Sin aliados',19:'La recta',20:'La Palma'};
 const PL=[.40,.245,.165],PC=[.47,.30,.21],PN=[.13,.072,.048];
-export const CARA2={[F]:{tp:'flaca',c1:[.035,.036,.04],c2:[.045,.075,.16],c3:PC,tin:[.42,.10,.05],pat:3,id:.27,tat:1,zap:.03},[C]:{tp:'vecino',c1:[.05,.10,.26],c2:[.05,.06,.10],c3:PL,pelo:.7,pat:0,id:.61,barba:true},[D]:{tp:'vecino',c1:[.66,.65,.62],c2:[.66,.62,.54],c3:PC,pelo:.95,pat:6,id:.83,barba:false},[S]:{tp:'joven',c1:[.05,.24,.24],c4:[.55,.50,.35],c2:[.028,.03,.035],c3:PN,pelo:.1,pat:7,id:.15,corte:4,barba:true},[G]:{tp:'poli',c1:[.10,.13,.045],c2:[.055,.075,.03],c4:[.07,.095,.035],c3:PL,pelo:.3,pat:5,id:.4,zap:.7},[PA]:{tp:'senor',c1:[.03,.03,.035],c2:[.03,.03,.035],c3:PL,c4:[.12,.08,.05],pelo:.95,pat:0,id:.9}};
+export const CARA2={[F]:fijo(7,{c1:[.035,.036,.04],c2:[.055,.085,.16],tin:[.30,.055,.028],mo:1,id:.27}),[C]:fijo(3,{c1:[.05,.10,.26],c2:[.05,.06,.10],pat:0,zap:.8,gor:1.06,id:.61}),[D]:fijo(4,{c1:[.62,.61,.58],c2:[.60,.56,.48],pie:[1,.95,.92],pat:6,zap:.6,alt:1.03,id:.83}),[S]:fijo(1,{c1:[.05,.24,.24],c4:[.55,.50,.35],c2:[.028,.03,.035],pie:[.72,.66,.62],pat:7,tat:1,zap:.8,id:.15}),[G]:{tp:'poli',c1:[.10,.13,.045],c2:[.055,.075,.03],c4:[.07,.095,.035],c3:PL,pelo:.3,pat:5,id:.4,zap:.7},[PA]:fijo(4,{c1:[.03,.03,.035],c2:[.03,.03,.035],pie:[.64,.55,.50],pat:0,zap:.8,alt:.97,id:.9})};
 const LU={galeria:[338,276],factoria:[250,-208],estadio:[-640,-14],hospital:[206,-973],estacion:[-484,40],bosque:[1392,-20],bomberos:[-735,-396],terminal:[-92,-1060],unicentro:[-1157,-1390],trinidad:[500,150],catedral:[-20,62],parque:[60,10],llano:[-1800,60],variante:[1900,-2700],hacienda:[-2423,-88],norte:[1100,-4000],taller:[-470,340]};
 // Un sitio puede ser una coordenada, un lugar de la lista o el nombre de un barrio
 const sitio=p=>{if(Array.isArray(p))return p;if(LU[p])return LU[p];const b=M.barrios.find(b=>b.n===p);if(!b)throw new Error('Sitio desconocido: '+p);return [b.x,b.z]};

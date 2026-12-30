@@ -7,11 +7,12 @@ import {pesos} from './hud.js';
 import {inicial} from './iconos.js';
 import {viajes,servicio} from './viajes.js';
 import {DEF5,mazamorra} from './golpe.js';
+import {fijo} from './elenco.js';
 import {CAPS2,CARA2,DEF6,ladron,seguir,guion,pasos} from './capitulos.js';
 const L={galeria:[338,276],factoria:[250,-208],estadio:[-640,-14],hospital:[206,-973],estacion:[-484,40],bosque:[1392,-20],bomberos:[-735,-396],terminal:[-92,-1060],avion:[1560,95],casa:[578,100],unicentro:[-1157,-1390],trinidad:[500,150],catedral:[-20,62],parque:[60,10],llano:[-1800,60],variante:[1900,-2700]};
 export const CAPS={1:'El regreso',2:'La galería',3:'Los Rieles',4:'Cuentas claras',5:'El golpe',...CAPS2};const UL=Object.keys(CAPS).length;
 // Apariencia fija de los personajes de la historia
-const PL=[.40,.245,.165],PC=[.47,.30,.21],CARA={'Doña Nubia':{tp:'senora',c1:[.42,.10,.16],c2:[.16,.07,.12],c3:PL,pelo:.95,pat:3,id:.21},Yuli:{tp:'mujer',c1:[.62,.44,.10],c2:[.05,.08,.18],c3:PC,pelo:.3,pat:0,id:.52},'Inspectora Rentería':{tp:'chica',c1:[.07,.10,.17],c2:[.03,.03,.035],c3:PL,pelo:.1,pat:0,id:.68},'El Mono':{tp:'joven',c1:[.10,.22,.40],c2:[.24,.19,.13],c3:PC,pelo:.8,pat:1,id:.33,barba:true},'Don Hernán':{tp:'senor',c1:[.55,.53,.47],c2:[.09,.10,.14],c3:PL,c4:[.62,.52,.34],pelo:.95,pat:2,id:.77},Kevin:{tp:'gorra',c1:[.55,.42,.05],c2:[.045,.075,.16],c3:[.23,.125,.078],id:.44,pat:0},...CARA2};
+const PL=[.40,.245,.165],PC=[.47,.30,.21],CARA={'Doña Nubia':fijo(6,{c1:[.36,.09,.14],c2:[.16,.07,.12],pie:[.80,.74,.70],pelo:.95,tin:[.36,.35,.34],id:.21,gor:1.10,alt:.95}),Yuli:fijo(5,{c1:[.52,.36,.08],c2:[.055,.085,.16],mo:1,id:.52}),'Inspectora Rentería':fijo(7,{c1:[.07,.10,.17],c2:[.03,.03,.035],id:.68}),'El Mono':fijo(2,{c1:[.10,.22,.40],c2:[.24,.19,.13],pat:1,mo:1,tin:[.34,.21,.09],zap:.03,id:.33}),'Don Hernán':fijo(4,{c1:[.55,.53,.47],c2:[.09,.10,.14],c4:[.62,.52,.34],pat:6,zap:.6,id:.77}),Kevin:fijo(1,{c1:[.50,.36,.05],c2:[.045,.075,.16],mo:1,pat:3,zap:.03,id:.44}),...CARA2};
 // Deudores ficticios: el sitio es una calle comercial real, el negocio no existe
 const DEUDA=['la tienda de don Chepe','la peluquería Las Tijeras','el billar El Taco','la cacharrería El Baratillo','la miscelánea Lucerito','el asadero El Pollo Contento','la ferretería La Tuerca','la frutería La Piña','la zapatería El Tacón','la carnicería El Lomito','el taller El Rin','la cafetería Doña Berta'];
 const enCalle=(x,z,c=4)=>{const q=calleEn(x,z,c,1500);return q?{x:q.x,z:q.z,e:q.e,s:q.s}:{x,z}};
