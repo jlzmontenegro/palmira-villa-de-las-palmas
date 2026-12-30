@@ -3,7 +3,7 @@ const {sin,cos,PI,hypot}=Math;
 const B=[1,1,1],NG=[.025,.025,.028],GR=[.16,.16,.17],CR=[.62,.63,.65],PL=[.85,.62,.05],FA=[1,1,.95],RJ=[.8,.02,.02],AM=[.75,.28,.02];
 const b={W:.7,moto:1,masa:.35,r:.29,ej:.65};
 export const MOTOS={
-  moto:{...b,n:'Calle 125',L:1.95,vm:46,ac:9.6,pr:450000,d:'La que más se ve en la calle'},
+  moto:{...b,n:'Callejera 125',L:1.95,vm:46,ac:9.6,pr:450000,d:'La que más se ve en la calle'},
   ct:{...b,n:'Rendidora 100',L:1.93,vm:38,ac:7.8,masa:.32,pr:340000,d:'Gasta poquito y aguanta todo'},
   doble:{...b,n:'Trocha 150',L:2.02,vm:45,ac:10.4,r:.32,pr:640000,d:'Doble propósito: no le teme a la destapada'},
   maxi:{...b,n:'Maxi 155',L:1.95,vm:44,ac:10.8,masa:.4,r:.27,pr:820000,d:'Automática y cómoda'},
