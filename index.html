@@ -24,7 +24,7 @@
   <div id="tactil"><div id="palo"><i></i></div><div id="bots"><button data-k="KeyM">Mapa</button><button data-k="Escape">Menú</button><button data-k="KeyQ">Arma</button><button data-k="KeyX">Agachar</button><button data-k="KeyR">Recargar</button><button data-k="KeyE">Acción</button><button data-k="ShiftLeft">Correr</button><button data-k="KeyF">Subir</button><button data-k="Space">Saltar</button><button data-k="Fuego" class="f">Disparar</button></div></div>
 </div>
 <div id="tienda" hidden><h2></h2><p></p><ol></ol><button type="button" id="cierraTienda">Salir</button></div>
-<div id="capaMapa" hidden><canvas id="mapa"></canvas><p>Arrastra para mover · rueda para acercar · clic para poner destino · <kbd>M</kbd> cierra</p><button id="cierraMapa">Cerrar</button></div>
+<div id="capaMapa" hidden><canvas id="mapa"></canvas><nav id="leyenda" aria-label="Sitios del mapa"></nav><p>Arrastra para mover · rueda para acercar · clic para poner destino · <kbd>M</kbd> cierra</p><button id="cierraMapa">Cerrar</button></div>
 <main id="menu">
   <div class="tit"><h1>La Palma</h1></div>
   <div id="carga"><div class="barra"><i id="prog"></i></div><span id="estado">Descargando la ciudad…</span></div>
@@ -39,9 +39,10 @@
     <label>Clima<select id="cli"><option value="auto">Cambiante</option><option value="sol">Despejado</option><option value="lluvia">Lluvia</option></select></label>
     <label>Radio del carro<select id="rad"></select></label>
     <label>Sangre<select id="san"><option value="si">Sí</option><option value="no">No</option></select></label>
-    <label>Volumen<input id="vol" type="range" min="0" max="1" step="0.05" value="0.6"></label></div>
+    <label>Volumen<input id="vol" type="range" min="0" max="1" step="0.05" value="0.6"></label>
+    <label>Clave<input id="cla" type="text" maxlength="16" autocomplete="off" spellcheck="false" placeholder="¿Tienes una?"></label></div>
     <details id="hist"><summary>Historia <span id="avance"></span></summary><ul id="lista"></ul><button type="button" id="cero" class="sec">Empezar de cero</button></details>
-    <details><summary>Controles</summary><dl><dt>WASD</dt><dd>Caminar o conducir</dd><dt>Ratón</dt><dd>Mirar</dd><dt>F</dt><dd>Subir o bajar de un vehículo</dd><dt>Mayús</dt><dd>Correr</dd><dt>Espacio</dt><dd>Saltar, freno de mano</dd><dt>Clic</dt><dd>Golpear o disparar</dd><dt>Clic der.</dt><dd>Apuntar</dd><dt>Q, 1 a 8</dt><dd>Cambiar de arma</dd><dt>9</dt><dd>Armas escondidas que hayas encontrado</dd><dt>X</dt><dd>Agacharse</dd><dt>H</dt><dd>Pito o campana del triciclo</dd><dt>R</dt><dd>Recargar; radio en el carro</dd><dt>T</dt><dd>Llevar pasajeros: taxi, motorratón en moto o conductor DiDi en carro</dd><dt>C</dt><dd>Cámara</dd><dt>E</dt><dd>Hablar, entrar, reintentar</dd><dt>M</dt><dd>Mapa</dd><dt>Esc</dt><dd>Menú</dd></dl></details>
+    <details><summary>Controles</summary><dl><dt>WASD</dt><dd>Caminar o conducir</dd><dt>Ratón</dt><dd>Mirar</dd><dt>F</dt><dd>Subir o bajar de un vehículo</dd><dt>Mayús</dt><dd>Correr</dd><dt>Espacio</dt><dd>Saltar, freno de mano</dd><dt>Clic o G</dt><dd>Golpear o disparar; manejando, G dispara al frente</dd><dt>Z y X</dt><dd>Manejando: apuntar a la izquierda o a la derecha</dd><dt>Clic der.</dt><dd>Apuntar</dd><dt>Q, 1 a 8</dt><dd>Cambiar de arma</dd><dt>9</dt><dd>Armas escondidas que hayas encontrado</dd><dt>X</dt><dd>Agacharse</dd><dt>H</dt><dd>Pito o campana del triciclo</dd><dt>R</dt><dd>Recargar; radio en el carro</dd><dt>T</dt><dd>Llevar pasajeros: taxi, motorratón en moto o conductor DiDi en carro</dd><dt>C</dt><dd>Cámara</dd><dt>E</dt><dd>Hablar, entrar, reintentar</dd><dt>M</dt><dd>Mapa</dd><dt>Esc</dt><dd>Menú</dd></dl></details>
     <p class="cre">Mapa © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> · <a href="https://github.com/jlzmontenegro/palmira-villa-de-las-palmas#readme">Licencias</a></p>
   </div>
 </main>

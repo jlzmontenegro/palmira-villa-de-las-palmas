@@ -53,7 +53,7 @@ export class Retenes{
     if(r.est==='para'||r.est==='pausa'||r.est==='trato'){if(r.est!=='trato'&&D<15&&V<1){r.t+=dt;if(r.t>(r.est==='pausa'?2.2:.7)){r.t=0;this.pide()}}else if(r.est==='trato'&&!g.tda){r.est='pausa';r.t=-1.5}if(r.est==='para'&&D<30&&V>1)g.hud.sub('Frena junto al guarda.',.5);if(lo>13&&V>2){r.est='huye';this.evade()}else if(D>90)r.est='espera'}}
   dibujaConos(r){const A=this.A||(this.A=new T.Matrix4()),e=new T.Euler(),q=new T.Quaternion(),u=new T.Vector3(1,1,1),p=new T.Vector3();r.co.forEach((c,i)=>{e.set(c.a,c.h,0,'YXZ');q.setFromEuler(e);A.compose(p.set(c.x,c.y,c.z),q,u);for(const m of [this.c1,this.c2,this.c3])m.setMatrixAt(i,A)});for(const m of [this.c1,this.c2,this.c3]){m.count=r.co.length;m.instanceMatrix.needsUpdate=true}}
   dibuja(f){if(this.r&&!INT.d)for(const p of this.r.gu){p.t+=.016;f(p)}}
-  marcas(){const r=this.r;return r&&r.est!=='lleva'?[{x:r.x,z:r.z,l:'T',n:'Retén de tránsito',col:'#ffb02e'}]:[]}
+  marcas(){const r=this.r;return r&&r.est!=='lleva'?[{x:r.x,z:r.z,ic:'escudo',pri:7,n:'Retén de tránsito',col:'#d9a24a'}]:[]}
   // ── Oficina de Tránsito ──
   tramites(){const P=this.pro,g=this.g,I=g.ints;I.menu('Trámites de tránsito','«¿Trae la fotocopia de la cédula?»',[{n:'Licencia de conducción',d:P.lic?'Vigente':'Carro y moto',p:P.lic?0:LIC,ya:P.lic?'Vigente':'',no:!!P.lic,f:()=>{P.lic=1;g.son.bien();g.hud.nota('Licencia de conducción')}},{n:'SOAT y técnico-mecánica',d:P.soat?'Al día':'Para todos tus vehículos',p:P.soat?0:SOAT,ya:P.soat?'Al día':'',no:!!P.soat,f:()=>{P.soat=1;g.son.bien();g.hud.nota('SOAT y revisión al día')}}])}
   // ── Patios ──

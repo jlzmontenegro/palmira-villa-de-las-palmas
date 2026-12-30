@@ -16,7 +16,7 @@ const HAB={mraton:['¡Con cuidadito, que tengo el pelo recién planchado!','¿Y 
 export const servicio=v=>!v||v.roto?null:v.tipo==='taxi'?'taxi':MOTOS[v.tipo]?'mraton':PART.includes(v.tipo)&&!v.banda?'didi':null;
 export const NOMBRE=k=>K[k].n;
 export function viajes(m,k){const g=m.g,J=g.J,s=g.sim;if(m.act){if(K[m.act.d.id])m.fin(true);return}const c=K[k];if(!J.veh||!c.ok(J.veh))return;
-  const a=m.act={d:{id:k,turno:1,n:c.n},pago:0,t:1e9,n:0,pas:null};let f=0,per=null,yo=null,T_=0,ofe=null,cal=5,dan=0,hab=0,fue=0;
+  const a=m.act={d:{id:k,turno:1,n:c.n},pago:0,t:1e9,n:0,pas:null};const v0=J.veh;let f=0,per=null,yo=null,T_=0,ofe=null,cal=5,dan=0,hab=0,fue=0;
   const quita=()=>{if(!per)return;per.clie=0;per.mis=0;if(per.est===5){per.est=0;per.pose=0}per=null};
   a.limpia=()=>{quita();baja(1);g.opcion=null};
   g.hud.aviso(c.n,(g.tactil?'Turno':'T')+' para terminar',3.5,'oro');g.son.telefono?.();
@@ -33,7 +33,8 @@ export function viajes(m,k){const g=m.g,J=g.J,s=g.sim;if(m.act){if(K[m.act.d.id]
   const baja=co=>{if(!a.pas)return;const v=J.veh,x=v?v.x+cos(v.h)*1.5:J.x+1.2,z=v?v.z-sin(v.h)*1.5:J.z,p=g.com.crea(x,z,{...yo,est:0,v:1.2,pose:0,h:J.h||0});a.pas=null;if(co===2){s.tumba(p,2.5*sin(J.h||0),2.4,2.5*cos(J.h||0),0);g.son.quejido?.(1.1)}else p.a=M.aceras.find(q=>hypot(q.p[0]-x,q.p[1]-z)<90&&q.L>6)||p.a;return p};
   busca();
   a.paso=dt=>{const v=J.veh;
-    if(!v||!c.ok(v)){if(f===1){if(J.cai){baja(2);g.hud.dice(a.nom,'¡Ay! ¡Con usted no me vuelvo a montar!',4);cal=max(1,cal-.8);busca();return}fue+=dt;if(fue>9){baja(1);g.hud.dice(a.nom,'Yo mejor sigo a pie.',3);cal=max(1,cal-.4);busca()}}a.fu=(a.fu||0)+dt;if(a.fu>14)m.fin(a.pago>0,c.deja);return}a.fu=0;fue=0;
+    // bajarse del vehículo o destruirlo termina el turno de una vez
+    if(v!==v0||v0.roto||v0.dano>=100){const roto=v0.roto||v0.dano>=100;if(f===1){baja(J.cai||roto?2:1);g.hud.dice(a.nom,J.cai||roto?'¡Ay! ¡Con usted no me vuelvo a montar!':'¿Y me va a dejar aquí botada?'.replace('botada',MUJ.includes(yo.tp)?'botada':'botado'),4)}m.fin(true);g.hud.sub(roto?'Se dañó el vehículo: terminó el turno.':J.cai?'Te caíste: terminó el turno.':'Te bajaste: terminó el turno.',4);return}
     if(k==='didi'&&f===0&&!per){if((T_-=dt)<=0)solicita();return}
     if(f===3){if((T_-=dt)<=0){g.opcion=null;g.hud.nota('Se venció la solicitud');busca()}return}
     const D=a.p?hypot(J.x-a.p.x,J.z-a.p.z):1e9;

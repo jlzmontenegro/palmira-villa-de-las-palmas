@@ -4,6 +4,7 @@ import {TIPOS} from './vehiculos.js';
 import {ropa,ropaMoto} from './gente.js';
 import {ARMAS} from './combate.js';
 import {pesos} from './hud.js';
+import {inicial} from './iconos.js';
 import {viajes,servicio} from './viajes.js';
 import {DEF5,mazamorra} from './golpe.js';
 import {CAPS2,CARA2,DEF6,ladron,seguir,guion,pasos} from './capitulos.js';
@@ -47,7 +48,7 @@ export class Misiones{
   get cap(){return Math.min(UL,...this.def.filter(d=>d.cap&&!this.hechas.has(d.id)).map(d=>d.cap))}
   get sigue(){return this.libre?undefined:this.def.find(d=>d.cap&&!this.hechas.has(d.id))}
   disp(){const h=this.hechas;if(this.libre)return this.def.filter(d=>!d.cap);return this.def.filter(d=>d.req.every(r=>h.has(r))&&(!d.cap||!h.has(d.id)||this.completa))}
-  marcas(){const r=[];if(!this.act)for(const d of this.disp())r.push({x:d.x,z:d.z,l:d.l,n:d.n+(this.hechas.has(d.id)?' ✓':''),col:d.cap?'#f2c230':'#a5d8b0'});else if(this.act.p)r.push({x:this.act.p.x,z:this.act.p.z,l:'',n:this.act.p.n,col:'#ffe14d'});if(this.g.punto)r.push({x:this.g.punto[0],z:this.g.punto[1],l:'',n:'Destino',col:'#ff4fa3'});return r}
+  marcas(){const r=[];if(!this.act)for(const d of this.disp())r.push({x:d.x,z:d.z,l:inicial(d.quien),mi:1,pri:d.cap?9:6,n:d.n+(this.hechas.has(d.id)?' ✓':''),col:d.cap?'#e3b23a':'#b9c4bb'});else if(this.act.p)r.push({x:this.act.p.x,z:this.act.p.z,l:'',n:this.act.p.n,col:'#e8c84a',pri:10});if(this.g.punto)r.push({x:this.g.punto[0],z:this.g.punto[1],l:'',n:'Destino',ic:'lugar',col:'#d98aa8',pri:10});return r}
   meta(p){this.act.p=p;this.g.ponRuta(p.x,p.z)}
   fin(ok,t){const a=this.act,g=this.g;this.act=null;g.opcion=null;g.dif=1;if(a?.limpia)a.limpia();for(const p of g.sim.P)if(p.mis&&p.est===3&&!ok&&p.bando){p.t=-1;p.muerto=1}for(const p of g.sim.P)p.mis=0;g.com.sue=g.com.sue.filter(q=>!q.fijo);g.ponRuta();if(!ok&&a&&!a.d.turno){this.rein=a.d;this.tRe=25}
     if(ok&&!a.d.turno){const an=new Set(this.disp().map(d=>d.id)),c0=this.cap,nueva=!this.hechas.has(a.d.id);this.hechas.add(a.d.id);if(nueva){const ab=this.disp().filter(d=>!an.has(d.id)&&!this.hechas.has(d.id));if(a.d.msj)setTimeout(()=>{g.son.telefono();g.hud.mensaje(...a.d.msj);this.guia()},5200);if(this.cap!==c0)setTimeout(()=>g.hud.aviso('Capítulo '+this.cap,CAPS[this.cap],4.5,'oro'),14500);ab.forEach((d,i)=>setTimeout(()=>g.hud.nota('Se abrió: '+d.n),6000+i*900));if(a.d.id==='pal')setTimeout(()=>g.hud.aviso('Fin','La Palma no se dobla. Puedes repetir cualquier misión',7,'oro'),6000)}}

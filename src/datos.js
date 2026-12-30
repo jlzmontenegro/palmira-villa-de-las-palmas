@@ -68,6 +68,7 @@ export function solidifica(geo,x,y,z,h=0){const P=geo.attributes.position,I=geo.
 // Punto libre más cercano: ni dentro de un edificio ni encima de un poste
 export function libre(x,z,r=.45,R=9){prepara(x,z,30);for(let k=0;k<150;k++){const a=k*2.4,d=R*Math.sqrt(k/150),X=x+Math.cos(a)*d,Z=z+Math.sin(a)*d;if(!adentro(X,Z)&&!choca(X,Z,r,piso(X,Z)+.6))return [X,Z]}return null}
 export function avanza(x0,z0,x1,z1,r,y){const n=Math.max(1,Math.ceil(Math.hypot(x1-x0,z1-z0)/(r*.8))),dx=(x1-x0)/n,dz=(z1-z0)/n;let x=x0,z=z0;for(let i=0;i<n;i++){const q=choca(x+dx,z+dz,r,y),X=q?q.x:x+dx,Z=q?q.z:z+dz,l=Math.hypot(X-x,Z-z);if(l>1e-4&&rayo(x,z,y,(X-x)/l,(Z-z)/l,0,l)<l-1e-4)break;x=X;z=Z}return [x,z]}
+export const tramosEn=(x,z)=>M.rejT.get(kt(x,z))||[];
 export function tramosCerca(x,z,R=60){const s=new Set();for(let i=-1;i<=1;i++)for(let j=-1;j<=1;j++){const a=M.rejT.get(kt(x+i*R,z+j*R));if(a)for(const e of a)s.add(e)}return s}
 // ¿El punto cae sobre una calzada (o a menos de m metros de su borde)?
 export function enCalzada(x,z,m=.5){for(const e of tramosCerca(x,z,18)){if(e.c>7)continue;const p=e.p,R=e.w/2+m;for(let i=2;i<p.length;i+=2){const a=p[i-2],b=p[i-1],c=p[i],d=p[i+1];if(x<(a<c?a:c)-R||x>(a>c?a:c)+R||z<(b<d?b:d)-R||z>(b>d?b:d)+R)continue;if(seg(x,z,a,b,c,d).d<R)return true}}return false}

@@ -4,6 +4,7 @@ import {ARMAS} from './combate.js';
 import {TIPOS} from './vehiculos.js';
 import {ropa} from './gente.js';
 import {pesos} from './hud.js';
+import {icDe} from './iconos.js';
 import {sitiosNuevos} from './ciudad.js';
 import {sitiosCampus} from './campus.js';
 const {hypot,sin,cos,atan2,random:az}=Math;
@@ -36,7 +37,7 @@ export class Vida{
   // Dinero acumulado en un negocio propio (hasta doce horas de juego)
   caja(d){const q=this.pro[d.cl];return q?Math.floor(d.ren*(this.pro.perm?1.1:1)*Math.min(12,this.reloj-(q.t||0))/1000)*1000:0}
   de(d){return !!this.pro[d.cl]}
-  marcas(){const r=this.g.mis.act?[]:this.disp().map(d=>({x:d.x,z:d.z,l:d.l,n:d.n+(d.cl&&!this.de(d)?' · '+pesos(d.pr):d.id==='neg'?' · hay '+pesos(this.caja(d)):''),col:d.cl?this.de(d)?'#8fdc7a':'#9aa39e':'#e9ecea',sv:1}));if(!this.g.mis.act&&this.tri&&hypot(this.tri.x-this.g.J.x,this.tri.z-this.g.J.z)<900)r.push({x:this.tri.x,z:this.tri.z,l:'Z',n:'Triciclo de mazamorra',col:'#a5d8b0',sv:1});if(this.s?.m)r.push({x:this.s.m.x,z:this.s.m.z,l:'!',n:this.s.n,col:'#ff6a55'});return r}
+  marcas(){const r=this.g.mis.act?[]:this.disp().map(d=>({x:d.x,z:d.z,ic:icDe(d),pri:d.pri||(d.cl&&this.de(d)?5:d.cl?1:2),n:d.n+(d.cl&&!this.de(d)?' · '+pesos(d.pr):d.id==='neg'?' · hay '+pesos(this.caja(d)):''),col:d.cl?this.de(d)?'#8fbf7d':'#85888a':'#d9d6cc',sv:1}));if(!this.g.mis.act&&this.tri&&hypot(this.tri.x-this.g.J.x,this.tri.z-this.g.J.z)<900)r.push({x:this.tri.x,z:this.tri.z,ic:'triciclo',n:'Triciclo de mazamorra',col:'#b9c4bb',sv:1});if(this.s?.m)r.push({x:this.s.m.x,z:this.s.m.z,ic:'alerta',pri:8,n:this.s.n,col:'#d4705f'});return r}
   usa(d){const g=this.g,J=g.J,no=t=>g.hud.sub(t,3);if(d.f)return d.f();if(d.sala&&!d.cura&&!(d.cl&&!this.de(d))){if(J.est)return no('Con la policía detrás no te dejan entrar.');if(g.mis.act&&g.mis.act.sala!==d.n)return;return g.ints.entra(d)}
     if(d.id==='hosp'){if(J.est)return no('No te atienden con la policía detrás.');if(J.salud>=99)return no('El médico: «Usted está bien. Siguiente.»');const p=Math.round((100-J.salud)*600/1000)*1000+10000;if(J.dinero<p)return no('La atención cuesta '+pesos(p)+' y no te alcanza.');J.dinero-=p;J.salud=100;g.hora=(g.hora+1)%24;g.envT=0;g.fundido();g.guarda();return no('Te atendieron en urgencias. Pagaste '+pesos(p)+'.')}
     if(d.id==='droga'){if(J.salud>=99)return no('Estás bien de salud.');if(J.dinero<15000)return no('No te alcanza: vale $ 15.000.');J.dinero-=15000;J.salud=100;g.son.moneda();g.hud.nota('Salud completa');return g.guarda()}

@@ -1,6 +1,6 @@
 // Ciudad por celdas, vegetación instanciada, postes, semáforos, letreros y monumentos.
 import * as T from 'three';
-import {esQuitado,M,C,clave,alt,enLinea,muroExtra,fijo,calleEn,enCalzada,adentro,choca,dentro,solidifica} from './datos.js';
+import {esQuitado,tramosEn,M,C,clave,alt,enLinea,muroExtra,fijo,calleEn,enCalzada,adentro,choca,dentro,solidifica} from './datos.js';
 import {inclina} from './golpes.js';
 import {MAT,parche,U} from './materiales.js';
 import {G} from './vehiculos.js';
@@ -28,6 +28,8 @@ function arbol(tipo){const p=[],n=[],c=[],uv=[];let s=tipo*991+17;const r=()=>(s
 function cana(){const p=[],n=[],c=[];let s=77;const r=()=>(s=(s*16807)%2147483647)/2147483647;for(let i=0;i<16;i++){const a=r()*6.283,ox=(r()-.5)*1.1,oz=(r()-.5)*1.1,h=1.5+r()*1.4,L=.9+r()*.8,w=.045;const ca=Math.cos(a),sa=Math.sin(a);let P=[ox,0,oz],ang=1.45,pr=null;for(let j=0;j<=4;j++){const ww=w*(j===4?.1:1.2);const q=[[P[0]-sa*ww,P[1],P[2]+ca*ww],[P[0]+sa*ww,P[1],P[2]-ca*ww]];if(pr){const col=[.22+.16*j/4,.34+.12*j/4,.09];for(const t of [[pr[0],pr[1],q[1]],[pr[0],q[1],q[0]]])for(const v of t){p.push(...v);n.push(ca*.3,.9,sa*.3);c.push(...col.map(k=>k*(.35+.65*Math.min(1,v[1]/1.6))))}}pr=q;const l=j<2?h/2:L/2;P=[P[0]+ca*Math.cos(ang)*l,P[1]+Math.sin(ang)*l,P[2]+sa*Math.cos(ang)*l];ang-=j<1?.12:.85}}const b=new T.BufferGeometry();b.setAttribute('position',new T.Float32BufferAttribute(p,3));b.setAttribute('normal',new T.Float32BufferAttribute(n,3));b.setAttribute('color',new T.Float32BufferAttribute(c,3));return b}
 const CC=[.50,.49,.46];
 export class Mundo{
+  // Calzadas y andenes que tocan la celda aunque pertenezcan a la de al lado
+  cercanos(ci,cj){const x0=ci*C,z0=cj*C,to=p=>{let a=1e9,b=1e9,c=-1e9,d=-1e9;for(let i=0;i<p.length;i+=2){a=Math.min(a,p[i]);c=Math.max(c,p[i]);b=Math.min(b,p[i+1]);d=Math.max(d,p[i+1])}return c>x0-14&&a<x0+C+14&&d>z0-14&&b<z0+C+14},t=[],a=[],y=new Set();for(let x=x0-30;x<=x0+C+30;x+=30)for(let z=z0-30;z<=z0+C+30;z+=30)for(const e of tramosEn(x,z))if(!y.has(e)&&!e.cruz){y.add(e);t.push({p:e.p,w:e.w})}for(let i=ci-2;i<=ci+2;i++)for(let j=cj-2;j<=cj+2;j++)for(const s of M.aceC.get(clave(i,j))||[])if(to(s.p))a.push({p:s.p,w:s.w,s:s.s});return {t,a}}
   constructor(esc,ren){this.esc=esc;this.ren=ren;this.cel=new Map();this.cola=[];this.vuelo=0;this.listas=0;
     this.ob=new Worker(new URL('./obrero.js',import.meta.url),{type:'module'});this.ob.postMessage({H:M.H,B:M.box,g:M.g,nx:M.nx,nz:M.nz});this.ob.onmessage=e=>this.llega(e.data);this.ob.onerror=e=>console.error('obrero',e.message,e.lineno);
     // reparto de tramos por celda
@@ -45,7 +47,7 @@ export class Mundo{
     this.semaforos();this.letreros=new Letreros(esc,ren);this.monumentos()}
   // Radio de celdas cargadas
   actualiza(x,z,R){const q=[];const r=Math.ceil(R/C)+1,ci=Math.floor(x/C),cj=Math.floor(z/C);for(let i=ci-r;i<=ci+r;i++)for(let j=cj-r;j<=cj+r;j++){const dx=Math.max(i*C-x,0,x-(i+1)*C),dz=Math.max(j*C-z,0,z-(j+1)*C),d=Math.hypot(dx,dz);if(d>R)continue;const k=clave(i,j);const c=this.cel.get(k);if(!c&&(M.edif.has(k)||this.tC.has(k)||M.zonC.has(k)||M.arbC.has(k)))q.push([d,k,i,j])}
-    q.sort((a,b)=>a[0]-b[0]);for(const [d,k,i,j] of q){if(this.vuelo>=2)break;this.cel.set(k,{i,j,g:null});this.vuelo++;const e=M.edif.get(k);this.ob.postMessage({k,ci:i,cj:j,edif:e?{n:e.n,buf:e.buf}:null,tramos:this.tC.get(k)||[],nodos:this.nC.get(k)||[],aceras:M.aceC.get(k)||[],cebras:M.cebC.get(k)||[],pares:M.parC.get(k)||[],zonas:M.zonC.get(k)||[],quitar:M.reemplazo||[]})}
+    q.sort((a,b)=>a[0]-b[0]);for(const [d,k,i,j] of q){if(this.vuelo>=2)break;this.cel.set(k,{i,j,g:null});this.vuelo++;const e=M.edif.get(k);this.ob.postMessage({k,ci:i,cj:j,cerc:this.cercanos(i,j),edif:e?{n:e.n,buf:e.buf}:null,tramos:this.tC.get(k)||[],nodos:this.nC.get(k)||[],aceras:M.aceC.get(k)||[],cebras:M.cebC.get(k)||[],pares:M.parC.get(k)||[],zonas:M.zonC.get(k)||[],quitar:M.reemplazo||[]})}
     for(const [k,c] of this.cel){if(!c.g)continue;const dx=Math.max(c.i*C-x,0,x-(c.i+1)*C),dz=Math.max(c.j*C-z,0,z-(c.j+1)*C),d=Math.hypot(dx,dz);if(d>R+220){this.esc.remove(c.g);c.g.traverse(o=>{if(o.isInstancedMesh)o.dispose();else if(o.geometry&&!o.userData.com)o.geometry.dispose()});this.cel.delete(k);continue}c.g.children.forEach(o=>{if(o.userData.maxD)o.visible=d<o.userData.maxD})}
     this.pend=q.length;this.siembra(x,z)}
   llega({k,r,err}){this.vuelo--;const c=this.cel.get(k);if(err)console.error('celda',k,err);if(!c||!r){return}const g=new T.Group();c.g=g;const pon=(d,m,o={})=>{if(!d)return;const b=new T.BufferGeometry();b.setAttribute('position',new T.BufferAttribute(d.p,3));b.setAttribute('normal',new T.BufferAttribute(d.n,3,true));if(d.m)b.setAttribute('aM',new T.BufferAttribute(d.m,4));if(d.i)b.setAttribute('aI',new T.BufferAttribute(d.i,4));b.setIndex(new T.BufferAttribute(d.x,1));const e=new T.Mesh(b,m);e.receiveShadow=true;e.castShadow=!!o.s;e.userData=o;e.matrixAutoUpdate=false;g.add(e);return e};
