@@ -1,0 +1,10 @@
+const {DuckDBInstance}=await import('@duckdb/node-api');
+const c=await (await DuckDBInstance.create(':memory:')).connect();
+const q=async s=>(await c.runAndReadAll(s)).getRowObjectsJson();
+await c.run('INSTALL httpfs');await c.run('LOAD httpfs');await c.run('LOAD spatial');await c.run("SET s3_region='us-west-2'");
+const P="s3://overturemaps-us-west-2/release/2026-12-16.0/theme=places/type=place/*";
+const d=await q(`describe select * from read_parquet('${P}',hive_partitioning=1)`);console.log(d.map(x=>x.column_name).join(','));
+const has=n=>d.some(x=>x.column_name===n);
+console.time('q');
+await c.run(`copy (select id, names.primary as nombre, ${has('categories')?'categories.primary':'basic_category'} as cat, ${has('basic_category')?'basic_category':'NULL'} as bcat, confidence, st_x(geometry) lon, st_y(geometry) lat, [sources[1].dataset] src ${has('operating_status')?',operating_status':''} from read_parquet('${P}',hive_partitioning=1) where bbox.xmin between -76.335 and -76.255 and bbox.ymin between 3.485 and 3.57) to '../raw/places.json' (format json, array true)`);
+console.timeEnd('q');

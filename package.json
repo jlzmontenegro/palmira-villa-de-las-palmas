@@ -1,0 +1,13 @@
+{
+  "name": "palmira-mundo-abierto",
+  "private": true,
+  "type": "module",
+  "description": "Palmira (Valle del Cauca) en 3D con datos abiertos",
+  "scripts": {
+    "servir": "node herramientas/servidor.mjs"
+  },
+  "devDependencies": {
+    "@duckdb/node-api": "*",
+    "proj4": "*"
+  }
+}

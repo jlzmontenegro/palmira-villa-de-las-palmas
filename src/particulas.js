@@ -1,0 +1,20 @@
+// Partículas simuladas por completo en la GPU (anillo de emisión) y lluvia instanciada.
+import * as T from 'three';
+const N=6000;
+export class Particulas{
+  constructor(esc,U){const g=new T.BufferGeometry();this.a={};for(const [k,n] of [['position',3],['aV',3],['aT',4],['aC',3]]){const b=new T.BufferAttribute(new Float32Array(N*n),n);b.setUsage(T.DynamicDrawUsage);g.setAttribute(k,b);this.a[k]=b}for(let i=0;i<N;i++)this.a.aT.array[i*4]=-99;
+    this.U=U;this.u={uT:U.uT,uH:{value:800},uLuz:{value:1}};
+    const m=new T.ShaderMaterial({uniforms:this.u,transparent:true,depthWrite:false,blending:T.CustomBlending,blendSrc:T.OneFactor,blendDst:T.OneMinusSrcAlphaFactor,blendSrcAlpha:T.ZeroFactor,blendDstAlpha:T.OneFactor,vertexShader:`attribute vec3 aV,aC;attribute vec4 aT;uniform float uT,uH;varying vec4 vC;varying float vK,vL;varying vec2 vD;
+      void main(){float t=uT-aT.x,k=aT.w,l=t/aT.y;vK=k;vL=l;vC=vec4(aC,1.);if(l<0.||l>1.){gl_Position=vec4(2.,2.,2.,1.);gl_PointSize=0.;return;}
+        float g=k<.5?9.8:k<1.5?-.9:k<2.5?.6:k<3.5?9.8:-1.6,dr=k<.5?.8:k<2.5?1.8:k<3.5?.4:2.2;float e=(1.-exp(-dr*t))/dr;vec3 p=position+aV*e+vec3(0.,-.5*g*t*t*(k<.5||(k>2.5&&k<3.5)?1.:.35),0.);
+        if(k<.5||(k>2.5&&k<3.5)){float y=position.y-min(position.y-aT.z*0.,1.);if(p.y<y-1.)p.y=y-1.+abs(sin(t*9.))*.12*(1.-l);}
+        vec4 mv=viewMatrix*vec4(p,1.);gl_Position=projectionMatrix*mv;vec4 q=projectionMatrix*viewMatrix*vec4(p+(aV*exp(-dr*t)-vec3(0.,g*t,0.))*.018,1.);vD=normalize(q.xy/q.w-gl_Position.xy/gl_Position.w+1e-6);float s=aT.z*(k<.5?1.:k<3.?1.+l*3.5:k<3.5?1.:1.+l);gl_PointSize=clamp(s*uH/max(-mv.z,.3),1.,400.);if(k>.5&&k<2.5||k>3.5){vec4 cl=projectionMatrix*(mv+vec4(0.,0.,min(s*.8,-mv.z*.5),0.));gl_Position.z=cl.z/cl.w*gl_Position.w;}}`,
+      fragmentShader:`varying vec4 vC;varying float vK,vL;varying vec2 vD;uniform float uLuz;void main(){vec2 q=gl_PointCoord*2.-1.;q.y=-q.y;float r=length(q);if(vK<.5){vec2 a=vec2(dot(q,vD),dot(q,vec2(-vD.y,vD.x)));float s=smoothstep(1.,.0,abs(a.x))*smoothstep(.22,.0,abs(a.y));gl_FragColor=vec4(vC.rgb*s*(1.-vL)*30.,0.);}
+        else if(vK<2.5){float a=smoothstep(1.,.1,r)*(1.-vL)*smoothstep(0.,.08,vL)*(vK<1.5?.17:.15);gl_FragColor=vec4(vC.rgb*uLuz*.55*a,a);}else if(vK<3.5){float a=step(r,.8);gl_FragColor=vec4(vC.rgb*uLuz*a,a);}else{float a=smoothstep(1.,.0,r)*(1.-vL);gl_FragColor=vec4(mix(vec3(9.,1.6,.15),vec3(26.,15.,4.),1.-vL)*a*a,a*.25);}}`});
+    this.m=new T.Points(g,m);this.m.frustumCulled=false;this.m.renderOrder=20;esc.add(this.m);this.i=0;
+    // lluvia
+    const n=5000,lg=new T.InstancedBufferGeometry();lg.setAttribute('position',new T.BufferAttribute(new Float32Array([0,0,0,0,1,0]),3));const h=new Float32Array(n*4);for(let i=0;i<h.length;i++)h[i]=Math.random();lg.setAttribute('aH',new T.InstancedBufferAttribute(h,4));lg.instanceCount=n;
+    this.ll=new T.LineSegments(lg,new T.ShaderMaterial({uniforms:{uT:U.uT,uLlu:U.uLlu,uLuz:this.u.uLuz},transparent:true,depthWrite:false,blending:T.CustomBlending,blendSrc:T.SrcAlphaFactor,blendDst:T.OneMinusSrcAlphaFactor,blendSrcAlpha:T.ZeroFactor,blendDstAlpha:T.OneFactor,vertexShader:`attribute vec4 aH;uniform float uT,uLlu;varying float vA;void main(){vec3 b=vec3(34.,22.,34.);vec3 p=vec3(aH.x*b.x,-uT*(17.+aH.w*5.)+aH.y*b.y,aH.z*b.z);vec3 c=cameraPosition;p=mod(p-c,b)-b*.5+c;p.y+=position.y*.75;p.x+=position.y*.05;vA=step(aH.w,uLlu)*(.35-.25*position.y);gl_Position=projectionMatrix*viewMatrix*vec4(p,1.);}`,fragmentShader:`varying float vA;uniform float uLuz;void main(){if(vA<=0.)discard;gl_FragColor=vec4(vec3(.8,.87,.95)*uLuz*1.3,vA);}`}));this.ll.frustumCulled=false;this.ll.visible=false;esc.add(this.ll)}
+  // tipo: 0 chispa 1 humo 2 polvo 3 pintura 4 fuego
+  emite(tipo,n,x,y,z,o={}){const {v=[0,1,0],d=1,c=[1,.6,.2],s=.2,vida=1}=o,A=this.a,t=this.U.uT.value;for(let k=0;k<n;k++){const i=this.i;this.i=(i+1)%N;const r=()=>(Math.random()-.5)*2*d;A.position.setXYZ(i,x,y,z);A.aV.setXYZ(i,v[0]+r(),v[1]+r()*.8+(tipo===0?d*.4:0),v[2]+r());A.aT.setXYZW(i,t,vida*(.6+Math.random()*.7),s*(.7+Math.random()*.6),tipo);A.aC.setXYZ(i,...c)}for(const b of Object.values(A))b.needsUpdate=true}
+}
