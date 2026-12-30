@@ -29,10 +29,14 @@ En celular aparecen controles táctiles.
 ## Qué se puede hacer
 
 - **Dos modos:** historia, que empieza con $ 0, y juego libre, con $ 50.000 y la ciudad abierta.
-- **Historia:** 51 misiones en veinte capítulos. Se empieza con una sola; las demás se abren al avanzar.
+- **Historia:** 63 misiones en veinte capítulos. Se empieza con una sola; las demás se abren al avanzar.
 - **Armas:** machete, pistola, subfusil, escopeta, fusil y granadas, con recarga, cobertura y chaleco. Contiene violencia; la sangre se puede apagar en el menú.
 - **Armas escondidas:** raqueta matamosquitos, chancla, palo de guadua, cauchera, escopeta hechiza, lanzavoladores y una espada en la Catedral.
 - **Interiores:** Catedral, Teatro Municipal, Alcaldía, bancos, estadio, hospital, colegios, universidades, oficinas públicas, minimarkets, casas, tiendas de armas, peluquerías, almacenes de ropa y zapatos, concesionarios y tiendas de «Todo a $ 5.000». Por dentro son inventados.
+- **Noche y servicios:** discotecas, un bar en segundo piso, comidas rápidas, repuestos para moto, spa, estudios de tatuaje y consultorios de odontología, oftalmología y psicología. Todos tienen algo que hacer y aparecen en misiones.
+- **Aeropuerto:** al noroccidente, con terminal, pista y un avión que despega y aterriza. Su forma y distancia están adaptadas al borde del mapa.
+- **Rampas:** siete pistas que pagan saltos, volteretas y giros. En el aire, S y W dan la voltereta; A y D, el giro.
+- **Disparar al volante:** Z y X apuntan a los lados y G dispara.
 - **Guerra de barrios:** ocho zonas que se conquistan, dan renta y hay que defender.
 - **Triciclo de mazamorra:** se vende por los barrios tocando la campana. En los parques hay puestos de cholado, chontaduro y mango biche.
 - **Policía:** cinco estrellas. Los agentes se bajan a detenerte; desde la cuarta llega un helicóptero. Si te atrapan sales de la estación con multa y sin armas. Hay agentes a pie y patrullas; robar un vehículo a la vista los pone detrás de ti.
@@ -82,7 +86,7 @@ npm run servir      # http://localhost:8123
 
 `herramientas/1-edificios.mjs`, `2-ciudad.mjs` y `3-horizonte.mjs` convierten los datos de origen en los archivos de `datos/`. `4-personas.mjs` esculpe las personas y `5-postes.mjs` saca de la calzada los postes que el inventario ubica en ella (se ejecuta después de `2-ciudad.mjs`). `6-edificios.mjs` quita 599 construcciones que quedaban atravesadas sobre calles abiertas, `7-frentes.mjs` recorta los frentes que invaden la calzada, `8-barrios.mjs` ubica los barrios y `9-letreros.mjs` vuelve a pegar los letreros a su pared.
 
-En `src/`, `combate.js` lleva las armas y los enemigos, `misiones.js` la historia, `vida.js` las propiedades, tiendas y sucesos, `helicoptero.js` el helicóptero, `salas.js` e `interiores.js` los interiores, `barrio.js` la guerra de barrios y los puestos, `golpe.js` el quinto capítulo y el triciclo, y `ropa.js` la ropa y los cortes. `capitulos.js` lleva los capítulos nuevos, `conduccion.js` el manejo, `motos.js` los modelos de motos y carros, `danos.js` los daños, `golpes.js` lo que se dobla o cae, `retenes.js` y `ronda.js` la autoridad, `negocios.js` los concesionarios, `viajes.js` los pasajeros, `campus.js` los colegios e instituciones, `calle.js` grafitis, frenadas y corrillos, `activos.js` los modelos propios y `presupuesto.js` los límites.
+En `src/`, `combate.js` lleva las armas y los enemigos, `misiones.js` la historia, `vida.js` las propiedades, tiendas y sucesos, `helicoptero.js` el helicóptero, `salas.js` e `interiores.js` los interiores, `barrio.js` la guerra de barrios y los puestos, `golpe.js` el quinto capítulo y el triciclo, y `ropa.js` la ropa y los cortes. `capitulos.js` lleva los capítulos nuevos, `conduccion.js` el manejo, `motos.js` los modelos de motos y carros, `danos.js` los daños, `golpes.js` lo que se dobla o cae, `retenes.js` y `ronda.js` la autoridad, `negocios.js` los concesionarios, `viajes.js` los pasajeros, `campus.js` los colegios e instituciones, `calle.js` frenadas y corrillos, `murales.js` los grafitis y murales, `locales.js` discotecas, comidas, spa, tatuajes y consultorios, `aeropuerto.js` el aeropuerto, `rampas.js` las pistas, `activos.js` los modelos propios y `presupuesto.js` los límites.
 
 Tipografías: Sedgwick Ave Display, Anton y Barlow Semi Condensed, servidas por [Google Fonts](https://fonts.google.com/) (OFL).
 
