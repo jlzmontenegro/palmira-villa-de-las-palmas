@@ -1,14 +1,14 @@
-:root{--oro:#f2c230;--cana:#8fbf4d;--noche:#0d1512;--papel:#f4efe0;--fuente:"Avenir Next Condensed","Roboto Condensed","Arial Narrow",system-ui,sans-serif}
+:root{--oro:#f2c230;--cana:#8fbf4d;--noche:#0d1512;--papel:#f4efe0;--fuente:"Barlow Semi Condensed","Bahnschrift","Roboto Condensed","Arial Narrow",system-ui,sans-serif;--afiche:"Anton","Impact","Haettenschweiler",var(--fuente);--muro:"Sedgwick Ave Display","Anton","Impact",var(--fuente)}
 *{box-sizing:border-box;-webkit-user-select:none;user-select:none}
 [hidden]{display:none!important}
-html,body{margin:0;height:100%;overflow:hidden;background:var(--noche);color:var(--papel);font:500 16px/1.4 var(--fuente);touch-action:none}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--noche);color:var(--papel);font:500 16px/1.4 var(--fuente);touch-action:none;font-synthesis:none}
 #lienzo{position:fixed;inset:0;width:100%;height:100%;display:block}
 #hud{position:fixed;inset:0;pointer-events:none;text-shadow:0 1px 3px #000b,0 0 1px #000}
 .barra{height:7px;background:#0009;border-radius:4px;overflow:hidden}.barra i{display:block;height:100%;background:var(--cana);transform-origin:left;transition:transform .2s}.barra.d i{background:var(--oro)}
 #izq{position:absolute;left:22px;bottom:22px;width:208px}#mini{width:208px;height:208px;display:block;margin-bottom:9px;filter:drop-shadow(0 4px 12px #0008)}
 #arr{position:absolute;right:26px;top:20px;text-align:right}#estrellas{font-size:25px;letter-spacing:3px;opacity:.0;transition:opacity .4s}#estrellas.act{opacity:1}#estrellas i{font-style:normal;color:#fff3}#estrellas i.on{color:var(--oro)}#estrellas.huye i.on{animation:pa .7s infinite}@keyframes pa{50%{opacity:.2}}
 #dinero{font-size:30px;font-weight:800;color:#c8e39a;font-variant-numeric:tabular-nums}#hora{font-size:19px;font-variant-numeric:tabular-nums}
-#lugar{position:absolute;right:26px;bottom:24px;text-align:right}#lugar b{display:block;font-size:23px;font-weight:700}#lugar span{color:#e6dcb8;font-size:16px}#lugar.nuevo{animation:en .5s}@keyframes en{from{opacity:0;transform:translateY(8px)}}
+#lugar{position:absolute;right:26px;bottom:24px;text-align:right}#lugar b{display:block;font-size:34px;font-weight:700}#lugar span{color:#e6dcb8;font-size:16px}#lugar{opacity:0}#lugar.nuevo{animation:ba 5.5s both}@keyframes ba{0%{opacity:0;transform:translateX(26px)}8%,82%{opacity:1;transform:none}100%{opacity:0}}@keyframes en{from{opacity:0;transform:translateY(8px)}}
 #mision{position:absolute;left:26px;top:22px;max-width:min(400px,56vw);font-size:19px;font-weight:600}#mision b{display:block;font-size:30px;color:var(--oro);font-variant-numeric:tabular-nums}
 #vel{position:absolute;left:250px;bottom:24px;width:104px;opacity:0;transition:opacity .3s}#vel.ver{opacity:1}#vel b{font-size:46px;line-height:1;font-weight:800;font-variant-numeric:tabular-nums}#vel span{margin-left:5px}
 #armas{margin-top:4px;position:absolute;right:26px;top:122px;text-align:right}#muni{display:block;font-size:27px;line-height:1.1;font-weight:800;font-variant-numeric:tabular-nums}#arma{font-size:16px;color:#e6dcb8}
@@ -40,3 +40,8 @@ details{border-top:1px solid #ffffff2e;padding:10px 0}summary{cursor:pointer;fon
 @media(max-height:520px){#menu{gap:12px;padding:16px 28px}h1{font-size:56px}.tit p{margin-top:4px;font-size:18px}#jugar{font-size:21px;padding:12px 40px}.fila{margin:12px 0 8px}}
 @media(pointer:coarse){#bots{right:12px;bottom:12px;grid-template-columns:repeat(3,auto);gap:7px}#bots button,#bots button.f{padding:0 9px;height:40px;min-width:72px;font-size:14px}#bots .f{grid-column:1/-1;background:#8d2a1fc4}#lugar{right:auto;left:50%;bottom:8px;transform:translateX(-50%);text-align:center}#lugar b{font-size:15px}#lugar span{display:none}#arr{top:8px;right:14px}#dinero{font-size:21px}#hora{font-size:13px}#armas{top:88px;right:14px}#muni{font-size:20px}#arma{font-size:13px}#ayuda{bottom:auto;top:64px;font-size:15px}#sub{bottom:40px;font-size:16px;max-width:38vw}#notas{display:none}}
 @media(pointer:coarse) and (orientation:portrait){#bots{bottom:190px}#palo{bottom:170px}#sub{max-width:90vw;bottom:60px}}
+#compas{position:absolute;left:50%;bottom:22%;translate:-50% 0;width:min(460px,86vw);text-align:center;color:#fff;text-shadow:0 1px 3px #000}#compas b{display:block;font-size:24px;margin-bottom:8px}#compas div{position:relative;height:22px;border-radius:11px;background:#0d1512d9;box-shadow:0 0 0 2px #ffffff40}#compas i{position:absolute;top:0;bottom:0;border-radius:9px;background:#3fbf5f}#compas u{position:absolute;top:-6px;bottom:-6px;width:5px;margin-left:-2px;border-radius:3px;background:#fff}#compas span{display:block;margin-top:9px;font-size:15px}#compas[hidden]{display:none}
+
+/* Letra de muro para lo grande, de afiche para cifras y calles, limpia para leer */
+h1,#aviso b,#tienda h2{font-family:var(--muro);font-weight:400;letter-spacing:0}h1{line-height:1}#aviso b{font-size:clamp(44px,8vw,92px)}#tienda h2{font-size:38px}
+#dinero,#muni,#vel b,#lugar b,#mision b,#jugar,#compas b,.tit p{font-family:var(--afiche);font-weight:400;letter-spacing:.015em}
