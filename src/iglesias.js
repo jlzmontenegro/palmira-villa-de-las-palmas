@@ -7,9 +7,11 @@ import {marco} from './colegios.js';
 const {sin,cos,PI,min,max,abs,sqrt}=Math;
 const PD=2,VI=4,MU=[.165,.198,.250],ZO=[.110,.132,.170],BL=[.66,.665,.64],MA=[.085,.042,.022],TI=[.62,.50,.27],VD=[.02,.024,.03],OS=[.05,.05,.055],TE=[.20,.19,.18];
 // a hacia el norte (calle 31), b hacia la carrera 27
-const IG=marco(230.6,-21.1,.158,-.9874),CO=marco(243.4,7.6,.185,-.983);
+const I0=marco(230.6,-21.1,.158,-.9874),C0=marco(243.4,7.6,.185,-.983);
+// Paralelas a la calle 31 y con su andén libre: algo más angostas y corridas hacia el sur
+const ang=(x,z,ux,uz,k)=>{const m=marco(x,z,ux,uz);return {...m,k,W:(a,b)=>m.W(a*k,b)}},IG=ang(230.3,-19.22,.1369,-.9906,.92),CO=ang(243.25,8.39,.185,-.983,.948);
 const caja=(F,a0,a1,b0,b1)=>[...F.W(a0,b0),...F.W(a1,b0),...F.W(a1,b1),...F.W(a0,b1)];
-M.reemplazo.push(caja(IG,-11,12.5,-42,4),caja(CO,-16,17.5,-24,3));
+M.reemplazo.push(caja(I0,-11,12.5,-42,4),caja(C0,-16,17.5,-24,3));
 export function jardinCarmen(M){for(const [a,b,t,s] of [[8,8,1,.92],[4,13,1,1],[-4,13,1,.96],[-8,8,1,.9],[-12.5,13,0,1.2]]){const [x,z]=IG.W(a,b);M.arboles.push({x,z,t,s})}
   // Samanes del corredor verde de la carrera 27, entre las calles 32 y 33
   for(const [x,z,s] of [[313,-193,1.15],[334,-190,1],[352,-187,1.05],[272,-196,.95]])if(!M.arboles.some(t=>Math.hypot(t.x-x,t.z-z)<5))M.arboles.push({x,z,t:3,s})}
@@ -71,7 +73,7 @@ function templo(){const g=new G(),L=35,A=10,N=4.7,H=9.6,V=16.4,Q=5.5,f=1.6,Y=19,
 // Convento: dos pisos con ventanas ojivales y pretil almenado
 function convento(){const g=new G(),W=31,L=22,H=8.2;g.caja(0,H/2,-L/2,W,H,L,MU,PD);g.caja(0,.4,-L/2,W+.2,.8,L+.2,ZO,PD);g.caja(0,H+.02,-L/2,W-.4,.1,L-.4,TE,PD);
   for(const [o,h,l] of [[[0,0,0],0,W],[[W/2,0,-L/2],PI/2,L],[[-W/2,0,-L/2],-PI/2,L]]){const c=new Gotica(g,o,h),n=Math.round(l/3.1),p=l/n;c.bl(-l/2,l/2,4.05,4.25,0,.16,BL,PD);friso(c,-l/2,l/2,7.45);for(let i=0;i<=n;i++){const a=-l/2+p*i;c.bl(a-.20,a+.20,0,H,0,.20,BL,PD);if(i<n){const m=a+p/2;c.ventana(m,4.95,1.05,2.1);if(h===0&&i===(n>>1)){c.vano(m,.1,1.5,3.1,.24,BL,MA,.2)}else c.ventana(m,1.15,1.05,2.3)}}const q=Math.round(l/1.1);for(let i=0;i<q;i++){const a=-l/2+l*(i+.5)/q;c.bl(a-.32,a+.32,H,H+.62,-.18,.06,BL,PD)}c.bl(-l/2,l/2,H,H+.22,-.2,.08,BL,PD)}return g}
-export function iglesias(g){const mon=g.mun.mon,pon=(F,q,a=0,b=0)=>{const [x,z]=F.W(a,b);mon.pon(q,x,z,F.h,alt(x,z)+.04)},mu=(F,P,h)=>P.forEach((p,i)=>{const A=F.W(...p),B=F.W(...P[(i+1)%P.length]);muroExtra(...A,...B,alt(...A)+h)});
+export function iglesias(g){const mon=g.mun.mon,pon=(F,q,a=0,b=0)=>{const [x,z]=F.W(a,b);if(a===0)for(let i=0;i<q.p.length;i+=3)q.p[i]*=F.k;mon.pon(q,x,z,F.h,alt(x,z)+.04)},mu=(F,P,h)=>P.forEach((p,i)=>{const A=F.W(...p),B=F.W(...P[(i+1)%P.length]);muroExtra(...A,...B,alt(...A)+h)});
   pon(IG,templo());mu(IG,[[-11.3,1.6],[-5.9,1.6],[-5.9,2.2],[5.9,2.2],[5.9,1.6],[11.3,1.6],[11.3,-1.4],[10.3,-1.4],[10.3,-18.2],[11.7,-18.2],[11.7,-27.8],[10.3,-27.8],[10.3,-35],[-10.2,-35],[-10.2,-1.4],[-11.3,-1.4]],17);
   pon(CO,convento());mu(CO,[[-15.6,0],[15.6,0],[15.6,-22],[-15.6,-22]],9);
   // murete bajo de la zona verde
