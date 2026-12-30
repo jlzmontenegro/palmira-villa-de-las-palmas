@@ -11,7 +11,7 @@ Mundo abierto en el navegador sobre Palmira, Valle del Cauca (Colombia). Calles,
 | WASD / flechas | Caminar o conducir |
 | Ratón | Mirar |
 | F | Subir o bajar de un vehículo |
-| Mayús / Espacio | Correr (en la moto, caballito) / saltar o freno de mano |
+| Mayús / Espacio | Correr (en moto o bicicleta, caballito) / saltar o freno de mano |
 | Clic, clic derecho | Golpear o disparar, apuntar |
 | Q, 1 a 8 | Cambiar de arma |
 | 9 | Armas escondidas que hayas encontrado |

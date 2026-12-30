@@ -5,7 +5,7 @@ import {TIPOS,colorDe} from './vehiculos.js';
 import {motoAz,autoAz} from './motos.js';
 import {ropa,ropaZona,ropaPoli,ropaMoto,zancada} from './gente.js';
 import {luzPara} from './mundo.js';
-import {carro,moto} from './conduccion.js';
+import {carro,moto,caballito} from './conduccion.js';
 const az=Math.random,VL=[17,14.5,12.5,11,8.3,5];const hash=n=>{let t=Math.imul(n^n>>>15,2246822519);t=Math.imul(t^t>>>13,3266489917);return((t^t>>>16)>>>0)/4294967296};
 const res_=(v,k,o,w,z,dt)=>{const d=Math.min(.05,dt),q=k+'v';v[q]=(v[q]||0)+((o-(v[k]||0))*w*w-2*z*w*(v[q]||0))*d;return v[k]=Math.max(-.12,Math.min(.12,(v[k]||0)+v[q]*d))};
 const w_=q=>Math.atan2(Math.sin(q),Math.cos(q));
@@ -14,7 +14,7 @@ export class Simula{
   nuevo(tipo,x,z,h,est){const v={tipo,x,z,y:alt(x,z),h,vx:0,vz:0,col:colorDe(tipo),est,dano:0,gi:0,dirR:0,rod:0,cab:0,ala:0,sus:0,enc:0,fr:0,sir:0,dir:0,t0:0,id:az()};if(TIPOS[tipo].moto)v.cond=est==='aparcado'?null:TIPOS[tipo].bici?ropa():ropaMoto();this.V.push(v);return v}
   // Integración arcade: ac −1..1, gi −1..1 (derecha +), fm freno de mano
   fisica(v,ac,gi,fm,dt){if(v.ai)return this.vuela(v,ac,gi,dt);const t=TIPOS[v.tipo],m=this.moj;let s=Math.sin(v.h),c=Math.cos(v.h);let vf=v.vx*s+v.vz*c,vl=-v.vx*c+v.vz*s;const mot=v.dano>=100?0:1-Math.max(0,v.dano-50)*.008;if(v.gp&&v===this.J.veh&&Math.abs(vf)>3){/* dirección torcida */const g=v.gp;gi+=Math.max(-.16,Math.min(.16,(g[2]-g[3])*.16+(g[0]>.6?Math.sin(this.t*5)*.05:0)))}
-    const mio=v===this.J.veh&&!t.bici&&!t.tri;if(mio){const pe=(alt(v.x+s*1.5,v.z+c*1.5)-alt(v.x-s*1.5,v.z-c*1.5))/3,me=t.moto&&this.mej,q=(v.pf=me?.fre?1.22:1,t.moto?moto:carro)(v,ac,gi,fm,dt,me?.arr?t.tun||(t.tun=Object.assign({},t,{vm:t.vm*1.09,ac:t.ac*1.08})):t,me?.lla?m*.4:m,pe,mot);return this.corre(v,q[0],q[1],dt)}v.con=0;
+    const mio=v===this.J.veh&&!t.bici&&!t.tri;if(mio){const pe=(alt(v.x+s*1.5,v.z+c*1.5)-alt(v.x-s*1.5,v.z-c*1.5))/3,me=t.moto&&this.mej,q=(v.pf=me?.fre?1.22:1,t.moto?moto:carro)(v,ac,gi,fm,dt,me?.arr?t.tun||(t.tun=Object.assign({},t,{vm:t.vm*1.09,ac:t.ac*1.08})):t,me?.lla?m*.4:m,pe,mot);return this.corre(v,q[0],q[1],dt)}v.con=0;if(t.bici&&!t.tri&&v===this.J.veh)caballito(v,ac,dt,fm);
     if(ac>0)vf+=(vf<-.5?16:t.ac*Math.max(0,1-Math.pow(Math.max(0,vf)/t.vm,1.6))*mot)*ac*dt;else if(ac<0)vf+=(vf>.5?-17*(1-.35*m):-t.ac*.6*Math.max(0,1+vf/9)*mot)*-ac*dt;const roz=(.5+.0022*vf*vf+(ac?0:1.1))*dt;vf-=Math.sign(vf)*Math.min(Math.abs(vf),roz);
     const pe=(alt(v.x+s*1.5,v.z+c*1.5)-alt(v.x-s*1.5,v.z-c*1.5))/3;if(Math.abs(vf)>.3)vf-=pe*9*dt;if(fm){vf-=Math.sign(vf)*Math.min(Math.abs(vf),7*dt)}
     const lim=(t.moto?.55:.60)/(1+Math.abs(vf)*(t.moto?.075:.062));v.gi+=(gi*lim-v.gi)*Math.min(1,dt*(gi?6:9));v.dirR=-v.gi*1.15;let w=vf*Math.tan(v.gi)/(t.ej*2);const ag=(t.moto?12:t.L>5.5?6:12.5)*(1-.32*m);const wm=ag/Math.max(3,Math.abs(vf));w=Math.max(-wm,Math.min(wm,w));if(fm&&!t.moto)w*=1.55;
@@ -33,7 +33,7 @@ export class Simula{
   // Apoyo: cada llanta sigue el piso real; la carrocería se mece aparte, sobre la suspensión
   postura(v,g,la,dt){const t=TIPOS[v.tipo],s=Math.sin(v.h),c=Math.cos(v.h),e=t.ej,w=t.moto?0:t.W/2-.12,k=Math.min(1,dt*22),h=v.hw||(v.hw=[]);const mi=v===this.J.veh&&sobre(v.x,v.z)>.6?piso(v.x,v.z)-.35:-1e9,u=Math.min(.55,.22+Math.abs(v.vf||0)*.02),k2=Math.min(1,dt*48);const lee=(i,a,b)=>{const p=q=>piso(v.x+s*(a+q)+c*b,v.z+c*(a+q)-s*b),p0=p(0),es=q=>q-p0>.6?p0:q,y=Math.max(mi,v.vf||v.vx?Math.max(p0,es(p(u)),es(p(-.18))):p0);h[i]=h[i]===undefined||Math.abs(h[i]-y)>.6?y:h[i]+(y-h[i])*(y>h[i]?k2:k)};lee(0,e,w);lee(2,-e,w);if(w){lee(1,e,-w);lee(3,-e,-w)}else{h[1]=h[0];h[3]=h[2]}
     const f=(h[0]+h[1])/2,b=(h[2]+h[3])/2,i=(h[0]+h[2])/2,d=(h[1]+h[3])/2;v.y=(f+b)/2;v.cab=-Math.atan2(f-b,2*e);const q=Math.min(1,dt*6);
-    if(t.moto){if(v.con===2)v.gl=v.phi;else{v.gl=(v.gl||0)+(Math.max(-.72,Math.min(.72,la*.075))-(v.gl||0))*q;v.phi=undefined;v.lw=0}v.tu=Math.max(0,Math.min(1,(v.tu||0)+(v.cai&&!v.lev?1:-1)*dt*(v.lev?.9:2.6)));const tu=v.tu*v.tu;v.la_=v.cai||v.la_||1;v.ala=v.gl*(1-tu)+v.la_*1.30*tu;v.y+=(t.bici?.10:.17)*tu;if(v.lw>.002){v.cab-=v.lw;v.y+=e*Math.sin(v.lw)+t.r*(1-Math.cos(v.lw))}v.ba=v.bs=0;v.bc=t.bici?0:res_(v,'gc',Math.max(-.05,Math.min(.06,-g*.0050)),12,.42,dt)}
+    if(t.moto){if(v.con===2)v.gl=v.phi;else{v.gl=(v.gl||0)+(Math.max(-.72,Math.min(.72,la*.075))-(v.gl||0))*q;v.phi=undefined;v.lw=t.bici&&v===this.J.veh&&v.wa||0}v.tu=Math.max(0,Math.min(1,(v.tu||0)+(v.cai&&!v.lev?1:-1)*dt*(v.lev?.9:2.6)));const tu=v.tu*v.tu;v.la_=v.cai||v.la_||1;v.ala=v.gl*(1-tu)+v.la_*1.30*tu;v.y+=(t.bici?.10:.17)*tu;if(v.lw>.002){v.cab-=v.lw;v.y+=e*Math.sin(v.lw)+t.r*(1-Math.cos(v.lw))}v.ba=v.bs=0;v.bc=t.bici?0:res_(v,'gc',Math.max(-.05,Math.min(.06,-g*.0050)),12,.42,dt)}
     else{v.ala=Math.atan2(i-d,2*w);const bl=t.ht>1.7?1.35:t.L>5.5?.8:1;v.bc=res_(v,'gc',Math.max(-.050,Math.min(.044,-g*.0042))*bl,10.5,.36,dt);v.ba=res_(v,'gl',Math.max(-.065,Math.min(.065,la*.0056))*bl,9.5,.40,dt);/* resorte y amortiguador: el peso baja, rebota y se asienta */const d1=Math.min(.05,dt),Y=v.ym??v.y;if(Math.abs(Y-v.y)>.5){v.ym=v.y;v.yv=0}else{v.yv=(v.yv||0)+((v.y-Y)*150-8.6*(v.yv||0))*d1;v.ym=Y+v.yv*d1}v.bs=Math.max(-.060,Math.min(.055,v.ym-v.y))}
     v.rod=((v.rod||0)+(v.vf||0)*dt/t.r)%6.2831853}
   // El golpe queda marcado del lado donde fue

@@ -24,7 +24,7 @@ export const CUERPO=`{vec3 a=diffuseColor.rgb;float L=dot(a,vec3(.3333));vec2 u=
 const CARA=`{vec3 a=diffuseColor.rgb;vec2 u=vec2(vMapUv.x,1.-vMapUv.y);float X=abs(u.x-.5),l=dot(a,vec3(.3333));gR=.55;
   float ba=smoothstep(.125,.095,X)*smoothstep(.418,.440,u.y)*smoothstep(.535,.50,u.y),bg=smoothstep(.060,.045,X)*smoothstep(.366,.374,u.y)*smoothstep(.392,.386,u.y),pa=smoothstep(.055,.043,abs(X-.105-(u.y-.36)*-.30))*smoothstep(.36,.46,u.y)*smoothstep(.55,.50,u.y)*.55;float pu=texture2D(uRuido,u*46.).g;a=mix(a,a*vec3(.30,.29,.31),max(max(ba*.80,bg*.75),pa*.5)*uBar*(.35+1.0*pu));
   float pe=uTin.w*smoothstep(.115,.055,l)*step(u.y,.34)*(1.-smoothstep(.13,.11,X)*step(.185,u.y));a=mix(a,uTin.rgb*(.35+l*7.),pe);gR=mix(gR,.8,pe);diffuseColor.rgb=a;}`;
-const SSS='{float sss=pow(1.-max(dot(normalize(vViewPosition),normal),0.),3.);totalEmissiveRadiance+=diffuseColor.rgb*vec3(1.,.35,.2)*sss*.26*max(uSol.y,0.)*(1.-uNoche);}';
+const SSS='{float sss=pow(1.-clamp(dot(normalize(vViewPosition),normal),0.,1.),3.);totalEmissiveRadiance+=diffuseColor.rgb*vec3(1.,.35,.2)*sss*.26*max(uSol.y,0.)*(1.-uNoche);}';
 export const ZAP=z=>z<.07?[.80,.79,.76]:z<.5?[.42,.045,.04]:z<.75?[.17,.085,.04]:[.028,.028,.032];
 const v1=new T.Vector3(),q1=new T.Quaternion(),q2=new T.Quaternion(),m1=new T.Matrix4(),m2=new T.Matrix4(),e1=new T.Vector3();
 export class Protagonista{

@@ -5,7 +5,7 @@ import {TIPOS} from './vehiculos.js';
 import {revisa} from './presupuesto.js';
 const CDN='https://cdn.jsdelivr.net/npm/three@0.188.0/examples/jsm/',{min,max,abs,hypot}=Math;
 const limpio=n=>n.replace(/^mixamorig[:_]?/i,'').replace(/^.*[|:]/,'').replace(/[\s.]/g,'_');
-const PIEL='if(true){float sss=pow(1.-max(dot(normalize(vViewPosition),normal),0.),3.);totalEmissiveRadiance+=diffuseColor.rgb*vec3(1.,.35,.2)*sss*.35*max(uSol.y,0.)*(1.-uNoche);}';
+const PIEL='if(true){float sss=pow(1.-clamp(dot(normalize(vViewPosition),normal),0.,1.),3.);totalEmissiveRadiance+=diffuseColor.rgb*vec3(1.,.35,.2)*sss*.35*max(uSol.y,0.)*(1.-uNoche);}';
 let nm=0;
 // Reglas del material según su nombre: pintura, vidrio, caucho, piel o tela
 function viste(o,tam,cat){const usa=new Set();o.traverse(m=>{if(!m.isMesh)return;m.castShadow=m.receiveShadow=true;m.frustumCulled=!m.isSkinnedMesh;const uno=q=>{const n=(q.name||'').toLowerCase();let r;

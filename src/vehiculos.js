@@ -102,8 +102,8 @@ const ABO=`attribute vec4 aDa;attribute float aFr;varying vec4 vDa;varying float
 export class Flota{
   constructor(esc){this.k={};this.estado={value:0};
     const din={din:1};this.mP=parche(new T.MeshPhysicalMaterial({metalness:0,roughness:.42,clearcoat:1,clearcoatRoughness:.05,envMapIntensity:1.15}),{id:'pint',...din,u:{tPl:{value:placas()}},
-      cabV:ABO+`attribute float aK;attribute vec4 aC,aV,aD,aEst;attribute vec2 aN;varying vec2 vN2;varying float vK;varying vec3 vL;varying vec4 vC4,vV4,vD4,vE4;varying float vN;`,v:`vK=aK;vL=position;vC4=aC;vV4=aV;vD4=aD;vE4=aEst;vN2=aN;vN=fract(sin(dot(instanceColor.rgb,vec3(37.1,91.7,53.3))+aEst.x*0.)*4375.5);transformed=abolla(transformed,aDa);`,
-      cabF:`varying vec4 vDa;varying float vDn;float hd(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}varying vec2 vN2;varying float vK;varying vec3 vL;varying vec4 vC4,vV4,vD4,vE4;varying float vN;uniform sampler2D tPl;float gVid=0.,gNeg=0.,gMt=0.;vec3 gE=vec3(0.);
+      cabV:ABO+`attribute float aK;attribute vec4 aC,aV,aD,aEst;attribute vec2 aN;varying vec2 vN2;varying float vK;varying vec3 vL;flat varying vec4 vC4,vV4,vD4,vE4;flat varying float vN;`,v:`vK=aK;vL=position;vC4=aC;vV4=aV;vD4=aD;vE4=aEst;vN2=aN;vN=fract(sin(dot(instanceColor.rgb,vec3(37.1,91.7,53.3))+aEst.x*0.)*4375.5);transformed=abolla(transformed,aDa);`,
+      cabF:`varying vec4 vDa;varying float vDn;float hd(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}varying vec2 vN2;varying float vK;varying vec3 vL;flat varying vec4 vC4,vV4,vD4,vE4;flat varying float vN;uniform sampler2D tPl;float gVid=0.,gNeg=0.,gMt=0.;vec3 gE=vec3(0.);
         float li(float d,float w){float a=fwidth(d)*.7+1e-5;return 1.-smoothstep(w-a,w+a,abs(d));}float de(float d){float a=fwidth(d)*.7+1e-5;return smoothstep(a,-a,d);}
         float rr(vec2 p,vec2 b,float r){vec2 q=abs(p)-b+r;return length(max(q,0.))+min(max(q.x,q.y),0.)-r;}`,
       color:`if(vC4.w>.5){float X=abs(vL.x),Y=vL.y,Z=vL.z,tp=vC4.w,l2=vD4.x,W=vD4.y,b0=vD4.z,hb=vD4.w,ta=vV4.x,tb=vV4.y,tc=vV4.z,td=vV4.w,zB=vC4.z;vec3 pt=diffuseColor.rgb;

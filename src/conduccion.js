@@ -34,7 +34,7 @@ export function carro(v,ac,gi,fm,dt,t,moj,pe,mot){
   v.wr=r;v.axf=axf;v.der=des;v.dirR=-v.gi*1.05;const s=sin(v.h),c=cos(v.h);v.vf=v.vx*s+v.vz*c;v.con=1;return [axf,r*v.vf]}
 // ── Caballito: el jinete jala el manubrio y sostiene la moto en la rueda de atrás. Con gas sube y sin gas baja;
 // si se le va la mano con el gas, se va de espaldas ──
-function caballito(v,ac,dt,fm){const V=v.vf||0,h=min(dt,.05),on=v.cbo&&!fm&&V>(v.wa>.1?1.6:3)&&!v.ai;v.wa||=0;v.ww||=0;
+export function caballito(v,ac,dt,fm){const V=v.vf||0,h=min(dt,.05),on=v.cbo&&!fm&&V>(v.wa>.1?1.6:3)&&!v.ai;v.wa||=0;v.ww||=0;
   if(on){v.wt=(v.wt||0)+h;v.we=ci((v.we||0)+h*(ac>.1?.085:ac<-.1?-.9:-.24),0,.75);const ob=ac<-.1?.22:.60+v.we+.035*sin(v.wt*3.1);v.ww+=((ob-v.wa)*26-v.ww*7.5)*h}
   else{v.we=0;v.ww-=(v.wa>0?7.5:0)*h}
   v.wa+=v.ww*h;if(v.wa<=0){if(v.ww<-.9)v.wg=-v.ww;v.wa=0;v.ww=max(0,v.ww);if(!on)v.wt=0}if(v.wa>1.24&&on)v.atrasc=1}

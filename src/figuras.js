@@ -13,7 +13,7 @@ const CUPO={minima:0,baja:4,media:6,alta:8,ultra:8};
 const MAPA={Bip01:0,Bip01_Spine:1,Bip01_Spine1:2,Bip01_Spine2:2,Bip01_Neck:3,Bip01_Head:4};
 for(const [l,a,p] of [['L',5,11],['R',8,14]])['UpperArm','Forearm','Hand'].forEach((n,i)=>MAPA[`Bip01_${l}_${n}`]=a+i),['Thigh','Calf','Foot'].forEach((n,i)=>MAPA[`Bip01_${l}_${n}`]=p+i);
 const HIJO={UpperArm:'Forearm',Forearm:'Hand',Thigh:'Calf',Calf:'Foot'};
-const SSS='{float sss=pow(1.-max(dot(normalize(vViewPosition),normal),0.),3.);totalEmissiveRadiance+=diffuseColor.rgb*vec3(1.,.35,.2)*sss*.30*max(uSol.y,0.)*(1.-uNoche);}';
+const SSS='{float sss=pow(1.-clamp(dot(normalize(vViewPosition),normal),0.,1.),3.);totalEmissiveRadiance+=diffuseColor.rgb*vec3(1.,.35,.2)*sss*.30*max(uSol.y,0.)*(1.-uNoche);}';
 // La camisa cambia de color y la piel de tono sin tocar costuras, sombras ni estampado
 const TINTE=`{vec3 a=diffuseColor.rgb;float l_=dot(a,vec3(.3333));float pi_=smoothstep(1.45,1.95,a.r/max(a.b,.003))*smoothstep(1.12,1.32,a.r/max(a.g,.003))*smoothstep(.012,.03,a.r);
   #ifdef TELA
