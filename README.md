@@ -94,3 +94,5 @@ Tipografías: Sedgwick Ave Display, Anton y Barlow Semi Condensed, servidas por 
 Personas de cerca: ocho modelos y sus animaciones de [Microsoft Rocketbox](https://github.com/microsoft/Microsoft-Rocketbox) (MIT, © 2020 Microsoft; licencia en [activos/personajes/LICENCIA-ROCKETBOX.md](activos/personajes/LICENCIA-ROCKETBOX.md)), convertidos a `.glb` con texturas de 1024 px y sin huesos faciales. `src/elenco.js` dice quién usa cada uno y `src/figuras.js` los mueve. De lejos se dibujan las personas esculpidas por código, con la misma ropa.
 
 Librerías: [three.js](https://threejs.org/) (MIT) y [earcut](https://github.com/mapbox/earcut) (ISC).
+
+Antes de publicar corre `node herramientas/version.mjs`: marca cada módulo con su huella para que el navegador no mezcle archivos viejos con nuevos.

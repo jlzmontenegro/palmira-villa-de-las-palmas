@@ -2,7 +2,7 @@ import {curva} from './curva.js';
 import {cargaGente} from './gente.js';
 // Carga de datos abiertos ya procesados y consultas espaciales del mundo.
 const BASE=new URL('../datos/',import.meta.url).href;
-async function bin(n){const r=await fetch(BASE+n);if(!r.ok)throw new Error('No se pudo cargar '+n);const b=await r.arrayBuffer(),u=new Uint8Array(b);
+async function bin(n){const r=await fetch(BASE+n,{cache:'no-cache'});if(!r.ok)throw new Error('No se pudo cargar '+n);const b=await r.arrayBuffer(),u=new Uint8Array(b);
   if(u[0]===0x1f&&u[1]===0x8b)return new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();return b}
 const json=async n=>JSON.parse(new TextDecoder().decode(await bin(n)));
 export const C=250;
