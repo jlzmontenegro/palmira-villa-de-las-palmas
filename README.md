@@ -17,7 +17,7 @@ Mundo abierto en el navegador sobre Palmira, Valle del Cauca (Colombia). Calles,
 | H, R, C, M | Pito, radio, cámara, mapa |
 | P | Contador de cuadros |
 
-En la dirección se puede fijar `?calidad=baja|media|alta|ultra`, `&hora=18.2` y `&clima=sol|lluvia`.
+En la dirección se puede fijar `?calidad=minima|baja|media|alta|ultra`, `&hora=18.2` y `&clima=sol|lluvia`.
 
 ## De dónde sale cada cosa
 
@@ -33,11 +33,12 @@ En la dirección se puede fijar `?calidad=baja|media|alta|ultra`, `&hora=18.2` y
 ### Qué es real y qué es inferido
 
 - **Real:** trazado y nombres de las calles, huella y altura de los edificios, forma del terreno, cruces con semáforo, parques, comercios con nombre.
-- **Inferido por reglas:** farolas, carros estacionados, señales de PARE, muchas cebras, buena parte de los árboles, y el color y las ventanas de cada fachada.
-- **Aproximado:** la Catedral, la estatua del Parque Bolívar y el avión del Bosque Municipal se modelaron a mano.
-- El modelo de terreno de 5 m del IGAC no estuvo disponible (su servidor respondía con error), por eso el relieve viene de las curvas de nivel.
+- **Inferido por reglas:** posición exacta de farolas y postes de semáforo (en el andén de cada cruce), carros estacionados, señales de PARE, muchas cebras, buena parte de los árboles, y el color y las ventanas de cada fachada.
+- **Modelado a mano mirando fotos:** la Catedral, el Parque Bolívar y sus victorias, la torre de la Alcaldía, la Estación del Ferrocarril, los Bomberos y el arco y el obelisco del Parque La Factoría. Las medidas son aproximadas. La tribuna y las torres del estadio y el avión del Bosque Municipal no tuvieron foto de referencia.
+- **Fotos de referencia** (no se incluyen en el juego): [Wikimedia Commons](https://commons.wikimedia.org/wiki/Category:Palmira,_Valle_del_Cauca), de C arango, Martinduquea y Diego Carrejo Murillo, entre otros.
+- El modelo de terreno de 5 m del IGAC no estuvo disponible (sus servidores fallaron o pidieron credencial), por eso el relieve viene de las curvas de nivel.
 
-Los datos derivados de `datos/` conservan la licencia de su fuente (ODbL para OpenStreetMap, CC BY-SA 4.0 para el catastro). Personajes e historias son ficción.
+Los datos derivados de `datos/` conservan la licencia de su fuente (ODbL para OpenStreetMap, CC BY-SA 4.0 para el catastro). Personajes e historias son ficción. Los sonidos se sintetizan en el navegador; no hay grabaciones.
 
 ## Desarrollo
 
@@ -45,6 +46,6 @@ Los datos derivados de `datos/` conservan la licencia de su fuente (ODbL para Op
 npm run servir      # http://localhost:8123
 ```
 
-`herramientas/1-edificios.mjs`, `2-ciudad.mjs` y `3-horizonte.mjs` convierten los datos de origen en los archivos de `datos/`.
+`herramientas/1-edificios.mjs`, `2-ciudad.mjs` y `3-horizonte.mjs` convierten los datos de origen en los archivos de `datos/`. `4-personas.mjs` esculpe las personas y `5-postes.mjs` saca de la calzada los postes que el inventario ubica en ella (se ejecuta después de `2-ciudad.mjs`).
 
 Librerías: [three.js](https://threejs.org/) (MIT) y [earcut](https://github.com/mapbox/earcut) (ISC).

@@ -18,24 +18,24 @@ export class Post{
         if(uMB>.01&&c0.a>.5){vec4 q=uPrev*vec4(z>=1.?uCam+normalize(P-uCam)*5000.:P,1.);vec2 pu=q.xy/q.w*.5+.5;vec2 ve=(vUv-pu)*uMB;float l=length(ve*uPx);if(l>.8){ve*=min(1.,46./l);float w=1.,j=ign(gl_FragCoord.xy)-.5;for(int i=0;i<9;i++){vec4 s=texture2D(tCol,vUv+ve*((float(i)+.5+j)/9.-.5));float k=step(.5,s.a);c+=s.rgb*k;w+=k;}c/=w;}}
         vec4 vo=vec4(0.);{vec2 e=2./uPx;for(int i=0;i<4;i++)vo+=texture2D(tVol,vUv+(vec2(float(i&1),float(i>>1))-.5)*e)*.25;}
         vec3 v=P-uCam;float D=length(v);v/=D;if(z<1.){c*=vo.g;vec3 ex;vec3 in_=dispersa(normalize(vec3(v.x,max(v.y,.02),v.z)),D,ex);c=c*ex+in_;}
-        if(uVol>.5){float co=dot(v,uSol);float ph=.0796*(1.-.5)/pow(1.5-1.414*co,1.5);c+=uSolC2*ph*vo.r*(.045+.05*uBruma+uLlu*.03);}
+        if(uVol>.5){float co=dot(v,uSol);float ph=.0796*(1.-.5)/pow(1.5-1.414*co,1.5);c+=uSolC2*ph*vo.r*(.020+.022*uBruma+uLlu*.02);}
         gl_FragColor=vec4(min(c,vec3(400.)),1.);}`,this.uM);
     this.uB={t:{value:null},e:{value:new T.Vector2()},p:{value:0}};
     this.mD=m(`uniform sampler2D t;uniform vec2 e;uniform float p;void main(){vec3 s=vec3(0.);float w=0.;for(int y=-1;y<=1;y++)for(int x=-1;x<=1;x++){vec3 c=texture2D(t,vUv+vec2(x,y)*e*1.2).rgb;float k=(x==0?2.:1.)*(y==0?2.:1.);if(p>.5)k/=1.+max(c.r,max(c.g,c.b))*.12;s+=c*k;w+=k;}gl_FragColor=vec4(s/w,1.);}`,this.uB);
     this.mU=m(`uniform sampler2D t;uniform vec2 e;void main(){vec3 s=vec3(0.);for(int y=-1;y<=1;y++)for(int x=-1;x<=1;x++)s+=texture2D(t,vUv+vec2(x,y)*e).rgb*(x==0?2.:1.)*(y==0?2.:1.);gl_FragColor=vec4(s/16.*.82,1.);}`,this.uB,{blending:T.AdditiveBlending,transparent:true});
     this.uE={t:{value:null},a:{value:null},k:{value:1}};this.mE=m(`uniform sampler2D t,a;uniform float k;void main(){float s=0.,w=0.;for(int y=0;y<6;y++)for(int x=0;x<8;x++){vec2 u=(vec2(x,y)+.5)/vec2(8.,6.);vec3 c=texture2D(t,u).rgb;float q=mix(.4,1.,exp(-dot(u-.5,u-.5)*5.));s+=log(max(dot(c,vec3(.2126,.7152,.0722)),1e-4))*q;w+=q;}float l=exp(s/w),p=texture2D(a,vec2(.5)).r;if(!(p>0.&&p<1e4))p=l;gl_FragColor=vec4(p+(l-p)*k,0.,0.,1.);}`,this.uE);
-    this.uF={tC:{value:null},tB:{value:null},tX:{value:null},uT:U.uT,uNoche:U.uNoche,uPx:this.uM.uPx,uBl:{value:.07},uDano:{value:0},uFx:{value:1},uGris:{value:0},uExp:{value:1},uLlu:U.uLlu,uSol:U.uSol};
-    this.mF=m(`uniform sampler2D tC,tB,tX;uniform float uT,uNoche,uBl,uDano,uFx,uGris,uExp,uLlu;uniform vec2 uPx;uniform vec3 uSol;
+    this.uF={tC:{value:null},tB:{value:null},tX:{value:null},uT:U.uT,uNoche:U.uNoche,uPx:this.uM.uPx,uBl:{value:.016},uDano:{value:0},uFx:{value:1},uGris:{value:0},uExp:{value:1},uRefE:{value:.23},uLlu:U.uLlu,uSol:U.uSol};
+    this.mF=m(`uniform sampler2D tC,tB,tX;uniform float uRefE,uT,uNoche,uBl,uDano,uFx,uGris,uExp,uLlu;uniform vec2 uPx;uniform vec3 uSol;
       vec3 aces(vec3 v){v=mat3(.59719,.076,.0284,.35458,.90834,.13383,.04823,.01566,.83777)*v;vec3 a=v*(v+.0245786)-.000090537,b=v*(.983729*v+.4329510)+.238081;return clamp(mat3(1.60475,-.10208,-.00327,-.53108,1.10813,-.07276,-.07367,-.00605,1.07602)*(a/b),0.,1.);}
       vec3 lee(vec2 u){return texture2D(tC,u).rgb;}
-      void main(){vec2 d=vUv-.5;float r2=dot(d,d);vec3 c;if(uFx>.5){float ca=r2*.0035;c=vec3(lee(vUv+d*ca).r,lee(vUv).g,lee(vUv-d*ca).b);}else{vec2 e=1./uPx;vec3 a=lee(vUv),n=lee(vUv+vec2(0.,-e.y)),s=lee(vUv+vec2(0.,e.y)),o=lee(vUv+vec2(-e.x,0.)),q=lee(vUv+vec2(e.x,0.));vec3 W=vec3(.3,.6,.1);float la=dot(a,W),mx=max(la,max(max(dot(n,W),dot(s,W)),max(dot(o,W),dot(q,W)))),mn=min(la,min(min(dot(n,W),dot(s,W)),min(dot(o,W),dot(q,W))));c=mx-mn>mx*.15?(a*2.+n+s+o+q)/6.:a;}
+      void main(){vec2 d=vUv-.5;float r2=dot(d,d);vec3 c;if(uFx>.5){vec2 e=1./uPx;vec3 a=lee(vUv),n=(lee(vUv+vec2(0.,-e.y))+lee(vUv+vec2(0.,e.y))+lee(vUv+vec2(-e.x,0.))+lee(vUv+vec2(e.x,0.)))*.25;c=max(a+clamp((a-n)*.35,-a*.25,a*.25),0.);}else{vec2 e=1./uPx;vec3 a=lee(vUv),n=lee(vUv+vec2(0.,-e.y)),s=lee(vUv+vec2(0.,e.y)),o=lee(vUv+vec2(-e.x,0.)),q=lee(vUv+vec2(e.x,0.));vec3 W=vec3(.3,.6,.1);float la=dot(a,W),mx=max(la,max(max(dot(n,W),dot(s,W)),max(dot(o,W),dot(q,W)))),mn=min(la,min(min(dot(n,W),dot(s,W)),min(dot(o,W),dot(q,W))));c=mx-mn>mx*.15?(a*2.+n+s+o+q)/6.:a;}
         c=mix(c,texture2D(tB,vUv).rgb,uBl);
-        float lu=texture2D(tX,vec2(.5)).r;float ex=clamp(mix(.195,.115,uNoche)/max(lu,.0006),.035,mix(3.2,5.,uNoche))*uExp;c*=ex;
+        float lu=texture2D(tX,vec2(.5)).r;float ex=clamp(mix(.175,.115,uNoche)/max(lu,.0006),.035,mix(3.2,5.,uNoche))*uExp;float dia=(1.-uNoche)*(1.-uLlu*.8)*smoothstep(.12,.4,uSol.y);ex=mix(ex,exp(mix(log(ex),log(uRefE),.62)),dia);c*=ex;
         c=aces(c*1.18);
         // gradación: sombras frías, luces cálidas, atardecer dorado
         float l=dot(c,vec3(.2126,.7152,.0722));float at=smoothstep(.42,.04,uSol.y)*smoothstep(-.12,.02,uSol.y)*(1.-uLlu);
-        vec3 som=mix(vec3(.985,1.,1.02),vec3(.90,.98,1.12),uNoche),luz=mix(vec3(1.03,1.005,.965),vec3(1.09,1.,.86),at);c*=mix(som,luz,smoothstep(.05,.75,l));c=mix(vec3(l),c,1.12-.2*uLlu-uGris);c=mix(c,c*c*(3.-2.*c),.22);
-        c=pow(max(c,0.),vec3(1./2.2));c*=1.-r2*.55;c=mix(c,vec3(.55,.02,.02),uDano*smoothstep(.08,.5,r2));c+=(fract(sin(dot(gl_FragCoord.xy+fract(uT)*97.,vec2(12.9898,78.233)))*43758.5453)-.5)*.018;gl_FragColor=vec4(c,1.);}`,this.uF);
+        vec3 som=mix(vec3(1.,1.,1.),vec3(.90,.98,1.12),uNoche),luz=mix(vec3(1.015,1.,.98),vec3(1.07,1.,.89),at);c*=mix(som,luz,smoothstep(.05,.75,l));c=mix(vec3(l),c,1.04-.12*uLlu-uGris);c=mix(c,c*c*(3.-2.*c),.22);
+        c=pow(max(c,0.),vec3(1./2.2));c*=1.-r2*.16;c=mix(c,vec3(.55,.02,.02),uDano*smoothstep(.08,.5,r2));c+=(fract(sin(dot(gl_FragCoord.xy+fract(uT)*97.,vec2(12.9898,78.233)))*43758.5453)-.5)*.006;gl_FragColor=vec4(c,1.);}`,this.uF);
     this.prevVP=new T.Matrix4();this.ex=[0,1].map(()=>new T.WebGLRenderTarget(1,1,{type:T.HalfFloatType,depthBuffer:false,minFilter:T.NearestFilter,magFilter:T.NearestFilter}));this.pri=true}
   tam(w,h,cfg){this.w=w;this.h=h;this.cfg=cfg;for(const k of ['rt','rc','rv'])this[k]?.dispose();for(const b of this.bl||[])b.dispose();const o={type:T.HalfFloatType,depthBuffer:false};
     this.rt=new T.WebGLRenderTarget(w,h,{type:T.HalfFloatType,samples:cfg.msaa});this.rt.depthTexture=new T.DepthTexture(w,h,T.UnsignedIntType);this.rc=new T.WebGLRenderTarget(w,h,o);this.rv=new T.WebGLRenderTarget(w>>1,h>>1,o);

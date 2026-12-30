@@ -1,3 +1,4 @@
+import {cargaGente} from './gente.js';
 // Carga de datos abiertos ya procesados y consultas espaciales del mundo.
 const BASE=new URL('../datos/',import.meta.url).href;
 async function bin(n){const r=await fetch(BASE+n);if(!r.ok)throw new Error('No se pudo cargar '+n);const b=await r.arrayBuffer(),u=new Uint8Array(b);
@@ -7,8 +8,8 @@ export const C=250;
 export const M={};
 export const clave=(i,j)=>i*1000+j;
 export async function cargar(prog){
-  let k=0;const p=f=>f.then(v=>{prog(++k/6);return v});
-  const [ed,re,su,ca,lu,ho]=await Promise.all([p(bin('edificios.bin.gz')),p(bin('relieve.bin.gz')),p(bin('suelo.bin.gz')),p(json('calles.json.gz')),p(json('lugares.json.gz')),p(bin('horizonte.bin.gz'))]);
+  let k=0;const p=f=>f.then(v=>{prog(++k/7);return v});
+  const [ed,re,su,ca,lu,ho]=await Promise.all([p(bin('edificios.bin.gz')),p(bin('relieve.bin.gz')),p(bin('suelo.bin.gz')),p(json('calles.json.gz')),p(json('lugares.json.gz')),p(bin('horizonte.bin.gz')),p(bin('personas.bin.gz').then(cargaGente))]);
   const {box,g,nx,nz}=ca;Object.assign(M,{box,g,nx,nz,mx:ca.mx,mz:ca.mz,m:ca.m,suelo:new Uint8Array(su),nombres:ca.nombres,barrios:lu.barrios.map(b=>({n:b[0],x:b[1]/10,z:b[2]/10}))});
   const h16=new Uint16Array(re);M.H=new Float32Array(h16.length);for(let i=0;i<h16.length;i++)M.H[i]=h16[i]/100-100; // 1000 msnm = 0
   // edificios por celda
@@ -21,13 +22,15 @@ export async function cargar(prog){
   M.aceras=ca.aceras.map(a=>{const p=pts(a[1]);let L=0;const s=[0];for(let i=2;i<p.length;i+=2){L+=Math.hypot(p[i]-p[i-2],p[i+1]-p[i-1]);s.push(L)}return {w:Math.abs(a[0])/10,s:s,lado:Math.sign(a[0]),p,L}});
   M.cebras=ca.cebras;M.pares=ca.pares;
   M.semaforos=ca.semaforos.map((s,id)=>{const ps=[];for(let i=0;i<s[3].length;i+=3)ps.push({x:s[3][i]/10,z:s[3][i+1]/10,brazo:s[3][i+2]});return {id,n:s[0],x:s[1]/10,z:s[2]/10,ps,des:(id*13.7)%44}});
-  M.zonas=lu.zonas.map(z=>{const p=pts(z[2]);let x=0,y=0;for(let i=0;i<p.length;i+=2){x+=p[i];y+=p[i+1]}return {k:z[0],n:z[1],p,dep:z[3],x:x/(p.length/2),z:y/(p.length/2)}});
+  M.zonas=lu.zonas.map(z=>{const p=pts(z[2]);let x=0,y=0;for(let i=0;i<p.length;i+=2){x+=p[i];y+=p[i+1]}if(z[1]==='Parque Bolívar'){const n=p.length/2;for(let i=0;i<p.length;i+=2){p[i]+=(p[i]-x/n)*.10;p[i+1]+=(p[i+1]-y/n)*(p[i+1]<y/n?.24:.08)}}return {k:z[0],n:z[1],p,dep:z[3],x:x/(p.length/2),z:y/(p.length/2)}});
   M.lugares=lu.lugares.map(l=>({n:l[0],c:l[1],x:l[2]/10,z:l[3]/10,nx:l[4]===undefined?null:l[4]/100,nz:l[5]/100,w:l[6]/10}));
   M.arboles=[];for(let i=0;i<lu.arboles.length;i+=4)M.arboles.push({x:lu.arboles[i]/10,z:lu.arboles[i+1]/10,t:lu.arboles[i+2],s:lu.arboles[i+3]/20});
   M.postes=[];for(let i=0;i<lu.postes.length;i+=5)M.postes.push({x:lu.postes[i]/10,z:lu.postes[i+1]/10,a:lu.postes[i+2]/100,prev:lu.postes[i+3],av:lu.postes[i+4]});
   {const u=new Uint16Array(ho);M.hor={A:u[0],R:u[1],h:u.subarray(2)}}
   // índices por celda
   const idx=(arr,f)=>{const m=new Map();for(const o of arr){const [x,z]=f(o),k=clave(Math.floor(x/C),Math.floor(z/C));let a=m.get(k);if(!a)m.set(k,a=[]);a.push(o)}return m};
+  // luminarias del Parque Bolívar
+  for(const [x,z] of [[-30,-30],[-8,-36],[16,-32],[38,-28],[-32,-4],[-12,8],[20,-8],[38,4],[-30,18],[8,24],[28,24]]){if(M.arboles.some(t=>Math.hypot(t.x-x,t.z-z)<2.2))continue;const h=Math.atan2(2-x,-5-z);M.postes.push({x,z,a:h,prev:-1,av:1})}
   M.arbC=idx(M.arboles,o=>[o.x,o.z]);M.posC=idx(M.postes,o=>[o.x,o.z]);M.lugC=idx(M.lugares.filter(l=>l.nx!==null),o=>[o.x,o.z]);
   M.aceC=idx(M.aceras,a=>{const k=(a.p.length>>2)*2;return [a.p[k],a.p[k+1]]});M.zonC=idx(M.zonas,z=>[z.x,z.z]);
   M.cebC=idx(M.cebras,c=>[c[0]/10,c[1]/10]);M.parC=idx(M.pares,c=>[c[0]/10,c[1]/10]);
@@ -38,13 +41,20 @@ export async function cargar(prog){
 const kt=(x,z)=>Math.floor(x/60)*10007+Math.floor(z/60);
 // Altura del suelo: misma triangulación que la malla visible.
 export function alt(x,z){const {box,g,nx,nz,H}=M;let u=(x-box.x0)/g,v=(z-box.z0)/g;u=u<0?0:u>nx-1.001?nx-1.001:u;v=v<0?0:v>nz-1.001?nz-1.001:v;const i=u|0,j=v|0;u-=i;v-=j;const k=j*nx+i,a=H[k],b=H[k+1],c=H[k+nx],d=H[k+nx+1];return u+v<1?a+(b-a)*u+(c-a)*v:d+(c-d)*(1-u)+(b-d)*(1-v)}
+// Superficie visible: asfalto, andén, zonas verdes o tierra, en una rejilla de 0,5 m por celda de 250 m.
+export const BASE_T=-.06;export const altoVia=c=>.05+(9-c)*.005;const NP=500,pis=new Map();const ALZ={parque:.02,pasto:.02,bosque:.02,cementerio:.02,plaza:.02,futbol:.045,cancha:.045,parqueadero:.045};
+function hacePiso(ci,cj){const g=new Uint8Array(NP*NP),x0=ci*C,z0=cj*C;const franja=(p,w,h)=>{const v=Math.round((h-BASE_T)*400);for(let i=2;i<p.length;i+=2){const ax=p[i-2],az=p[i-1],bx=p[i],bz=p[i+1],L=Math.hypot(bx-ax,bz-az),n=Math.max(1,Math.ceil(L/6));if(Math.max(ax,bx)<x0-w||Math.min(ax,bx)>x0+C+w||Math.max(az,bz)<z0-w||Math.min(az,bz)>z0+C+w)continue;for(let k=0;k<n;k++){const px=ax+(bx-ax)*k/n,pz=az+(bz-az)*k/n,qx=ax+(bx-ax)*(k+1)/n,qz=az+(bz-az)*(k+1)/n;const i0=Math.max(0,Math.floor((Math.min(px,qx)-w-x0)*2)),i1=Math.min(NP-1,Math.ceil((Math.max(px,qx)+w-x0)*2)),j0=Math.max(0,Math.floor((Math.min(pz,qz)-w-z0)*2)),j1=Math.min(NP-1,Math.ceil((Math.max(pz,qz)+w-z0)*2));const dx=qx-px,dz=qz-pz,l=dx*dx+dz*dz||1;for(let j=j0;j<=j1;j++)for(let i_=i0;i_<=i1;i_++){const X=x0+(i_+.5)/2-px,Z=z0+(j+.5)/2-pz;let t=(X*dx+Z*dz)/l;t=t<0?0:t>1?1:t;const a=X-dx*t,b=Z-dz*t;if(a*a+b*b<=w*w){const o=j*NP+i_;if(g[o]<v)g[o]=v}}}}};
+  for(let i=ci-1;i<=ci+1;i++)for(let j=cj-1;j<=cj+1;j++)for(const z of M.zonC.get(clave(i,j))||[]){const h=ALZ[z.k];if(h===undefined)continue;const v=Math.round((h-BASE_T)*400);const p=z.p;let a=1e9,b=1e9,c=-1e9,d=-1e9;for(let q=0;q<p.length;q+=2){a=Math.min(a,p[q]);c=Math.max(c,p[q]);b=Math.min(b,p[q+1]);d=Math.max(d,p[q+1])}for(let y=Math.max(0,Math.floor((b-z0)*2));y<=Math.min(NP-1,(d-z0)*2);y++){const Z=z0+(y+.5)/2,xs=[];for(let q=0,r=p.length-2;q<p.length;r=q,q+=2)if((p[q+1]>Z)!==(p[r+1]>Z))xs.push((p[r]-p[q])*(Z-p[q+1])/(p[r+1]-p[q+1])+p[q]);xs.sort((m,n)=>m-n);for(let q=0;q+1<xs.length;q+=2)for(let x=Math.max(0,Math.round((xs[q]-x0)*2));x<Math.min(NP,(xs[q+1]-x0)*2);x++){const o=y*NP+x;if(g[o]<v)g[o]=v}}}
+  const ya=new Set();for(let x=x0-60;x<=x0+C+60;x+=30)for(let z=z0-60;z<=z0+C+60;z+=30)for(const e of M.rejT.get(kt(x,z))||[]){if(ya.has(e)||e.cruz)continue;ya.add(e);franja(e.p,e.w/2,altoVia(e.c))}
+  for(let i=ci-1;i<=ci+1;i++)for(let j=cj-1;j<=cj+1;j++)for(const a of M.aceC.get(clave(i,j))||[])franja(a.p,a.w/2,.17);return g}
+export function piso(x,z){const ci=Math.floor(x/C),cj=Math.floor(z/C),k=clave(ci,cj);let g=pis.get(k);if(!g){if(pis.size>40)pis.delete(pis.keys().next().value);pis.set(k,g=hacePiso(ci,cj))}return alt(x,z)+BASE_T+g[Math.min(NP-1,(z-cj*C)*2|0)*NP+Math.min(NP-1,(x-ci*C)*2|0)]/400}
 export function tramosCerca(x,z,R=60){const s=new Set();for(let i=-1;i<=1;i++)for(let j=-1;j<=1;j++){const a=M.rejT.get(kt(x+i*R,z+j*R));if(a)for(const e of a)s.add(e)}return s}
 export function calleEn(x,z,maxc=6,R=45){let m=R,r=null;for(const e of R>60?M.tramos:tramosCerca(x,z)){if(e.c>maxc||e.cruz||R>60&&e.L<30)continue;for(let i=2;i<e.p.length;i+=2){const q=seg(x,z,e.p[i-2],e.p[i-1],e.p[i],e.p[i+1]);if(q.d<m){m=q.d;r={e,d:q.d,s:e.s[i/2-1]+q.t*(e.s[i/2]-e.s[i/2-1]),x:q.x,z:q.z}}}}return r}
 export function seg(x,z,ax,az,bx,bz){const dx=bx-ax,dz=bz-az,l=dx*dx+dz*dz;let t=l?((x-ax)*dx+(z-az)*dz)/l:0;t=t<0?0:t>1?1:t;const px=ax+dx*t,pz=az+dz*t;return {d:Math.hypot(x-px,z-pz),t,x:px,z:pz}}
 // Punto y dirección a distancia s de un tramo o acera
 export function enLinea(e,s,o={}){const S=e.s,p=e.p;s=s<0?0:s>e.L?e.L:s;let i=1;while(i<S.length-1&&S[i]<s)i++;const l=S[i]-S[i-1]||1,t=(s-S[i-1])/l,k=i*2;o.dx=(p[k]-p[k-2])/l;o.dz=(p[k+1]-p[k-1])/l;o.x=p[k-2]+(p[k]-p[k-2])*t;o.z=p[k-1]+(p[k+1]-p[k-1])*t;return o}
 export const dentro=(p,x,z)=>{let c=false;for(let i=0,j=p.length-2;i<p.length;j=i,i+=2)if((p[i+1]>z)!==(p[j+1]>z)&&x<(p[j]-p[i])*(z-p[i+1])/(p[j+1]-p[i+1])+p[i])c=!c;return c};
-export function nombreDe(x,z){const a=calleEn(x,z,6);if(!a||!a.e.n)return a?'Vía sin nombre':'Zona de caña';const n=M.nombres[a.e.n];let m=70,cr='';for(const k of [a.e.a,a.e.b]){const N=M.nodos[k],d=Math.hypot(N.x-x,N.z-z);if(d<m)for(const f of N.e)if(f.n&&f.n!==a.e.n&&f.c<=6){m=d;cr=M.nombres[f.n];break}}return cr?n+' con '+cr:n}
+export function nombreDe(x,z){if(Math.hypot(x+704,z-108)<62)return 'Estadio Francisco Rivera Escobar';if(M.zp===undefined)M.zp=M.zonas.find(q=>q.n==='Parque Bolívar')||null;if(M.zp&&dentro(M.zp.p,x,z))return 'Parque Bolívar';const a=calleEn(x,z,6);if(!a||!a.e.n)return a?'Vía sin nombre':M.suelo&&M.suelo[((z-M.box.z0)/M.m|0)*M.mx+((x-M.box.x0)/M.m|0)]===1?'Zona de caña':'Villa de las Palmas';const n=M.nombres[a.e.n];let m=70,cr='';for(const k of [a.e.a,a.e.b]){const N=M.nodos[k],d=Math.hypot(N.x-x,N.z-z);if(d<m)for(const f of N.e)if(f.n&&f.n!==a.e.n&&f.c<=6){m=d;cr=M.nombres[f.n];break}}return cr?n+' con '+cr:n}
 export function barrioDe(x,z){let m=700,r=Math.hypot(x,z)<650?'Centro':'';if(r)m=260;for(const b of M.barrios){const d=Math.hypot(b.x-x,b.z-z);if(d<m){m=d;r=b.n}}return r}
 
 // ── Colisiones: muros de edificios en rejilla fina, por celdas cargadas a demanda ──
