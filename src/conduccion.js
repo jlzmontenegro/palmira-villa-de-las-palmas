@@ -36,8 +36,8 @@ export function carro(v,ac,gi,fm,dt,t,moj,pe,mot){
 export function moto(v,ac,gi,fm,dt,t,moj,pe,mot){
   const mu=1.12*(1-.30*moj)*(v.tie?(v.tipo==='doble'?.95:.76):1),L=2*t.ej,kd=arrastre(t),n=ceil(dt/.0125),h=dt/n;let r=0,ax=0;
   for(let i=0;i<n;i++){let s=sin(v.h),c=cos(v.h);let vf=v.vx*s+v.vz*c,vl=-v.vx*c+v.vz*s;const V=abs(vf);let fre=0;ax=0;
-    if(ac>0)ax=vf<-.5?12:motor(v,t,ac,vf,h)*mot*ac;else{motor(v,t,0,vf,h);if(ac<0){if(vf>.4)fre=11*-ac;else ax=-2.2*max(0,1+vf/2.2)*-ac}else fre=1.0}if(fm)fre=max(fre,5.5);
-    fre=min(fre,mu*G);ax-=sign(vf)*min(V/h,fre+.30)+kd*vf*V+pe*9;
+    if(ac>0)ax=vf<-.5?12:motor(v,t,ac,vf,h)*mot*ac;else{motor(v,t,0,vf,h);if(ac<0){if(vf>.4)fre=11*(v.pf||1)*-ac;else ax=-2.2*max(0,1+vf/2.2)*-ac}else fre=1.0}if(fm)fre=max(fre,5.5);
+    fre=min(fre,mu*G*(v.pf||1));ax-=sign(vf)*min(V/h,fre+.30)+kd*vf*V+pe*9;
     // frenar gasta agarre: no se puede acostar igual
     const q=ss(1.2,6.5,V),lim=atan(mu*sqrt(max(.25,1-(fre/(mu*G*1.25))**2)))*q,F=ci(gi,-1,1)*lim;v.phi??=v.gl||0;v.vph??=0;const w0=V>18?5.6:7.2;v.vph=ci(v.vph+((F-v.phi)*w0*w0-1.8*w0*v.vph)*h,-2.7,2.7);v.phi=ci(v.phi+v.vph*h,-.92,.92);
     v.gi+=(gi*.60-v.gi)*min(1,h*7);const lento=vf*tan(v.gi)/L,rap=G*tan(v.phi)/max(V,2.5)*sign(vf||1),k=ss(2.5,6,V);r=ci(lento*(1-k)+rap*k,-2.1,2.1);
