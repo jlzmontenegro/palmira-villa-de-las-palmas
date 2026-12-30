@@ -80,7 +80,13 @@ La partida se guarda en el navegador (`localStorage`). La historia, las bandas, 
 - **Fotos de referencia** (no se incluyen en el juego): [Wikimedia Commons](https://commons.wikimedia.org/wiki/Category:Palmira,_Valle_del_Cauca), de C arango, Martinduquea y Diego Carrejo Murillo, entre otros.
 - El modelo de terreno de 5 m del IGAC no estuvo disponible (sus servidores fallaron o pidieron credencial), por eso el relieve viene de las curvas de nivel.
 
-Los datos derivados de `datos/` conservan la licencia de su fuente (ODbL para OpenStreetMap, CC BY-SA 4.0 para el catastro). Personajes e historias son ficción. Los sonidos se sintetizan en el navegador. La única excepción son las tres emisoras en vivo, que llegan de la señal pública de cada una y dependen de ella.
+Los datos derivados de `datos/` conservan la licencia de su fuente (ODbL para OpenStreetMap, CC BY-SA 4.0 para el catastro). Personajes e historias son ficción. Los sonidos se sintetizan en el navegador, salvo las grabaciones de `datos/sonidos.bin`, recortadas y normalizadas para el juego:
+
+- Disparos: [Gunshot sounds](https://opengameart.org/content/gunshot-sounds), de Vincent Sevedge. La página los publica como CC0 y la nota del archivo como [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/); se da el crédito.
+- Recargas (CC0): [Gun reload sounds](https://opengameart.org/content/gun-reload-sounds), [Handgun reload](https://opengameart.org/content/handgun-reload-sound-effect) y [Shotgun reload](https://opengameart.org/content/shotgun-reload-sound-effects).
+- Motor de carro (CC0): [Racing car engine sound loops](https://opengameart.org/content/racing-car-engine-sound-loops).
+
+Las emisoras en vivo llegan de la señal pública de cada una y dependen de ella.
 
 ## Realismo y modelos propios
 
