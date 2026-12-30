@@ -35,6 +35,7 @@ export class Protagonista{
     const c=F.clone;F.clone=x=>x;const q=this.q=F.toma(b,true);F.clone=c;this.o=q.o;q.her=this.her;q.R=1;const N={};q.hs.forEach(h=>N[h.name]=h);this.N=N;
     // fase en que el pie izquierdo llega más adelante en cada ciclo, para que el paso grabado y el del juego vayan juntos
     this.fa={};for(const k of ['caminar','correr']){const y=F.cic.m[k];let z=-1e9,f=0;for(let i=0;i<40;i++){for(const h of q.hs){const r=y.t[h.name]?.quaternion;if(r)h.quaternion.fromArray(r.evaluate(y.d*i/40))}q.m.updateMatrixWorld(true);const a=N.Bip01_L_Foot.getWorldPosition(v1).z-N.Bip01_R_Foot.getWorldPosition(e1).z;if(a>z){z=a;f=i/40}}this.fa[k]=f}
+    g.queda.add(this.o); // dentro de los edificios se esconde la ciudad, pero él no
     this.on=true;g.her.m.count=0;this.o.visible=false}
   actualiza(dt,p,H){const F=this.g.fig,q=this.q,r=H.ropa,u=this.u,h=this.her,M=p.pose||0,k=min(1,dt*9);
     u.uC1.value.set(...r.c1);u.uC2.value.set(...r.c2);u.uC4.value.set(...r.c4);u.uZa.value.set(...(ZAP(r.zap)));u.uPat.value=r.pat||0;u.uLar.value=H.lar||0;u.uBar.value=r.barba?1:.12;u.uTat.value=r.tat?1:0;const ti=r.tin;u.uTin.value.set(...(ti||[0,0,0]),ti?1:0);
