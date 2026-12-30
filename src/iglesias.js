@@ -10,7 +10,9 @@ const PD=2,VI=4,MU=[.185,.205,.240],ZO=[.125,.140,.165],BL=[.66,.665,.64],MA=[.0
 const IG=marco(230.6,-21.1,.158,-.9874),CO=marco(243.4,7.6,.185,-.983);
 const caja=(F,a0,a1,b0,b1)=>[...F.W(a0,b0),...F.W(a1,b0),...F.W(a1,b1),...F.W(a0,b1)];
 M.reemplazo.push(caja(IG,-11,12.5,-42,4),caja(CO,-16,17.5,-24,3));
-export function jardinCarmen(M){for(const [a,b,t,s] of [[8,8,1,.92],[4,13,1,1],[-4,13,1,.96],[-8,8,1,.9],[-12.5,13,0,1.2]]){const [x,z]=IG.W(a,b);M.arboles.push({x,z,t,s})}}
+export function jardinCarmen(M){for(const [a,b,t,s] of [[8,8,1,.92],[4,13,1,1],[-4,13,1,.96],[-8,8,1,.9],[-12.5,13,0,1.2]]){const [x,z]=IG.W(a,b);M.arboles.push({x,z,t,s})}
+  // Samanes del corredor verde de la carrera 27, entre las calles 32 y 33
+  for(const [x,z,s] of [[313,-193,1.15],[334,-190,1],[352,-187,1.05],[272,-196,.95]])if(!M.arboles.some(t=>Math.hypot(t.x-x,t.z-z)<5))M.arboles.push({x,z,t:3,s})}
 // Caras con arcos ojivales en vez de medio punto
 class Gotica extends Cara{borde(a,b,w,h,n=12){const y=b+max(.1,h-w*.866),m=n/2,P=[[a-w/2,b]];for(let i=0;i<=m;i++){const t=i/m*PI/3;P.push([a+w/2-cos(t)*w,y+sin(t)*w])}for(let i=m-1;i>=0;i--){const t=i/m*PI/3;P.push([a-w/2+cos(t)*w,y+sin(t)*w])}P.push([a+w/2,b]);return P}
   ventana(a,b,w,h){this.vano(a,b,w,h,.20,BL,VD,.16);this.bl(a-w/2-.32,a+w/2+.32,b-.20,b,0,.24,BL,PD);this.bl(a-.03,a+.03,b,b+h-.15,.02,.07,OS,0);for(let y=b+.55;y<b+h-w*.8;y+=.55)this.bl(a-w/2+.02,a+w/2-.02,y-.02,y+.02,.02,.06,OS,0)}}
