@@ -21,7 +21,6 @@ Mundo abierto en el navegador sobre Palmira, Valle del Cauca (Colombia). Calles,
 | B | Sacar el celular |
 | T | Empezar turno (taxi, DiDi, motorratón o patrulla de policía) |
 | E | Hablar, entrar, comprar, reintentar |
-| T | Turno de taxi, motorratón o conductor DiDi |
 | H, C, M | Pito o campana del triciclo, cámara, mapa |
 | P | Cuadros por segundo y consumo |
 
@@ -42,11 +41,13 @@ En celular aparecen controles táctiles.
 - **Rampas:** siete pistas que pagan saltos, volteretas y giros. En el aire, S y W dan la voltereta; A y D, el giro.
 - **Disparar al volante:** Z y X apuntan a los lados y G dispara.
 - **Guerra de barrios:** ocho zonas que se conquistan, dan renta y hay que defender.
+- **Alkimia Pub Bar:** segundo piso frente al Cárdenas, con balcón a la calle en vivo; de noche toca una banda distinta cada vez.
+- **Expreso Pradera:** pasa por la carrera 1 y la calle 42 entre las 6 a. m. y las 10 p. m.
 - **Triciclo de mazamorra:** se vende por los barrios tocando la campana. En los parques hay puestos de cholado, chontaduro y mango biche.
 - **Policía:** cinco estrellas. Los agentes se bajan a detenerte; desde la cuarta llega un helicóptero. Si te atrapan sales de la estación con multa y sin armas. Hay agentes a pie y patrullas; robar un vehículo a la vista los pone detrás de ti.
 - **Retenes:** los guardas piden papeles, multan e inmovilizan con grúa. El vehículo se recupera en los patios.
 - **Vehículos:** motos y carros inspirados en los más comunes del país, con nombres propios y sin logotipos. Se abollan poco a poco y tumban placas y árboles.
-- **Radio:** señal en vivo de Olímpica Stereo, Boom FM y Blu Radio, tres emisoras propias y opción de apagarla.
+- **Radio:** señal en vivo de Olímpica Stereo, Boom FM, Blu Radio, La Mega, Radio Tiempo y Radio Swiss Classic, cuatro emisoras propias (salsa, cumbia, dembow y Bach) y opción de apagarla.
 - **Hospital y droguerías** para curarse.
 - **Propiedades:** siete casas donde se guarda la partida y diecinueve negocios que producen, repartidos por la ciudad; la plata se recoge al pasar por el frente.
 - **Prestamista:** al subirse a la moto verde se cobran cuotas por la ciudad.
@@ -72,6 +73,7 @@ La partida se guarda en el navegador (`localStorage`). La historia, las bandas, 
 - **Real:** trazado y nombres de las calles, huella y altura de los edificios, forma del terreno, cruces con semáforo, parques, comercios con nombre.
 - **Inferido por reglas:** posición exacta de farolas y postes de semáforo (en el andén de cada cruce), carros estacionados, señales de PARE, muchas cebras, buena parte de los árboles, y el color y las ventanas de cada fachada.
 - **Modelado a mano mirando fotos:** la Catedral, el Parque Bolívar y sus victorias, la torre de la Alcaldía, la Estación del Ferrocarril, los Bomberos y el arco y el obelisco del Parque La Factoría. Las medidas son aproximadas. La tribuna y las torres del estadio y el avión del Bosque Municipal no tuvieron foto de referencia.
+- **Carrera 28:** el Cárdenas Centro, el Liceo Femenino y la ciclovía se modelaron mirando fotos de calle de [Mapillary](https://www.mapillary.com) (CC BY-SA). No se copian imágenes.
 - **Fachadas:** el estilo (zócalos, antejardines, balcones, calados, andenes) se definió mirando Google Street View solo como referencia visual. No se copiaron fotos ni datos, y cada casa sigue siendo inventada. Las imágenes disponibles eran de 2013 a 2019.
 - **Fotos de referencia** (no se incluyen en el juego): [Wikimedia Commons](https://commons.wikimedia.org/wiki/Category:Palmira,_Valle_del_Cauca), de C arango, Martinduquea y Diego Carrejo Murillo, entre otros.
 - El modelo de terreno de 5 m del IGAC no estuvo disponible (sus servidores fallaron o pidieron credencial), por eso el relieve viene de las curvas de nivel.

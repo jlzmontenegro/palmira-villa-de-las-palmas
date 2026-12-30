@@ -1,5 +1,6 @@
 // Personas: mallas esculpidas, esqueleto de 17 huesos en una textura y marcha con cinemática inversa.
 import * as T from 'three';
+import {palillos} from './palillos.js';
 import {reparte,etnia} from './elenco.js';
 import {LOD} from './presupuesto.js';
 import {parche} from './materiales.js';
@@ -80,7 +81,7 @@ function lleva(p,v,k,izq=1){const s=p._lv||(p._lv={d:[0,0,1],e:[0,1,0],j:10}),d=
 function cauchera(p){const G=p._c||(p._c={d:[0,0,1],e:[0,1,0],j:7,g:[0,0,0]}),d=G.d,ry=raiz[1],r=1-min(1,(p.ret||0)*1.2),es=p.rec>0?0:r,bu=p.rec>0?sin(min(1,(1-p.rec)*1.05)*PI):0;if(p.apu){const i=p.inc||0,t=p.tor||0;un(d,sin(t)*cos(i),sin(i),cos(t)*cos(i));const y=1.45+ry;palma(5,.05+d[0]*.52,y+d[1]*.52-.10,d[2]*.52+.02,1,[0,1,0],.8,-.5,-.1);palma(8,mz(-.09+d[0]*mz(.36,.10,es),-.23,bu),mz(y+.03+d[1]*mz(.36,.10,es),.93+ry,bu),mz(d[2]*mz(.36,.10,es)+.04,.03,bu),1,[.2,.9,-.2],-.9,.1,-.3)}else un(d,0,-.25,.97);un(G.e,-d[1]*d[0],1-d[1]*d[1],-d[1]*d[2]);const o=W[10];G.t=p.apu?1:0;G.g[0]=o[3]-o[1]*.075;G.g[1]=o[7]-o[5]*.075;G.g[2]=o[11]-o[9]*.075;p.wa=G;p.pu=1}
 // Calcula las matrices de una persona. p: {pose,f,v,...}
 export function esqueleto(p,t){R.fill(0);fijo.fill(0);raiz[0]=raiz[1]=raiz[2]=0;p.wa=null;p.pu=p.arm?1:0;let G=null;const v=p.v||0,ps=p.pose||0,id=(p.id||0)*6.28;const am=ss(.05,.7,v),run=ss(2.1,4.4,v),r=(i,x,y=0,z=0)=>{R[i*3]=x;R[i*3+1]=y;R[i*3+2]=z};let piesIK=0,zI,yI,aI,zD,yD,aD,xI=0,xD=0;
-  if(ps===0||ps===2||ps===5||ps===7||ps===8||ps===11){const coj=min(1,p.coj||0);const hA=altura(v,(p.f||0)-Math.floor(p.f||0));pesos_(v);const S=zancada(v),d=mzM(m=>m.d),f=p.f||0,u=f-Math.floor(f),w=(u+.5)%1,co=cos(u*2*PI),se=sin(u*2*PI);const q=1-am;
+  if(ps===0||ps===2||ps===5||ps===7||ps===8||ps===11||ps===13||ps===15){const coj=min(1,p.coj||0);const hA=altura(v,(p.f||0)-Math.floor(p.f||0));pesos_(v);const S=zancada(v),d=mzM(m=>m.d),f=p.f||0,u=f-Math.floor(f),w=(u+.5)%1,co=cos(u*2*PI),se=sin(u*2*PI);const q=1-am;
     paso_(u,S,d);zI=pie[0]*am;yI=mz(.085,pie[1],am);aI=pie[2]*am;xI=pie[3];paso_(w,S,d);zD=pie[0]*am;yD=mz(.085,pie[1],am);aD=pie[2]*am;xD=pie[3];
     // quieto: el peso descansa en una pierna y cambia de vez en cuando
     const l=ci(sin(t*.35+id)*6,-1,1),br=sin(t*1.7+id)*.5+.5;if(q>0){zI+=q*(.035-.035*l);zD+=q*(.035+.035*l);raiz[0]=q*l*.020}
@@ -101,6 +102,7 @@ export function esqueleto(p,t){R.fill(0);fijo.fill(0);raiz[0]=raiz[1]=raiz[2]=0;
     // cojea: se dobla sobre la pierna mala, una mano en el muslo y la otra en la cintura
     if(coj>0){R[0]+=.10*coj;R[2]+=coj*am*.10*min(0,se);R[3]+=.17*coj;R[5]+=coj*.08;R[12]+=.16*coj;R[13]+=coj*.25*sin(t*1.3+id);if(!p.apu&&!p.arm){r(8,mz(R[24],-.34,coj),0,mz(R[26],-.02,coj));r(9,mz(R[27],-.34,coj));r(5,mz(R[15],.50,coj),0,mz(R[17],.42,coj));r(6,mz(R[18],-1.35,coj))}}
     if(ps===2){const k=sin(t*7+id)*.12;r(5,-2.75+k,0,.28);r(6,-.45);r(8,-2.75-k,0,-.28);r(9,-.45)}
+    if(ps===13||ps===15){const k=.5+.5*cos((p.be||0)*2*PI),g=ps===13?1:.55;raiz[1]=-.045-.030*k*g;R[3]+=.05;R[6]+=.06+.05*k*g;R[12]+=(.06+.26*k)*g;R[13]=.18*sin((p.be||0)*.4+id);zI=.13;zD=-.10}
     if(ps===5){r(8,-.62,.35,-.12);r(9,-1.95,0,0);r(10,-.15);r(4,.30,-.10,0)}
     if(ps===11){r(8,-1.50+.05*sin(t*2),0,-.10);r(9,-.12);r(10,-1.05);r(5,-.05,0,.12);r(6,-.25);r(4,.02,.05*sin(t*.7),0)}
     if(ps===8){r(8,-.75,-.25,-.20);r(9,-2.25);r(4,0,-.22,-.08)}
@@ -125,11 +127,12 @@ export function esqueleto(p,t){R.fill(0);fijo.fill(0);raiz[0]=raiz[1]=raiz[2]=0;
     const B=(i,s,k)=>{r(i,K(X(-1.05,k>0?-.95:.70),X(-1.25,k>0?-.80:.55),X(-.45,-.35)),0,s*K(.16,X(.26,.30),.34));r(i+1,K(X(-.55,-1.35),X(-.70,-1.05),-.65))};B(5,1,L<0?1:-1);B(8,-1,L>0?1:-1)}
   else if(ps===4){r(0,0,0,0);r(1,.05,0,.06);r(2,.02);r(4,-.12,.5,0);r(5,-.3,0,1.1);r(6,-.5);r(8,.1,0,-1.4);r(9,-.9);r(11,-.25,0,.12);r(12,.55);r(13,.5);r(14,.05,0,-.16);r(15,.2);r(16,.6)}
   else if(ps===12){raiz[1]=-.46;r(0,-.10);r(1,.04);r(2,.08);r(4,-(p.inc||0)*.4+.02,ci(p.giroA||0,-1.1,1.1)*.75,0)}
+  else if(ps===14){const k=.5+.5*cos((p.be||0)*2*PI);raiz[1]=-.43;r(0,-.04);r(1,.10);r(2,.13+.03*k);r(4,.02+.13*k,.30*sin((p.be||0)*.25),0)}
   else if(ps===6){raiz[1]=-.46;r(0,-.10);r(1,.05);r(2,.09);r(4,.05,.35*sin(t*.21+id),0)}
   // moto y bicicleta: cuerpo colocado por manos y pies
   else if(ps===1){raiz[1]=-.065;r(0,.10);r(1,.12);r(2,.14);r(3,-.05);r(4,-.24)}else if(ps===3){raiz[1]=.07;r(0,.32);r(1,.16);r(2,.16);r(3,-.14);r(4,-.42)}
   for(let i=0;i<5;i++)hueso(i);
-  if(ps===1||ps===3||ps===6||ps===12){const g=p.giro||0;if(ps===12){/* conductor: una mano en el timón y la otra con el arma por la ventana */const t=ci(p.giroA||0,-1.9,1.9),I=p.inc||0,z=t>-.55;p.izq=z;const bx=z?.40:-.20,by=1.30+raiz[1];alcanza(z?5:8,bx+sin(t)*cos(I)*.26,by+sin(I)*.3,.16+cos(t)*cos(I)*.26,z?.6:-.6,-.8,-.1,A1,A2,-1);alcanza(z?8:5,z?-.14:.14,by-.24,.42,z?-.7:.7,-.6,-.2,A1,A2,-1);for(const s of [1,-1])alcanza(s>0?11:14,s*.12,.26,.62,s*.1,.8,.6,L1,L2,1)}
+  if(ps===1||ps===3||ps===6||ps===12||ps===14){const g=p.giro||0;if(ps===14){const q=palillos(p.be||0);alcanza(8,q.d[0],q.d[1],q.d[2],-.8,-.4,-.4,A1,A2,-1);alcanza(5,q.i[0],q.i[1],q.i[2],.8,-.4,-.4,A1,A2,-1);for(const s of [1,-1])alcanza(s>0?11:14,s*.20,.085+(s<0?.03*abs(cos((p.be||0)*PI)):0),.46,s*.25,.6,1,L1,L2,1)}else if(ps===12){/* conductor: una mano en el timón y la otra con el arma por la ventana */const t=ci(p.giroA||0,-1.9,1.9),I=p.inc||0,z=t>-.55;p.izq=z;const bx=z?.40:-.20,by=1.30+raiz[1];alcanza(z?5:8,bx+sin(t)*cos(I)*.26,by+sin(I)*.3,.16+cos(t)*cos(I)*.26,z?.6:-.6,-.8,-.1,A1,A2,-1);alcanza(z?8:5,z?-.14:.14,by-.24,.42,z?-.7:.7,-.6,-.2,A1,A2,-1);for(const s of [1,-1])alcanza(s>0?11:14,s*.12,.26,.62,s*.1,.8,.6,L1,L2,1)}
     else if(ps===1){for(const s of [1,-1]){const i=s>0?5:8,j=s>0?11:14;if(s<0&&p.apu){const t=p.giroA||0,I=p.inc||0;alcanza(8,-.166+sin(t)*cos(I)*.50,1.36+raiz[1]+sin(I)*.5,.14+cos(t)*cos(I)*.50,-.5,-.8,0,A1,A2,-1)}else alcanza(i,s*.335,1.075+0,.50-s*g*.3,s*.75,-.55,-.5,A1,A2,-1);alcanza(j,s*.155,.40,.20,s*.35,.3,1,L1,L2,1)}}
     else if(ps===3){const f=p.f||0;for(const s of [1,-1]){const i=s>0?5:8,j=s>0?11:14,a=f*2*PI+(s>0?0:PI);alcanza(i,s*.235,1.05,.545-s*g*.2,s*.8,-.4,-.4,A1,A2,-1);alcanza(j,s*.10,.30+.085+sin(a)*-.16,.16+cos(a)*.16-.09,s*.1,.3,1,L1,L2,1)}}
     else for(const s of [1,-1]){alcanza(s>0?5:8,s*.10,.62,.30,s*.8,-.2,-.6,A1,A2,-1);alcanza(s>0?11:14,s*.11,.085,.42,0,.6,1,L1,L2,1)}
@@ -137,6 +140,7 @@ export function esqueleto(p,t){R.fill(0);fijo.fill(0);raiz[0]=raiz[1]=raiz[2]=0;
     for(const i of [7,10]){R[i*3]=ps===6?.2:-.55;hueso(i)}return W}
   for(let i=5;i<11;i++)hueso(i);
   if(ps===10){const k=p.k??-1,w=max(0,-k),q=max(0,k),m3=(a,b,c)=>q<.5?mz(a,b,ss(0,.5,q)):mz(b,c,ss(.5,1,q));alcanza(8,-m3(.11,.15,.13),mz(m3(.47,.50,.73),1.02,w),mz(m3(-.13,.10,.13),.16,w),-.7,-.4,-.4,A1,A2,-1);hueso(10);alcanza(5,m3(.30,.24,.15),mz(m3(.06,.46,1.06),1.00,w),mz(m3(-.66,.02,-.13),.14,w),.8,-.1,-.7,A1,A2,-1);hueso(7)}
+  if(ps===13){const b=p.be||0,u=.05*sin(b*2*PI),l=.44+.07*((Math.floor(b/4)*7)%3)-.0,x=-.10+cos(.33)*l,y=1.02+sin(.33)*l;palma(8,-.11,1.03+u,.30,1,null,-.8,-.3,-.5);palma(5,x,y-.02,.245,1,null,.6,-.8,-.1)}else if(ps===15){const b=p.be||0,w=.5+.5*sin(b*PI/8);palma(8,-.035,1.43,.25,1,null,-.7,-.7,-.2);palma(5,mz(.20,.34,w),mz(1.18,1.62,w),mz(.26,.20,w),1,null,.8,-.6,-.1)}
   if(G)empuna(p,G);else if(p.arm==='cauchera'&&(ps===0||ps===7))cauchera(p);
   if(p.larga&&(ps===0||ps===7)&&!(p.gol>0)){const re=(p.ret||0)*(p.arm==='escopeta'||p.arm==='hechiza'?1:.45),bo=p.bom>0?sin(PI*ci((1-p.bom-.28)/.62,0,1)):0,vo=p.arm==='volador';const I=p.apu?(p.inc||0):-.55,to=p.tor||0,ci_=cos(I),si=sin(I),ct=cos(to),st=sin(to),y0=1.36+raiz[1],rc=p.rec>0?sin(min(1,p.rec*3)*PI*.5):0;const q=(i,x,y,z,px)=>{const Y=y0+y*ci_+z*si,Z=z*ci_-y*si+(ag2(p)*.16);alcanza(i,x*ct+Z*st,Y,Z*ct-x*st,px,-.8,-.25,A1,A2,-1);hueso(i+2)};R[21]=-.12;R[30]=-.12;if(p.apu){if(vo){q(8,-.18,.02,.22,-.7);q(5,-.13,.02,.47,.45)}else{q(8,-.125,-.055+re*.025,.20-re*.07,-.55);q(5,.005-rc*.03,-.045-rc*.16+re*.03,.47-rc*.18-re*.07-bo*.13,.45)}}else{q(8,-.17,-.17,.14,-.6);q(5,.075,-.10-rc*.1,.43-rc*.12,.6)}}
   if((ps===0||ps===7)&&!(p.gol>0)){const q=p.rec>0?recarga(p):null;if(q)lleva(p,q.v,q.w);else if(p.cel>.02)lleva(p,CEL_,p.cel,0);else if(p.cub>.02&&p.arm&&FUE_[p.arm])lleva(p,p.larga?CUB.larga:CUB.corta,p.cub)}

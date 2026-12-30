@@ -95,7 +95,7 @@ function meteMuro(ax,az,bx,bz,y,ve=0){const o=[ax,az,bx,bz,y,ve];const n=Math.ma
 export const muroExtra=meteMuro;
 export function prepara(x,z,R=70){if(INT.d)return;for(let i=Math.floor((x-R)/C);i<=Math.floor((x+R)/C);i++)for(let j=Math.floor((z-R)/C);j<=Math.floor((z+R)/C);j++){const k=clave(i,j);if(hechas.has(k))continue;hechas.add(k);const c=M.edif.get(k);
   if(c)leerEdif(c,(p,pisos,u,conv,fr)=>{if(esQuitado(p))return;const a=areaP(p);if(!conv&&a>260)return;metePol(p);const y=alt(p[0],p[1])+(conv?pisos*3.2:2.6);for(let q=0,r=p.length-2;q<p.length;r=q,q+=2)meteMuro(p[r],p[r+1],p[q],p[q+1],y)});
-  for(const t of M.arbC.get(k)||[])if(!t.caido)fijo(t.x,t.z,t.t===1?.22:.28*Math.max(.7,t.s),5).arb=t;for(const t of M.posC.get(k)||[])fijo(t.x,t.z,.18,8)}}
+  for(const t of M.arbC.get(k)||[])if(!t.caido){const f=fijo(t.x,t.z,t.t>2?.95*t.s:t.t===1?.22:.28*Math.max(.7,t.s),t.t>2?9:5);if(t.t<3)f.arb=t}for(const t of M.posC.get(k)||[])fijo(t.x,t.z,.18,8)}}
 export const areaP=p=>{let a=0;for(let i=0,j=p.length-2;i<p.length;j=i,i+=2)a+=p[j]*p[i+1]-p[i]*p[j+1];return Math.abs(a/2)};
 // Empuja un círculo fuera de muros y postes. Devuelve normal acumulada o null.
 const res={nx:0,nz:0,x:0,z:0,p:0};

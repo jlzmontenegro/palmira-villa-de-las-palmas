@@ -9,7 +9,7 @@ const {sin,cos,PI,abs,hypot}=Math;
 const LA=1,PD=2,TE=3,VI=4,LU=5;
 const cLA=[.56,.27,.185],cPD=[.57,.53,.47],cTE=[.47,.20,.12],cVI=[.02,.024,.03],cBL=[.74,.72,.66],cOC=[.66,.55,.38],cNE=[.03,.03,.035];
 // Fachada: a = a lo largo, b = altura, c = hacia fuera
-class Cara{constructor(g,o,a){this.g=g;this.o=o;this.ux=cos(a);this.uz=-sin(a);this.nx=sin(a);this.nz=cos(a)}
+export class Cara{constructor(g,o,a){this.g=g;this.o=o;this.ux=cos(a);this.uz=-sin(a);this.nx=sin(a);this.nz=cos(a)}
   p(a,b,c){return [this.o[0]+this.ux*a+this.nx*c,this.o[1]+b,this.o[2]+this.uz*a+this.nz*c]}
   q(P,col,k){this.g.cuad(...P.map(v=>this.p(...v)),col,k)}
   placa(a0,a1,b0,b1,c,col,k){this.q([[a0,b0,c],[a1,b0,c],[a1,b1,c],[a0,b1,c]],col,k)}

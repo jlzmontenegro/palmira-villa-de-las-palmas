@@ -10,7 +10,7 @@ export function motor(v,t,ac,vf,dt){
   if(v.tcm<=0){if(g<5&&x(g)>(ac>.1?.94:.62)){g++;v.tcm=t.moto?.13:t.L>5.5?.42:.24}else if(g>1&&x(g)<(ac>.1?.48:.36)){g--;v.tcm=.12}}
   v.mar=g;v.vuel=ci(x(g),0,1.05);return t.ac*EMP[g-1]*par(v.vuel)*(v.tcm>0?.15:1)}
 const arrastre=t=>((t.elec?t.ac*.20:t.ac*EMP[4]*par(.96))-.35)/(t.vm*t.vm);
-const TRAS=new Set(['deportivo','lujo','camioneta','bus','camion','grua']);
+const TRAS=new Set(['deportivo','lujo','camioneta','bus','expreso','camion','grua']);
 // ── Carro: dos ejes, llantas que patinan al pasar su límite y peso que se va adelante al frenar y atrás al acelerar ──
 export function carro(v,ac,gi,fm,dt,t,moj,pe,mot){
   const a=t.ej,L=2*a,gr=t.L>5.5,mu=(gr?.72:1.24)*(1-.30*moj)*(v.tie?.80:1),alto=gr?1.05:t.ht>1.7?.68:.54,tras=TRAS.has(v.tipo),kd=arrastre(t);

@@ -9,6 +9,8 @@ export class Cobertura{
   busca(){const J=this.g.J,y=J.y+.6;let b=null,m=1e9;prepara(J.x,J.z,12);
     for(let i=0;i<28;i++){const a=i/28*2*PI,s=sin(a),c=cos(a),r=rayo(J.x,J.z,y,s,c,0,R0);if(r>=R0)continue;const p=r-.45*cos(a-J.h);if(p<m){m=p;b={a,r}}}
     let W=null;if(b){const s=sin(b.a),c=cos(b.a),q=choca(J.x+s*(b.r-.04),J.z+c*(b.r-.04),.2,y);if(q){const nx=q.nx,nz=q.nz,x=J.x+s*b.r+nx*DM,z=J.z+c*b.r+nz*DM;if(rayo(x,z,y,-nx,-nz,0,DM+.3)<DM+.3)W={x,z,nx,nz,baja:rayo(x,z,J.y+1.35,-nx,-nz,0,DM+.4)>=DM+.4}}}
+    // En esquinas y salientes la normal del choque sale en diagonal: vale la dirección del punto más cercano del muro
+    if(b&&!W){let r=R0,a=0;for(let i=0;i<72;i++){const h=i/72*2*PI,q=rayo(J.x,J.z,y,sin(h),cos(h),0,R0);if(q<r){r=q;a=h}}if(r<R0){const nx=-sin(a),nz=-cos(a),x=J.x-nx*(r-DM),z=J.z-nz*(r-DM);if(rayo(x,z,y,-nx,-nz,0,DM+.3)<DM+.3)W={x,z,nx,nz,baja:rayo(x,z,J.y+1.35,-nx,-nz,0,DM+.4)>=DM+.4}}}
     let V=null;for(const v of this.g.sim.V){const t=TIPOS[v.tipo];if(t.bici||v.est==='vagon'||hypot(v.vx||0,v.vz||0)>1)continue;const X=J.x-v.x,Z=J.z-v.z;if(X*X+Z*Z>90||abs(J.y-v.y)>1.4)continue;const s=sin(v.h),c=cos(v.h),f=X*s+Z*c,l=-X*c+Z*s,df=max(0,abs(f)-t.L/2),dl=max(0,abs(l)-t.W/2),d=hypot(df,dl);if(d>R0-.3)continue;
       const la=t.moto||dl>=df,nx=la?-c*sign(l):s*sign(f),nz=la?s*sign(l):c*sign(f),p=d-.45*-(nx*sin(J.h)+nz*cos(J.h));if(p<m){m=p;V={v,la,sg:sign(la?l:f)||1,u:la?f:l,baja:t.L<5.6||!!t.moto}}}
     return V||W}
