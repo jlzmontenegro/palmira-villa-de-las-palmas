@@ -11,7 +11,7 @@ export class Celular{
     const h=g.hud,m=h.mensaje.bind(h);h.mensaje=(q,t,d)=>{this.guarda(q,t);m(q,t,d)}}
   get L(){const p=this.g.vida.pro;return p.chat||(p.chat=[])}
   guarda(q,t,m){const L=this.L,h=this.g.hora;L.push({q,t,m,h:String(h|0).padStart(2,'0')+':'+String(h%1*60|0).padStart(2,'0'),n:1});if(L.length>70)L.splice(0,L.length-70);if(this.ab){if(this.chat===q)L.at(-1).n=0;this.pinta()}this.cuenta()}
-  cuenta(){const n=this.L.filter(m=>m.n).length,e=$('nuevos');if(this.nn!==n){this.nn=n;e.textContent=n>9?'9+':n;e.parentNode.classList.toggle('hay',n>0)}}
+  cuenta(){const n=this.L.filter(m=>m.n).length,e=$('nuevos');const tk=this.g.mando?.on?'▲':'B';if(this.tk!==tk){this.tk=tk;e.nextElementSibling.textContent=tk}if(this.nn!==n){this.nn=n;e.textContent=n>9?'9+':n;e.parentNode.classList.toggle('hay',n>0);document.body.classList.toggle('msj',n>0)}}
   alterna(){this.ab?this.cierra():this.muestra()}
   muestra(){const g=this.g;if(g.cine||!g.J.vivo||g.ints.jue)return;this.ab=true;this.chat=null;this.sel=0;$('fono').hidden=false;document.body.classList.add('fono');$('cel').classList.remove('ver');g.son.tono?.(880,.05,.05,'triangle');this.pinta()}
   cierra(){if(!this.ab)return;this.ab=false;$('fono').hidden=true;document.body.classList.remove('fono')}

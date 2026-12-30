@@ -35,7 +35,7 @@ export async function cargar(prog){
   M.cebras=ca.cebras;M.pares=ca.pares;
   M.semaforos=ca.semaforos.map((s,id)=>{const ps=[];for(let i=0;i<s[3].length;i+=3)ps.push({x:s[3][i]/10,z:s[3][i+1]/10,brazo:s[3][i+2]});return {id,n:s[0],x:s[1]/10,z:s[2]/10,ps,des:(id*13.7)%44}});
   M.zonas=lu.zonas.map(z=>{const p=pts(z[2]);let x=0,y=0;for(let i=0;i<p.length;i+=2){x+=p[i];y+=p[i+1]}if(z[1]==='Parque Bolívar'){const n=p.length/2;for(let i=0;i<p.length;i+=2){p[i]+=(p[i]-x/n)*.10;p[i+1]+=(p[i+1]-y/n)*(p[i+1]<y/n?.24:.08)}}return {k:z[0],n:z[1],p,dep:z[3],x:x/(p.length/2),z:y/(p.length/2)}});
-  M.lugares=lu.lugares.map(l=>({n:l[0],c:l[1],x:l[2]/10,z:l[3]/10,nx:l[4]===undefined?null:l[4]/100,nz:l[5]/100,w:l[6]/10}));
+  M.lugares=lu.lugares.map(l=>({n:l[0],c:l[1],x:l[2]/10,z:l[3]/10,nx:l[4]===undefined?null:l[4]/100,nz:l[5]/100,w:l[6]/10,y:(l[7]||342)/100,h:(l[8]||0)/100,sa:(l[9]||7)/100}));
   M.arboles=[];for(let i=0;i<lu.arboles.length;i+=4)M.arboles.push({x:lu.arboles[i]/10,z:lu.arboles[i+1]/10,t:lu.arboles[i+2],s:lu.arboles[i+3]/20});
   {const f=new Set('-985.5,1738.1 -956.7,1739.5 -991.8,1736.2 2048.2,2529.6 2603,2450.1 2566.2,2436.5 -1716.9,2015 -2065.7,2121.7 -1763.6,2029.3 -1774.3,2033.1 -2869.1,1520.1 -2348.6,1655.3 -2747.7,1527.2 -2099.4,1579.3 -2062.1,1568.2 -1907.1,1521.8 -2110.5,1583.3 -1901.1,1520.3'.split(' '));/* árboles que el mapa ubica sobre la calzada */M.arboles=M.arboles.filter(t=>!f.has(t.x+','+t.z))}
   M.postes=[];for(let i=0;i<lu.postes.length;i+=5)M.postes.push({x:lu.postes[i]/10,z:lu.postes[i+1]/10,a:lu.postes[i+2]/100,prev:lu.postes[i+3],av:lu.postes[i+4]});

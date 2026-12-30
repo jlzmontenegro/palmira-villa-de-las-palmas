@@ -7,10 +7,12 @@ import {ropa} from './gente.js';
 import {pesos} from './hud.js';
 const {sin,cos,PI,min,max,abs,hypot,atan2,round,random:az}=Math,de=l=>l[az()*l.length|0];
 // Dónde esperan, hacia dónde miran y de qué pelaje es cada caballo
-const PU=[{x:-14,z:-41,h:2.8,capa:'tordillo',c:[.76,.74,.69]},{x:24,z:-35.5,h:2.75,capa:'castano',c:[.30,.035,.035]}];
+const PU=[{x:-14,z:-41,h:2.8,capa:'tordillo',c:[.80,.79,.75]},{x:24,z:-35.5,h:2.75,capa:'castano',c:[.80,.79,.75]}];
 const NE=[.03,.03,.035],RO=[.36,.05,.05],OR=[.52,.40,.15],MD=[.16,.075,.035];
 const ZA=-1.60,ZD=-.05,RA=.54,RD=.43;
-function coche(c){const g=new G();
+// Carruaje blanco, como manda la tradición del parque
+const BL=[.78,.77,.73],CO=[.70,.67,.60];
+function coche(c){const NE=BL,MD=[.62,.60,.55],g=new G();
   // caja abierta: costados curvos con grueso, piso y espaldar
   const E=[[-2.02,.50,.98,1.62],[-1.90,.565,.80,1.63],[-1.70,.595,.70,1.57],[-1.50,.60,.66,1.44],[-1.30,.595,.64,1.22],[-1.10,.58,.635,1.04],[-.88,.56,.63,.955],[-.66,.54,.64,.95],[-.50,.525,.68,1.06],[-.36,.505,.76,1.25],[-.22,.48,.88,1.36]],ff=[.80,.94,1,.995,.975],pt=(e,j,o)=>[(e[1]-o)*ff[j],e[2]+(e[3]-e[2])*j/4,e[0]];
   for(const s of [-1,1]){const X=q=>[q[0]*s,q[1],q[2]];for(let i=1;i<E.length;i++){const a=E[i-1],b=E[i];for(let j=0;j<4;j++){g.cuad(X(pt(a,j,0)),X(pt(b,j,0)),X(pt(b,j+1,0)),X(pt(a,j+1,0)),c);g.cuad(X(pt(a,j,.045)),X(pt(b,j,.045)),X(pt(b,j+1,.045)),X(pt(a,j+1,.045)),[.20,.03,.03])}g.cuad(X(pt(a,4,0)),X(pt(b,4,0)),X(pt(b,4,.045)),X(pt(a,4,.045)),OR)}}
@@ -24,16 +26,16 @@ function coche(c){const g=new G();
   g.cuad([-.44,.92,-.24],[.44,.92,-.24],[.44,1.02,.22],[-.44,1.02,.22],MD);g.cuad([-.44,1.02,.22],[.44,1.02,.22],[.42,1.40,.32],[-.42,1.40,.32],NE);
   for(const s of [-1,1]){g.caja(s*.74,.50,-.92,.22,.03,.34,NE);g.cil([s*.60,.76,-.92],[s*.74,.50,-.92],.014,.014,5,NE)}
   // capota plegable con sus arcos
-  const Pc=(q,x)=>[x,1.55+sin(q)*.90,-1.50+cos(q)*.84];for(let i=0;i<9;i++){const t=1.62+i*.205,u=t+.205;g.cuad(Pc(t,-.62),Pc(t,.62),Pc(u,.62),Pc(u,-.62),i%2?NE:[.042,.042,.048]);for(const s of [-1,1])g.tri([s*.62,1.55,-1.50],Pc(t,s*.62),Pc(u,s*.62),NE)}for(const t of [1.62,2.24,2.85])for(const s of [-1,1])g.cil([s*.635,1.55,-1.50],Pc(t,s*.635),.014,.012,5,OR);g.cil(Pc(1.62,-.64),Pc(1.62,.64),.018,.018,6,NE);
+  const Pc=(q,x)=>[x,1.55+sin(q)*.90,-1.50+cos(q)*.84];for(let i=0;i<9;i++){const t=1.62+i*.205,u=t+.205;g.cuad(Pc(t,-.62),Pc(t,.62),Pc(u,.62),Pc(u,-.62),i%2?CO:[.66,.63,.56]);for(const s of [-1,1])g.tri([s*.62,1.55,-1.50],Pc(t,s*.62),Pc(u,s*.62),NE)}for(const t of [1.62,2.24,2.85])for(const s of [-1,1])g.cil([s*.635,1.55,-1.50],Pc(t,s*.635),.014,.012,5,OR);g.cil(Pc(1.62,-.64),Pc(1.62,.64),.018,.018,6,NE);
   // guardabarros, ballestas y ejes
   for(const [z,R,w] of [[ZA,RA+.09,.13],[ZD,RD+.07,.11]])for(const s of [-1,1])for(let i=0;i<9;i++){const a=.18+i*.30,b=a+.30,p=(q,x)=>[s*x,R*sin(q)+(z===ZA?RA:RD),z-cos(q)*R];g.cuad(p(a,.71-w/2),p(a,.71+w/2),p(b,.71+w/2),p(b,.71-w/2),NE)}
   for(const [z,R] of [[ZA,RA],[ZD,RD]]){g.cil([-.68,R,z],[.68,R,z],.030,.030,7,NE);for(const s of [-1,1])for(let i=0;i<6;i++){const f=q=>[s*.46,R+.06+.09*sin(q*PI),z-.36+.72*q];g.cil(f(i/6),f((i+1)/6),.020,.020,5,NE)}g.cil([0,R+.02,z],[0,.74,z],.045,.045,6,NE)}
   // faroles de latón
   for(const s of [-1,1]){g.caja(s*.56,1.34,-.30,.11,.19,.11,[1,.82,.45],5);for(const y of [1.235,1.445])g.caja(s*.56,y,-.30,.135,.022,.135,OR);g.cil([s*.56,1.45,-.30],[s*.56,1.54,-.30],.055,.006,6,OR);g.cil([s*.47,1.25,-.30],[s*.56,1.25,-.30],.012,.012,5,OR)}
   return g.geo()}
-function rueda(R,n){const g=new G(),K=28;for(let i=0;i<K;i++){const a=i/K*2*PI,b=(i+1)/K*2*PI,p=(q,r)=>[0,sin(q)*r,cos(q)*r];g.cil(p(a,R-.022),p(b,R-.022),.025,.025,6,NE,0,false);g.cil(p(a,R-.052),p(b,R-.052),.020,.020,5,MD,0,false)}for(let i=0;i<n;i++){const a=i/n*2*PI;g.cil([0,sin(a)*.05,cos(a)*.05],[0,sin(a)*(R-.05),cos(a)*(R-.05)],.017,.012,5,MD,0,false)}g.cil([-.09,0,0],[.09,0,0],.062,.050,10,OR);return g.geo()}
+function rueda(R,n){const MD=BL,g=new G(),K=28;for(let i=0;i<K;i++){const a=i/K*2*PI,b=(i+1)/K*2*PI,p=(q,r)=>[0,sin(q)*r,cos(q)*r];g.cil(p(a,R-.022),p(b,R-.022),.025,.025,6,NE,0,false);g.cil(p(a,R-.052),p(b,R-.052),.020,.020,5,MD,0,false)}for(let i=0;i<n;i++){const a=i/n*2*PI;g.cil([0,sin(a)*.05,cos(a)*.05],[0,sin(a)*(R-.05),cos(a)*(R-.05)],.017,.012,5,MD,0,false)}g.cil([-.09,0,0],[.09,0,0],.062,.050,10,OR);return g.geo()}
 // Varas, tiros y riendas: giran con el caballo (origen en el eje delantero)
-function varas(){const g=new G();for(const s of [-1,1]){const L=[[.40,.62,0],[.40,.78,.45],[.385,.98,.95],[.375,1.06,1.75],[.36,1.10,2.20]];for(let i=1;i<L.length;i++)g.cil([s*L[i-1][0],...L[i-1].slice(1)],[s*L[i][0],...L[i].slice(1)],.030,.028,7,MD);g.cil([s*.36,1.10,2.20],[s*.352,1.10,2.24],.034,.030,7,OR);g.cil([s*.33,1.12,1.93],[s*.40,.80,.30],.009,.009,4,NE);
+function varas(){const MD=BL,g=new G();for(const s of [-1,1]){const L=[[.40,.62,0],[.40,.78,.45],[.385,.98,.95],[.375,1.06,1.75],[.36,1.10,2.20]];for(let i=1;i<L.length;i++)g.cil([s*L[i-1][0],...L[i-1].slice(1)],[s*L[i][0],...L[i].slice(1)],.030,.028,7,MD);g.cil([s*.36,1.10,2.20],[s*.352,1.10,2.24],.034,.030,7,OR);g.cil([s*.33,1.12,1.93],[s*.40,.80,.30],.009,.009,4,NE);
     const r=[[.10,1.82,-.12],[.16,1.62,.75],[.20,1.545,1.66],[.12,1.66,2.36],[.075,1.505,2.90]];for(let i=1;i<r.length;i++)g.cil([s*r[i-1][0],...r[i-1].slice(1)],[s*r[i][0],...r[i].slice(1)],.0075,.0075,4,NE,0,false)}g.cil([-.40,.62,0],[.40,.62,0],.030,.030,7,MD);return g.geo()}
 TIPOS.carroza={n:'Carroza',L:5.3,W:1.5,vm:7,ac:2.1,masa:1.6,r:RA,ej:1.6,bici:1,carr:1};
 export class Carrozas{
