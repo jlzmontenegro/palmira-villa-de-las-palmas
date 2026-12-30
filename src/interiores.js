@@ -59,7 +59,7 @@ export class Interiores{
     let b=null,m=9;for(const p of s.pts){if(p.no?.())continue;const d=hypot(J.x-s.X-p.x,J.z-s.Z-p.z);const e=d+(p.con?.8:0)-(p.mi?4:0);if(d<p.r&&e<m){m=e;b=p}}if(b&&J.vivo&&!J.sen)g.vida.cerca={id:'int',a:b.a,n:'',f:b.sal?()=>{if(this.rob)this.rob=null;this.sale()}:b.f}}
   agente(x,z,arm){const g=this.g,s=this.s;const p=g.com.crea(s.X+x,s.Z+z,{bando:'poli',arm,sal:80,al:1});p.a={L:0,p:[0,0]};return p}
   // Personas de adentro cuando están tranquilas
-  gente(p,dt){const J=this.g.J,s=this.s;if(!s)return;p.vr=0;if(p.est===1){p.pose=2;p.aga=1;return}p.pose=p.ps||0;let h=p.h0;if(p.baila!==undefined){const t=this.g.sim.t*4.2+p.baila*PI*2;p.vr=1.05;p.f+=dt*1.05;p.x=s.X+p.lx+sin(t*.5)*.10;p.h=p.h0+sin(t*.5)*.5+(sin(t*.125)>.92?t*2:0);p.y=alt(p.x,p.z);return}
+  gente(p,dt){const J=this.g.J,s=this.s;if(!s)return;p.vr=0;if(p.est===1){p.pose=2;p.aga=1;return}p.pose=p.ps||0;let h=p.h0;if(p.mueve){p.mueve(p,dt);return}if(p.baila!==undefined){const t=this.g.sim.t*4.2+p.baila*PI*2;p.vr=1.05;p.f+=dt*1.05;p.x=s.X+p.lx+sin(t*.5)*.10;p.h=p.h0+sin(t*.5)*.5+(sin(t*.125)>.92?t*2:0);p.y=alt(p.x,p.z);return}
     if(p.eq||p.arb)return;if(p.at&&hypot(J.x-p.x,J.z-p.z)<4.5&&!p.ps){h=atan2(J.x-p.x,J.z-p.z)}p.h+=atan2(sin(h-p.h),cos(h-p.h))*min(1,dt*4);if(p.dice&&!p.yaD&&hypot(J.x-p.x,J.z-p.z)<3.6){p.yaD=1;this.dice(...p.dice)}}
   dibuja(){const s=this.s,c=this.g.com,A=this.A||(this.A=new T.Matrix4());if(!s)return;for(const [id,x,y,z,ry] of s.ex){A.makeRotationY(ry||0);A.setPosition(s.X+x,s.y+y,s.Z+z);c.ponArma(id,A)}}
   dice(q,t,d){this.g.hud.dice(q,t,d||2.2+t.length*.055)}

@@ -19,7 +19,7 @@ Mundo abierto en el navegador sobre Palmira, Valle del Cauca (Colombia). Calles,
 | X | Agacharse |
 | V | Cubrirse en muros, carros y motos |
 | B | Sacar el celular |
-| T | Empezar turno (taxi, DiDi, motorratón o patrulla de policía) |
+| T | Empezar turno (taxi, DiDi, motorratón o patrulla de policía o paseo en carroza) |
 | E | Hablar, entrar, comprar, reintentar |
 | H, C, M | Pito o campana del triciclo, cámara, mapa |
 | P | Cuadros por segundo y consumo |
@@ -35,7 +35,7 @@ En celular aparecen controles táctiles.
 - **Armas:** machete, pistola, subfusil, escopeta, fusil y granadas, con recarga, cobertura y chaleco. Contiene violencia; la sangre se puede apagar en el menú.
 - **Armas escondidas:** raqueta matamosquitos, chancla, palo de guadua, cauchera, escopeta hechiza, lanzavoladores y una espada en la Catedral.
 - **Interiores:** Catedral, Teatro Municipal, Alcaldía, bancos, estadio, hospital, colegios, universidades, oficinas públicas, minimarkets, casas, tiendas de armas, peluquerías, almacenes de ropa y zapatos, concesionarios y tiendas de «Todo a $ 5.000». Por dentro son inventados.
-- **Noche y servicios:** discotecas, un bar en segundo piso, comidas rápidas, repuestos para moto, spa, estudios de tatuaje y consultorios de odontología, oftalmología y psicología. Todos tienen algo que hacer y aparecen en misiones.
+- **Noche y servicios:** discotecas, un bar en segundo piso, comidas rápidas, repuestos para moto, spa, estudios de tatuaje y consultorios de odontología, oftalmología y psicología. En las discotecas hay un número acrobático en la pista cada dos minutos. Todos tienen algo que hacer y aparecen en misiones.
 - **Aeropuerto:** al noroccidente, con terminal, pista y un avión que despega y aterriza. Su forma y distancia están adaptadas al borde del mapa.
 - **Tráfico aéreo:** de vez en cuando cruzan jets altos con una estela que se ensancha y se borra, y aviones más bajos con luces de noche.
 - **Rampas:** siete pistas que pagan saltos, volteretas y giros. En el aire, S y W dan la voltereta; A y D, el giro.
@@ -51,7 +51,7 @@ En celular aparecen controles táctiles.
 - **Hospital y droguerías** para curarse.
 - **Propiedades:** siete casas donde se guarda la partida y diecinueve negocios que producen, repartidos por la ciudad; la plata se recoge al pasar por el frente.
 - **Prestamista:** al subirse a la moto verde se cobran cuotas por la ciudad.
-- **Trabajos:** taxi, motorratón, conductor DiDi y domicilios.
+- **Trabajos:** taxi, motorratón, conductor DiDi y domicilios y paseos de turistas en la carroza del Parque Bolívar.
 - **Taller y sucesos en la calle.**
 
 La partida se guarda en el navegador (`localStorage`). La historia, las bandas, los personajes, los deudores y los negocios en venta son ficción.
@@ -75,6 +75,7 @@ La partida se guarda en el navegador (`localStorage`). La historia, las bandas, 
 - **Modelado a mano mirando fotos:** la Catedral, el Parque Bolívar y sus victorias, la torre de la Alcaldía, la Estación del Ferrocarril, los Bomberos y el arco y el obelisco del Parque La Factoría. Las medidas son aproximadas. La tribuna y las torres del estadio y el avión del Bosque Municipal no tuvieron foto de referencia.
 - **Carrera 28:** el Cárdenas Centro, el Liceo Femenino y la ciclovía se modelaron mirando fotos de calle de [Mapillary](https://www.mapillary.com) (CC BY-SA). No se copian imágenes.
 - **Calle 31 y carreras 27 y 28:** los frentes del centro (pisos, color y franja del aviso) se anotan casa por casa en `src/frentes.js`, y la iglesia del Carmen está en `src/iglesias.js`. La iglesia de La Trinidad y la Casa de la Cultura están en `src/trinidad.js`. Los frentes salen de mirar fotos de Mapillary; las tres piezas modeladas, de mirar la calle y fotos públicas como referencia, sin copiar imágenes.
+- **Vías con frentes por ambos lados:** calle 31, calle 42 (con su muro de colores, en `src/muro42.js`), calle 57, carreras 18, 19, 28, 32 y 35 y la avenida de Las Mercedes. Los colores y pisos salen de mirar fotos de calle de Mapillary y Google Street View (2013 a 2026) o del catastro; dentro de algunas cuadras el reparto casa por casa es aproximado. No se copian imágenes.
 - **Menú y carga:** las tomas en movimiento están en `src/recorrido.js`; las fotos de `fotos/` son capturas del propio juego en ese mismo encuadre.
 - **Fachadas:** el estilo (zócalos, antejardines, balcones, calados, andenes) se definió mirando Google Street View solo como referencia visual. No se copiaron fotos ni datos, y cada casa sigue siendo inventada. Las imágenes disponibles eran de 2013 a 2019.
 - **Fotos de referencia** (no se incluyen en el juego): [Wikimedia Commons](https://commons.wikimedia.org/wiki/Category:Palmira,_Valle_del_Cauca), de C arango, Martinduquea y Diego Carrejo Murillo, entre otros.

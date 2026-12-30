@@ -28,7 +28,7 @@ const burger=(g,x,y,z)=>{plato(g,x,y,z,.15);const X=x-.045;g.cil([X,y+.014,z],[X
 const salchi=(g,x,y,z)=>{g.cil([x,y,z],[x,y+.035,z],.10,.13,18,[.10,.09,.09],LI);papas(g,x,y+.03,z,18);for(let i=0;i<5;i++){const a=i*1.3;g.cil([x+cos(a)*.05,y+.065,z+sin(a)*.05],[x+cos(a)*.05+.03,y+.072,z+sin(a)*.05+.02],.011,.011,8,[.55,.12,.05],LI)}};
 const COC=[[.75,.20,.05],[.20,.55,.12],[.70,.05,.14],[.80,.50,.06]];
 // Servicio para n puestos alrededor de una mesa: cada quien con lo suyo y algo al centro
-const sirve=(g,x,y,z,L,i0=0)=>{L.forEach(([dx,dz],i)=>{const k=(i+i0)%5,X=x+dx,Z=z+dz;k===0?jarra(g,X,y,Z):k===1?cerveza(g,X,y,Z):k===2?coctel(g,X,y,Z,COC[(i+i0)%4]):k===3?cerveza(g,X,y,Z,AMB):jarra(g,X,y,Z)})};
+export const sirve=(g,x,y,z,L,i0=0)=>{L.forEach(([dx,dz],i)=>{const k=(i+i0)%5,X=x+dx,Z=z+dz;k===0?jarra(g,X,y,Z):k===1?cerveza(g,X,y,Z):k===2?coctel(g,X,y,Z,COC[(i+i0)%4]):k===3?cerveza(g,X,y,Z,AMB):jarra(g,X,y,Z)})};
 
 // ── Instrumentos ──
 function guitarra(col,bajo){const f=new T.Shape();f.moveTo(.20,.045);f.bezierCurveTo(.16,.07,.23,.165,.12,.165);f.bezierCurveTo(.03,.16,.02,.11,-.05,.13);f.bezierCurveTo(-.16,.17,-.25,.10,-.24,0);f.bezierCurveTo(-.25,-.12,-.16,-.19,-.05,-.15);f.bezierCurveTo(.02,-.12,.04,-.155,.12,-.15);f.bezierCurveTo(.20,-.14,.15,-.06,.20,-.045);const o=new T.Group(),me=(g,c,r=.4,m=0)=>{const q=new T.Mesh(g,new T.MeshStandardMaterial({color:new T.Color(...c),roughness:r,metalness:m}));q.castShadow=true;o.add(q);return q},cj=(x,y,z,w,h,l,c,r,m)=>me(new T.BoxGeometry(w,h,l),c,r,m).position.set(x,y,z);
