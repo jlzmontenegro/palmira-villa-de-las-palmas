@@ -43,7 +43,7 @@ En celular aparecen controles táctiles.
 - **Guerra de barrios:** ocho zonas que se conquistan, dan renta y hay que defender.
 - **Alkimia Pub Bar:** segundo piso frente al Cárdenas, con balcón a la calle en vivo; de noche toca una banda distinta cada vez.
 - **Expreso Pradera:** pasa por la carrera 1 y la calle 42 entre las 6 a. m. y las 10 p. m.
-- **Triciclo de mazamorra:** se vende por los barrios tocando la campana. En los parques hay puestos de cholado, chontaduro y mango biche.
+- **Triciclo de mazamorra:** se vende por los barrios tocando la campana. Cada parque tiene al menos un vendedor ambulante: mango biche, chontaduro, cholado, limonada, fruta, agua de coco o helado, con máximo dos puestos por parque.
 - **Policía:** cinco estrellas. Los agentes se bajan a detenerte; desde la cuarta llega un helicóptero. Si te atrapan sales de la estación con multa y sin armas. Hay agentes a pie y patrullas; robar un vehículo a la vista los pone detrás de ti.
 - **Retenes:** los guardas piden papeles, multan e inmovilizan con grúa. El vehículo se recupera en los patios.
 - **Vehículos:** motos y carros inspirados en los más comunes del país, con nombres propios y sin logotipos. Se abollan poco a poco y tumban placas y árboles.
@@ -74,6 +74,7 @@ La partida se guarda en el navegador (`localStorage`). La historia, las bandas, 
 - **Inferido por reglas:** posición exacta de farolas y postes de semáforo (en el andén de cada cruce), carros estacionados, señales de PARE, muchas cebras, buena parte de los árboles, y el color y las ventanas de cada fachada.
 - **Modelado a mano mirando fotos:** la Catedral, el Parque Bolívar y sus victorias, la torre de la Alcaldía, la Estación del Ferrocarril, los Bomberos y el arco y el obelisco del Parque La Factoría. Las medidas son aproximadas. La tribuna y las torres del estadio y el avión del Bosque Municipal no tuvieron foto de referencia.
 - **Carrera 28:** el Cárdenas Centro, el Liceo Femenino y la ciclovía se modelaron mirando fotos de calle de [Mapillary](https://www.mapillary.com) (CC BY-SA). No se copian imágenes.
+- **Calle 31:** los frentes del centro (pisos, color y franja del aviso) se anotan casa por casa en `src/frentes.js`, y la iglesia del Carmen está en `src/iglesias.js`. También salen de mirar fotos de Mapillary; la parte alta de la iglesia, de una foto de prensa.
 - **Fachadas:** el estilo (zócalos, antejardines, balcones, calados, andenes) se definió mirando Google Street View solo como referencia visual. No se copiaron fotos ni datos, y cada casa sigue siendo inventada. Las imágenes disponibles eran de 2013 a 2019.
 - **Fotos de referencia** (no se incluyen en el juego): [Wikimedia Commons](https://commons.wikimedia.org/wiki/Category:Palmira,_Valle_del_Cauca), de C arango, Martinduquea y Diego Carrejo Murillo, entre otros.
 - El modelo de terreno de 5 m del IGAC no estuvo disponible (sus servidores fallaron o pidieron credencial), por eso el relieve viene de las curvas de nivel.

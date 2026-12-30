@@ -7,7 +7,7 @@ import {G} from './vehiculos.js';
 const {sin,cos,PI,min,max,abs,hypot,atan2}=Math;
 const PD=2,VI=4,CR=[.74,.62,.40],CL=[.84,.76,.57],OS=[.05,.05,.055],VID=[.02,.024,.03],VE=[.085,.13,.035],VO=[.12,.17,.045],BL=[.80,.80,.78],VP=[.02,.14,.08],AZ=[.03,.10,.22],GS=[.30,.31,.32];
 // Marco de cada sede: origen sobre la línea de la reja, a hacia el norte y b hacia la calle
-const marco=(x,z,ux,uz)=>({x,z,h:atan2(-uz,ux),W:(a,b)=>[x+ux*a-uz*b,z+uz*a+ux*b]});
+export const marco=(x,z,ux,uz)=>({x,z,h:atan2(-uz,ux),W:(a,b)=>[x+ux*a-uz*b,z+uz*a+ux*b]});
 export const CAR=marco(234.78,-585.3,.1705,-.9853),LIC=marco(258.73,-724.3,.156,-.9878);
 const caja=(F,a0,a1,b0,b1)=>[...F.W(a0,b0),...F.W(a1,b0),...F.W(a1,b1),...F.W(a0,b1)];
 M.reemplazo.push(caja(CAR,3,46,-40,0),caja(CAR,84,99,-14,2),caja(LIC,2,28,-62,-2),caja(LIC,29.5,49,-26,0));

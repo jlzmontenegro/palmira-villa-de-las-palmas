@@ -1,6 +1,7 @@
 // Geometría procedural por celdas de 250 m, en un hilo aparte.
 import {curva} from './curva.js';
 import earcut from '../lib/earcut.js';
+import {fichas,ficha} from './frentes.js';
 let H,B,g,nx,nz;const PISO=3.2;
 const alt=(x,z)=>{let u=(x-B.x0)/g,v=(z-B.z0)/g;u=u<0?0:u>nx-1.001?nx-1.001:u;v=v<0?0:v>nz-1.001?nz-1.001:v;const i=u|0,j=v|0;u-=i;v-=j;const k=j*nx+i,a=H[k],b=H[k+1],c=H[k+nx],d=H[k+nx+1];return u+v<1?a+(b-a)*u+(c-a)*v:d+(c-d)*(1-u)+(b-d)*(1-v)};
 const azar=n=>{let t=Math.imul(n^n>>>15,2246822519);t=Math.imul(t^t>>>13,3266489917);return((t^t>>>16)>>>0)/4294967296};
@@ -16,10 +17,11 @@ function vecinos(tr,ac,x0,z0){SEG=[];const m=(p,r)=>{for(let i=2;i<p.length;i+=2
 function antejardin(ax,az,bx,bz,nx,nz,D){const mx=(ax+bx)/2,mz=(az+bz)/2,C=[];for(let i=0;i<SEG.length;i+=5){const a=SEG[i],b=SEG[i+1],u=SEG[i+2],v=SEG[i+3];if(Math.max(a,a+u)<mx-20||Math.min(a,a+u)>mx+20||Math.max(b,b+v)<mz-20||Math.min(b,b+v)>mz+20)continue;C.push(i)}
   for(;D>.9;D-=.25){let ok=true;for(let k=0;k<=6&&ok;k++)for(const o of [D,D*.5]){const x=ax+(bx-ax)*k/6+nx*o,z=az+(bz-az)*k/6+nz*o;for(const i of C){const u=SEG[i+2],v=SEG[i+3],X=x-SEG[i],Z=z-SEG[i+1],t=Math.max(0,Math.min(1,(X*u+Z*v)/(u*u+v*v||1)));if(Math.hypot(X-u*t,Z-v*t)<SEG[i+4]){ok=false;break}}if(!ok)break}if(ok)return D}return 0}
 function libre_(x,z,nx,nz){let m=9;for(const a of ACE){const p=a.p;for(let i=2;i<p.length;i+=2){const ax=p[i-2],az=p[i-1],dx=p[i]-ax,dz=p[i+1]-az;if(Math.min(Math.abs(ax-x),Math.abs(p[i]-x))>40&&Math.min(Math.abs(az-z),Math.abs(p[i+1]-z))>40)continue;const l=dx*dx+dz*dz||1,t=Math.max(0,Math.min(1,((x-ax)*dx+(z-az)*dz)/l)),X=ax+dx*t-x,Z=az+dz*t-z,d=Math.hypot(X,Z)-a.w/2;if(d<m&&X*nx+Z*nz>-.5)m=d}}return m}
-function edificio(E,p,pisos,uso,conv,fr,sem){
+function edificio(E,p,pisos,uso,conv,fr,sem,Q){const v0=E.v;cuerpo(E,p,pisos,uso,conv,fr,sem,Q);if(Q)for(let k=v0*4;k<E.i.length;k+=4){E.i[k+1]+=Q[5]*16;E.i[k+3]=Math.min(15,E.i[k+3])+Q[6]*16;if(Q[7]&&E.i[k+1]%16===0)E.i[k+2]+=64}}
+function cuerpo(E,p,pisos,uso,conv,fr,sem,Q){
   const n=p.length/2;let A=0,cx=0,cz=0,mi=1e9;for(let i=0,j=n-1;i<n;j=i++){A+=p[j*2]*p[i*2+1]-p[i*2]*p[j*2+1];cx+=p[i*2];cz+=p[i*2+1];mi=Math.min(mi,alt(p[i*2],p[i*2+1]))}A=Math.abs(A/2);cx/=n;cz/=n;const y0=alt(cx,cz)+.12,s=sem&255,r1=azar(sem),r2=azar(sem+7),r3=azar(sem+13);
   if(!conv){if(A>260)return;}
-  const alto=conv?pisos*PISO:2.5+r1*.6;const colo=conv&&pisos===2&&uso<2&&Math.hypot(cx,cz)<720&&A<900&&azar(sem+91)<.46;const mod=conv&&uso!==2&&!colo&&A<2600&&azar(sem+501)<(Math.hypot(cx,cz)<520?.40:pisos>=4?.86:pisos>=2?.62:.46);let techo;if(colo)techo=1;else if(mod)techo=pisos<2&&r1<.35?1:2;else if(!conv)techo=r1<.5?3:7;else if(uso===2)techo=r1<.6?3:7;else if(uso===1)techo=r1<.3?1:r1<.5?3:r1<.65?7:2;else if(pisos<=2)techo=r1<.58?1:r1<.72?7:r1<.8?3:2;else techo=r1<.2?1:2;
+  const alto=conv?pisos*PISO:2.5+r1*.6;const colo=Q?Q[4]===2:conv&&pisos===2&&uso<2&&Math.hypot(cx,cz)<720&&A<900&&azar(sem+91)<.46;const mod=Q?Q[4]===1:conv&&uso!==2&&!colo&&A<2600&&azar(sem+501)<(Math.hypot(cx,cz)<520?.40:pisos>=4?.86:pisos>=2?.62:.46);let techo;if(colo)techo=1;else if(mod)techo=pisos<2&&r1<.35?1:2;else if(!conv)techo=r1<.5?3:7;else if(uso===2)techo=r1<.6?3:7;else if(uso===1)techo=r1<.3?1:r1<.5?3:r1<.65?7:2;else if(pisos<=2)techo=r1<.58?1:r1<.72?7:r1<.8?3:2;else techo=r1<.2?1:2;
   const rect=n===4&&(()=>{const d=(i,j,k)=>{const ax=p[j*2]-p[i*2],az=p[j*2+1]-p[i*2+1],bx=p[k*2]-p[j*2],bz=p[k*2+1]-p[j*2+1];return Math.abs((ax*bx+az*bz)/(Math.hypot(ax,az)*Math.hypot(bx,bz)||1))};return d(0,1,2)<.16&&d(1,2,3)<.16&&d(2,3,0)<.16})();
   const agua=(techo===1||techo===7||techo===3)&&rect&&A>18;const para=techo===2&&conv?mod?.75+r2*.45:.45+r2*.5:0,yt=y0+alto;const fl=i=>i<16&&(fr>>i&1);
   // muros
@@ -58,8 +60,8 @@ const LET={P:[[0,0,0,1],[0,1,.6,1],[.6,1,.6,.5],[0,.5,.6,.5]],A:[[0,0,.3,1],[.3,
 function celda({cerc,edif,tramos,aceras,cebras,pares,zonas,nodos,ci,cj,quitar}){
   const E=new Malla(1,1),R=new Malla(1,1),S=new Malla(1,1),K=new Malla(0,1),Zn=new Malla(1,1),G=new Malla(1,0);
   const dentro=(p,x,z)=>{let c=false;for(let i=0,j=p.length-2;i<p.length;j=i,i+=2)if((p[i+1]>z)!==(p[j+1]>z)&&x<(p[j]-p[i])*(z-p[i+1])/(p[j+1]-p[i+1])+p[i])c=!c;return c};
-  ACE=cerc.a;vecinos(cerc.t,cerc.a,ci*250,cj*250);if(edif){const d=new DataView(edif.buf);let o=0;for(let q=0;q<edif.n;q++){const n=d.getUint8(o),pi=d.getUint8(o+1),u=d.getUint8(o+2),fr=d.getUint16(o+4,true);o+=6;const p=[];for(let i=0;i<n;i++){p.push(d.getInt16(o,true)/20+ci*250,d.getInt16(o+2,true)/20+cj*250);o+=4}
-    let mx=0,mz=0;for(let i=0;i<n;i++){mx+=p[i*2]/n;mz+=p[i*2+1]/n}if(quitar.some(z=>dentro(z,mx,mz)))continue;edificio(E,p,pi,u&127,!(u&128),fr,(Math.abs(Math.round(p[0]*31+p[1]*17))*131+q*7)>>>0)}}
+  const FI=fichas(ci*250,cj*250);ACE=cerc.a;vecinos(cerc.t,cerc.a,ci*250,cj*250);if(edif){const d=new DataView(edif.buf);let o=0;for(let q=0;q<edif.n;q++){const n=d.getUint8(o),pi=d.getUint8(o+1),u=d.getUint8(o+2),fr=d.getUint16(o+4,true);o+=6;const p=[];for(let i=0;i<n;i++){p.push(d.getInt16(o,true)/20+ci*250,d.getInt16(o+2,true)/20+cj*250);o+=4}
+    let mx=0,mz=0;for(let i=0;i<n;i++){mx+=p[i*2]/n;mz+=p[i*2+1]/n}if(quitar.some(z=>dentro(z,mx,mz)))continue;edificio(E,p,pi,u&127,!(u&128),fr,(Math.abs(Math.round(p[0]*31+p[1]*17))*131+q*7)>>>0,FI.length?ficha(FI,p):null)}}
   // calzadas
   for(const t of tramos){const q=curva(t.p,9),N=normales(q),w=t.w/2,ti=t.tierra?1:t.al?5:t.c===6?2:t.c===8?3:t.c===9?4:0,dy=.05+(9-t.c)*.005;franja(R,q,N,-w,w,dy,ti,t.c);if(t.al){franja(R,q,N,w-1.95,w-.25,dy+.008,6,t.c);franja(R,q,N,w-2.10,w-1.95,dy+.05,4,t.c)}
     if(ti===0&&t.c<=4){const L=[0];for(let i=2;i<q.length;i+=2)L.push(L[i/2-1]+Math.hypot(q[i]-q[i-2],q[i+1]-q[i-1]));const T=L.at(-1);

@@ -1,4 +1,5 @@
 import {curva} from './curva.js';
+import {FRENTES,fichas,ficha} from './frentes.js';
 import {cargaGente} from './gente.js';
 // Carga de datos abiertos ya procesados y consultas espaciales del mundo.
 const BASE=new URL('../datos/',import.meta.url).href;
@@ -24,6 +25,7 @@ export async function cargar(prog){
   const h16=new Uint16Array(re);M.H=new Float32Array(h16.length);for(let i=0;i<h16.length;i++)M.H[i]=h16[i]/100-100; // 1000 msnm = 0
   // edificios por celda
   M.edif=new Map();{const d=new DataView(ed);let o=4;const n=d.getUint32(0,true);for(let c=0;c<n;c++){const i=d.getInt16(o,true),j=d.getInt16(o+2,true),m=d.getUint16(o+4,true);o+=6;const o0=o;for(let q=0;q<m;q++)o+=6+d.getUint8(o)*4;M.edif.set(clave(i,j),{i,j,n:m,buf:ed.slice(o0,o)})}}
+  aplicaFrentes();
   // grafo de calles
   M.nodos=[];for(let i=0;i<ca.nodos.length;i+=2)M.nodos.push({x:ca.nodos[i]/10,z:ca.nodos[i+1]/10,sem:ca.nodoSem[i/2],e:[]});
   M.tramos=ca.tramos.map((t,id)=>{const p=[];for(let i=0;i<t[7].length;i+=2)p.push(t[7][i]/10,t[7][i+1]/10);let L=0;const s=[0];for(let i=2;i<p.length;i+=2){L+=Math.hypot(p[i]-p[i-2],p[i+1]-p[i-1]);s.push(L)}
@@ -88,6 +90,8 @@ export function barrioDe(x,z){const p=M.pb,c=[];for(let i=0;i<p.length;i+=3){con
 // ── Colisiones: muros de edificios en rejilla fina, por celdas cargadas a demanda ──
 let mur=new Map(),fijos=new Map();const hechas=new Set();const T=8;const km=(i,j)=>i*100003+j;
 export const quitar=new Set(); // polígonos sustituidos por modelos propios: "cx,cz"
+// Pisos y uso reales de las casas anotadas a mano
+function aplicaFrentes(){const ya=new Set();for(const c of M.edif.values()){const L=fichas(c.i*C,c.j*C);if(!L.length)continue;const d=new DataView(c.buf);let o=0;for(let q=0;q<c.n;q++){const n=d.getUint8(o),p=[];for(let i=0;i<n;i++)p.push(d.getInt16(o+6+i*4,true)/20+c.i*C,d.getInt16(o+8+i*4,true)/20+c.j*C);const f=ficha(L,p);if(f){ya.add(f);d.setUint8(o+1,f[2]);d.setUint8(o+2,f[3])}o+=6+n*4}}M.sinFrente=FRENTES.filter(f=>!ya.has(f))}
 export function leerEdif(cel,f){const d=new DataView(cel.buf);let o=0;for(let q=0;q<cel.n;q++){const n=d.getUint8(o),pisos=d.getUint8(o+1),u=d.getUint8(o+2),fr=d.getUint16(o+4,true);o+=6;const p=new Array(n*2);for(let i=0;i<n;i++){p[i*2]=d.getInt16(o,true)/20+cel.i*C;p[i*2+1]=d.getInt16(o+2,true)/20+cel.j*C;o+=4}f(p,pisos,u&127,!(u&128),fr,q)}}
 export const esQuitado=p=>{let x=0,z=0;const n=p.length/2;for(let i=0;i<n;i++){x+=p[i*2]/n;z+=p[i*2+1]/n}for(const q of M.reemplazo||[])if(dentro(q,x,z))return true;return false};
 export const fijo=(x,z,r,h=3)=>{const k=km(Math.floor(x/T),Math.floor(z/T));let a=fijos.get(k);if(!a)fijos.set(k,a=[]);const o={x,z,r,h};a.push(o);return o};
