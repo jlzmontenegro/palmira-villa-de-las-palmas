@@ -8,7 +8,7 @@ import {inicial} from './iconos.js';
 import {viajes,servicio} from './viajes.js';
 import {DEF5,mazamorra} from './golpe.js';
 import {fijo} from './elenco.js';
-import {CAPS2,CARA2,DEF6,ladron,seguir,guion,pasos} from './capitulos.js';
+import {CAPS2,CARA2,DEF6,DEF7,ladron,seguir,guion,pasos} from './capitulos.js';
 const L={galeria:[338,276],factoria:[250,-208],estadio:[-640,-14],hospital:[206,-973],estacion:[-484,40],bosque:[1392,-20],bomberos:[-735,-396],terminal:[-92,-1060],avion:[1560,95],casa:[578,100],unicentro:[-1157,-1390],trinidad:[500,150],catedral:[-20,62],parque:[60,10],llano:[-1800,60],variante:[1900,-2700]};
 // Punto de encuentro de cada misión: un barrio distinto, para conocer toda la ciudad
 const DONDE={vac:[-60,807],tom:[-559,-708],esc:[1083,166],pla:[493,-436],got:[-423,-398],gra:[384,-1134],ins:[-57,716],ele:[-1801,-704],kev:[915,874],sap:[-816,617],luz:[872,-1006],pad:[-797,-264],par:[1081,-2337],lad:[585,745],fot:[650,-2897],urg:[761,558],pin:[-4,1073],mot:[1283,-531]};
@@ -19,7 +19,7 @@ const PL=[.40,.245,.165],PC=[.47,.30,.21],CARA={'Abuela Rosa':fijo(5,{c1:[.40,.4
 const DEUDA=['la tienda de don Chepe','la peluquería Las Tijeras','el billar El Taco','la cacharrería El Baratillo','la miscelánea Lucerito','el asadero El Pollo Contento','la ferretería La Tuerca','la frutería La Piña','la zapatería El Tacón','la carnicería El Lomito','el taller El Rin','la cafetería Doña Berta'];
 const enCalle=(x,z,c=4)=>{const q=calleEn(x,z,c,1500);return q?{x:q.x,z:q.z,e:q.e,s:q.s}:{x,z}};
 export class Misiones{
-  constructor(g,hechas=[]){this.g=g;this.cara=CARA;this.act=null;this.hechas=new Set(hechas);if(this.hechas.has('dom'))this.hechas.add('abu');const A='Andrés',AB='Abuela Rosa',N='Doña Nubia',Y='Yuli',R='Inspectora Rentería',M_='El Mono';this.def=[
+  constructor(g,hechas=[]){this.g=g;this.cara=CARA;this.act=null;this.hechas=new Set(hechas);for(const [a,b] of [['dom','abu'],['gra','viv'],['can','med'],['gab','ntr']])if(this.hechas.has(a))this.hechas.add(b);const A='Andrés',AB='Abuela Rosa',N='Doña Nubia',Y='Yuli',R='Inspectora Rentería',M_='El Mono';this.def=[
     // Capítulo 1
     {id:'abu',cap:1,l:'A',n:'Donde la abuela',p:[470,190],tp:'senora',req:[],lin:[['','Tres semanas después del entierro de Julián.'],[AB,'Desayune bien, mijo, que está en los huesos.'],[A,'Vine a saber quién lo mató, abuela.'],[AB,'Yo sé a qué vino. Pero primero vaya al centro y préndale una vela a su hermano.'],[AB,'Coja la moto de su abuelo. Y no me llegue tarde.']],ini:()=>{const X=pasos(this);guion(this,20000,[X.maneja('moto',[470,190],[4,86],'la Catedral, en el centro',{sube:'Súbete a la moto del abuelo',obj:'Ve al centro, a la Catedral',r:26,d:[[A,'Todavía prende a la primera.']]}),X.sala('Catedral del Palmar',s=>[[-6.4,4,'Prender una vela por Julián','«Voy a saber quién fue, hermano. Se lo prometo.»']],{obj:'Prende una vela por Julián'})])},msj:[N,'Mijo, supe que volvió. Estoy en la galería, en el puesto de siempre. Venga.']},
     {id:'dom',cap:1,l:'D',n:'El domicilio',p:L.galeria,tp:'senora',req:['abu'],lin:[[N,'Andrés… mijo, volvió. Lo de su hermano Julián me partió el alma.'],[A,'Vine a saber quién fue, doña Nubia.'],[N,'Primero ayúdeme, que los pandebonos se enfrían. Dos pedidos y hablamos.']],ini:()=>this.puntos([['Parque La Factoría',L.factoria],['el Estadio Rivera Escobar',L.estadio]],330,'Lleva el pedido a',40000),msj:[N,'Mijo, venga rápido. Volvieron los que cobran la vacuna.']},
@@ -43,7 +43,7 @@ export class Misiones{
     {id:'car',l:'O',tp:'gorra',n:'Vuelta a la Villa',p:L.estacion,req:['seg'],lin:[['Tuerca','Una vuelta completa a Palmira. Si llega a tiempo, la plata es suya.']],ini:()=>this.puntos([['el Estadio',L.estadio],['Unicentro',L.unicentro],['el Hospital',L.hospital],['La Factoría',L.factoria],['La Trinidad',L.trinidad],['el Bosque Municipal',L.bosque],['la Catedral',L.catedral]],780,'Corre a',120000,true)},
     {id:'bus',l:'R',tp:'senor',n:'La última ruta',p:L.terminal,req:['bod'],lin:[['Don Álvaro','El conductor no llegó. Lleve el bus, pare en cada paradero y trátelos bien.']],ini:()=>this.ruta()},
     {id:'piq',l:'P',tp:'gorra',n:'Pique en la Villa',p:[-1130,-1330],req:['tom'],lin:[['La Flaca','Tres carros, un ganador. La meta es el Bosque Municipal.']],ini:()=>this.pique()}];
-    this.def.push(...DEF5(this),...DEF6(this));this.capV=this.cap;for(const d of this.def)if(DONDE[d.id])d.p=DONDE[d.id];
+    this.def.push(...DEF5(this),...DEF6(this),...DEF7(this));this.capV=this.cap;for(const d of this.def)if(DONDE[d.id])d.p=DONDE[d.id];
     for(const d of this.def){const q=enCalle(...d.p,d.id==="tren"?2:4);const o=q.e?enLinea(q.e,q.s,{}):{dx:1,dz:0};const k=q.e?q.e.w/2+1.2:0;const ac=acera(q,o,k);d.x=ac.x;d.z=ac.z;const no=d.lin?.find(l=>l[0]&&l[0]!=='Andrés')?.[0];d.quien=no;d.per={...(CARA[no]?{...ropa(CARA[no].tp||d.tp),...CARA[no]}:ropa(d.tp)),x:d.x-o.dz*1.1,z:d.z+o.dx*1.1,y:0,h:Math.atan2(o.dz,-o.dx),f:0,v:0,pose:7,cab:0}}}
   // Una misión se ve cuando ya se cumplieron las que la abren. Los trabajos sueltos se pueden repetir
   get libre(){return this.g.modo==='libre'}

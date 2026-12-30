@@ -1,16 +1,18 @@
 // Salas: el interior de casas, tiendas y edificios públicos, construido por código.
 // Ejes locales: la puerta queda en +z y el fondo en -z. Distribución y decoración inventadas.
 import {G} from './vehiculos.js';
-const {sin,cos,PI,floor,random:az}=Math;
+const {sin,cos,PI,min,max,random:az}=Math;
 // superficies: 0 liso 1 baldosa 2 madera 3 pañete 4 luz 5 metal 6 vitral 7 mármol 8 grama 9 ladrillo 10 mercancía 11 tela
 const LI=0,BA=1,MA=2,PA=3,LU=4,ME=5,VT=6,MR=7,GR=8,LA=9,PR=10,TE=11;
 const BL=[.72,.70,.65],CR=[.60,.53,.40],MD=[.23,.115,.05],MC=[.38,.22,.10],NG=[.025,.025,.03],GS=[.32,.33,.34],RO=[.42,.03,.035],VE=[.05,.20,.10],AZ=[.05,.12,.32],OL=[.14,.15,.055],OR=[.62,.42,.10],AC=[.45,.46,.48];
+// Contorno con esquinas curvas, en el sentido de los muros
+const planta=(a,b,r,n=max(4,Math.ceil(r*4)))=>{if(r<=0)return [[-a,-b],[a,-b],[a,b],[-a,b]];const P=[];for(const [x,z,t] of [[a-r,-b+r,-PI/2],[a-r,b-r,0],[-a+r,b-r,PI/2],[-a+r,-b+r,PI]])for(let i=0;i<=n;i++){const u=t+i/n*PI/2;P.push([x+cos(u)*r,z+sin(u)*r])}return P};
 export class Sala{
-  constructor(w,l,h,o={}){Object.assign(this,{w,l,h,g:new G(),mu:[],ci:[],pl:[],pts:[],per:[],ex:[],le:[],mv:[],o});const g=this.g,a=w/2,b=l/2,pi=o.piso||[CR,BA],pa=o.pared||BL,te=o.techo||[.78,.77,.73];
+  constructor(w,l,h,o={}){Object.assign(this,{w,l,h,g:new G(),mu:[],ci:[],pl:[],pts:[],per:[],ex:[],le:[],mv:[],o});const g=this.g,a=w/2,b=l/2,R=o.abierto?0:min(o.r??(o.boveda?0:.55),a-1.6,b-.6),Q=planta(a,b,R),pi=o.piso||[CR,BA],pa=o.pared||BL,te=o.techo||[.78,.77,.73];
     g.cuad([-a,0,b],[a,0,b],[a,0,-b],[-a,0,-b],...pi);if(!o.abierto){if(!o.boveda)g.cuad([-a,h,-b],[a,h,-b],[a,h,b],[-a,h,b],te,PA);
-      const k=o.kp??PA;g.cuad([-a,0,-b],[a,0,-b],[a,h,-b],[-a,h,-b],pa,k);g.cuad([a,0,b],[-a,0,b],[-a,h,b],[a,h,b],pa,k);g.cuad([-a,0,b],[-a,0,-b],[-a,h,-b],[-a,h,b],pa,k);g.cuad([a,0,-b],[a,0,b],[a,h,b],[a,h,-b],pa,k);
-      const zo=o.zocalo||[.30,.27,.22];for(const s of [-1,1]){g.caja(s*(a-.015),.06,0,.03,.12,l,zo,LI);g.caja(0,.06,s*(b-.015),w,.12,.03,zo,LI)}}
-    this.mu.push([-a,-b,a,-b,h],[a,-b,a,b,h],[a,b,-a,b,h],[-a,b,-a,-b,h]);
+      const k=o.kp??PA;Q.forEach(([x,z],i)=>{const [u,v]=Q[(i+1)%Q.length];g.cuad([x,0,z],[u,0,v],[u,h,v],[x,h,z],pa,k)});
+      const zo=o.zocalo||[.30,.27,.22];/* zócalo y cornisa que siguen la curva de las esquinas */const fr=(d,y0,y1,c,k)=>{const P=planta(a-d,b-d,R&&max(.01,R-d),max(4,Math.ceil(R*4)));Q.forEach((q,i)=>{const j=(i+1)%Q.length,A=P[i],B=P[j],C=Q[j];g.cuad([A[0],y0,A[1]],[B[0],y0,B[1]],[B[0],y1,B[1]],[A[0],y1,A[1]],c,k);for(const y of [y0,y1])g.cuad([q[0],y,q[1]],[C[0],y,C[1]],[B[0],y,B[1]],[A[0],y,A[1]],c,k)})};fr(.03,0,.12,zo,LI);if(!o.boveda){fr(.10,h-.13,h-.05,te,PA);fr(.05,h-.19,h-.13,te,PA)}}
+    Q.forEach(([x,z],i)=>{const [u,v]=Q[(i+1)%Q.length];this.mu.push([x,z,u,v,h])});
     if(!o.abierto){const pw=o.pw||1.5,ph=o.ph||2.3;g.caja(0,ph/2,b-.03,pw,ph,.05,[.30,.42,.46],LU);g.caja(0,ph+.06,b-.05,pw+.24,.12,.12,MD,MA);for(const s of [-1,1])g.caja(s*(pw/2+.06),ph/2,b-.05,.12,ph,.12,MD,MA);g.caja(0,ph/2,b-.07,.05,ph,.04,MD,MA)}
     this.pts.push({x:0,z:b-.7,r:1.15,a:'Salir',sal:1})}
   // Caja apoyada en y; s: 1 sólida
@@ -131,4 +133,5 @@ let i_=0;
 import {uni,cole,insti,biblio} from './campus.js';
 import {conce,cinco} from './negocios.js';
 import {aero} from './aeropuerto.js';
-export const SALAS={get aero(){return aero},get uni(){return uni},get cole(){return cole},get insti(){return insti},get biblio(){return biblio},get conce(){return conce},get cinco(){return cinco},casa,armas,hosp,catedral,alcaldia,banco,teatro,estadio,mini,pelu,ropa:ropaT};
+import {disco,pub,comida,repuestos,spa,tatu,consulta} from './locales.js';
+export const SALAS={get aero(){return aero},get disco(){return disco},get pub(){return pub},get comida(){return comida},get repuestos(){return repuestos},get spa(){return spa},get tatu(){return tatu},get consulta(){return consulta},get uni(){return uni},get cole(){return cole},get insti(){return insti},get biblio(){return biblio},get conce(){return conce},get cinco(){return cinco},casa,armas,hosp,catedral,alcaldia,banco,teatro,estadio,mini,pelu,ropa:ropaT};
