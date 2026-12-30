@@ -2,7 +2,8 @@
 // Camina y trota con ciclos grabados; al correr a fondo, saltar, apuntar, manejar o caerse sigue el esqueleto del juego.
 import * as T from 'three';
 import {parche} from './materiales.js';
-import {TEX} from './gente.js';
+import {TEX,HUESOS} from './gente.js';
+import {PELO,CUERO,melena} from './peinado.js';
 const {min,max}=Math,ss=(a,b,v)=>{v=min(1,max(0,(v-a)/(b-a)));return v*v*(3-2*v)};
 const D={archivo:'heroe',sexo:'m',alto:1.80,heroe:1};
 export const CV=`varying float vAl;flat varying float vZo;`,CF=CV+`uniform vec3 uPie;uniform sampler2D tTat,tHaw;uniform vec3 uC1,uC2,uC4,uZa;uniform vec4 uTin;uniform float uPat,uLar,uBar,uTat;float gR=.86;`;
@@ -29,8 +30,9 @@ const v1=new T.Vector3(),q1=new T.Quaternion(),q2=new T.Quaternion(),m1=new T.Ma
 export class Protagonista{
   constructor(g){this.g=g;this.on=false;this.her={l:0,b:0,ph:0};this.carga().catch(e=>console.warn('Protagonista:',e.message))}
   async carga(){const g=this.g,F=g.fig,L=await F.base(),o=(await L.loadAsync('activos/personajes/heroe.glb')).scene;
-    const u=this.u={tTat:{value:TEX.tat},tHaw:{value:TEX.haw},uC1:{value:new T.Vector3()},uC2:{value:new T.Vector3()},uC4:{value:new T.Vector3()},uZa:{value:new T.Vector3()},uTin:{value:new T.Vector4()},uPat:{value:0},uLar:{value:0},uBar:{value:1},uTat:{value:1},uPie:{value:new T.Vector3(1,1,1)}};
-    const b=F.alista(o,D),W=g.sim.t;o.traverse(x=>{if(!x.isMesh)return;const n=x.material.name,m=x.material;for(const k of ['map','normalMap'])if(m[k])m[k].anisotropy=8;if(m.normalMap)m.normalScale.setScalar(n==='cuerpo'?.9:.8);x.material=parche(m,{id:'her'+n,din:1,u,cabV:CV+'attribute float _zona;uniform float uLar;',v:VE,cabF:CF,color:n==='cuerpo'?CUERPO:n==='cara'?CARA:'if(uTin.w>.5)diffuseColor.rgb=uTin.rgb*(.4+dot(diffuseColor.rgb,vec3(3.)));',rug:'roughnessFactor=mix(gR,gR*.70,uMoj);diffuseColor.rgb*=1.-.22*uMoj;',emi:n==='cara'?SSS:n==='cuerpo'?SSS.replace('float sss=','float sss=(vZo<.5?1.:0.)*'):''})});
+    const u=this.u={tTat:{value:TEX.tat},tHaw:{value:TEX.haw},uC1:{value:new T.Vector3()},uC2:{value:new T.Vector3()},uC4:{value:new T.Vector3()},uZa:{value:new T.Vector3()},uTin:{value:new T.Vector4()},uPat:{value:0},uLar:{value:0},uBar:{value:1},uTat:{value:1},uPie:{value:new T.Vector3(1,1,1)},uCo:{value:6},uGo:{value:0}};
+    const b=F.alista(o,D),W=g.sim.t;o.traverse(x=>{if(!x.isMesh)return;const n=x.material.name,m=x.material;for(const k of ['map','normalMap'])if(m[k])m[k].anisotropy=8;if(m.normalMap)m.normalScale.setScalar(n==='cuerpo'?.9:.8);x.material=parche(m,{id:'her'+n,din:1,u,cabV:CV+'attribute float _zona;uniform float uLar;varying vec3 vPo;',v:VE+'vPo=position;',cabF:CF+(n==='cara'?'varying vec3 vPo;'+PELO:''),color:n==='cuerpo'?CUERPO:n==='cara'?CARA+CUERO:'if(uTin.w>.5)diffuseColor.rgb=uTin.rgb*(.4+dot(diffuseColor.rgb,vec3(3.)));',rug:'roughnessFactor=mix(gR,gR*.70,uMoj);diffuseColor.rgb*=1.-.22*uMoj;',emi:n==='cara'?SSS:n==='cuerpo'?SSS.replace('float sss=','float sss=(vZo<.5?1.:0.)*'):''})});
+    {const c=[];o.traverse(x=>{if(x.isMesh)c.push(x)});const de=k=>c.find(x=>x.material.name===k);this.mel=melena(de('cara'),u);this.mec=de('pelo')}
     // sin copias: hay un solo protagonista
     const c=F.clone;F.clone=x=>x;const q=this.q=F.toma(b,true);F.clone=c;this.o=q.o;q.her=this.her;q.R=1;const N={};q.hs.forEach(h=>N[h.name]=h);this.N=N;
     // fase en que el pie izquierdo llega más adelante en cada ciclo, para que el paso grabado y el del juego vayan juntos
@@ -38,11 +40,11 @@ export class Protagonista{
     g.queda.add(this.o); // dentro de los edificios se esconde la ciudad, pero él no
     this.on=true;g.her.m.count=0;this.o.visible=false}
   actualiza(dt,p,H){const F=this.g.fig,q=this.q,r=H.ropa,u=this.u,h=this.her,M=p.pose||0,k=min(1,dt*9);
-    u.uC1.value.set(...r.c1);u.uC2.value.set(...r.c2);u.uC4.value.set(...r.c4);u.uZa.value.set(...(ZAP(r.zap)));u.uPat.value=r.pat||0;u.uLar.value=H.lar||0;u.uBar.value=r.barba?1:.12;u.uTat.value=r.tat?1:0;const ti=r.tin;u.uTin.value.set(...(ti||[0,0,0]),ti?1:0);
-    const pie=M===0||M===7,l=!pie||p.aga>.02||p.coj>.02||p.hun>.02||p.tor&&Math.abs(p.tor)>.05?1:ss(2.6,4.4,p.v||0),b=p.arm||p.apu||p.gol>0||p.larga?1:0;h.l+=(l-h.l)*(l>h.l?min(1,dt*16):k);h.b+=(b-h.b)*min(1,dt*14);if(!pie)h.l=Math.max(h.l,min(1,h.l+dt*8));h.ph=(((p.f||0)+this.fa[q.c>.5?'correr':'caminar'])%1+1)%1;
+    u.uC1.value.set(...r.c1);u.uC2.value.set(...r.c2);u.uC4.value.set(...r.c4);u.uZa.value.set(...(ZAP(r.zap)));u.uPat.value=r.pat||0;u.uLar.value=H.lar||0;u.uBar.value=r.barba?1:.12;u.uTat.value=r.tat?1:0;{const co=r.co??6;u.uCo.value=co;u.uGo.value=H.som?1:0;this.mel.visible=co<6;this.mec.visible=!H.som&&co>=5}const ti=r.tin;u.uTin.value.set(...(ti||[0,0,0]),ti?1:0);
+    const pie=M===0||M===7,l=!pie||p.aga>.02||p.coj>.02||p.hun>.02||p.tor&&Math.abs(p.tor)>.05||p.gol>0||p.gu>.02?1:ss(2.6,4.4,p.v||0),b=p.arm||p.apu||p.gol>0||p.gu>.02||p.larga?1:0;h.l+=(l-h.l)*(l>h.l?min(1,dt*16):k);h.b+=(b-h.b)*min(1,dt*14);if(!pie)h.l=Math.max(h.l,min(1,h.l+dt*8));h.ph=(((p.f||0)+this.fa[q.c>.5?'correr':'caminar'])%1+1)%1;
     q.o.position.copy(H.m.position);q.o.quaternion.copy(H.m.quaternion);q.o.visible=H.m.visible;F.dt=min(dt,.1);F.mueve(q,p,M,1);q.o.updateMatrixWorld(true);
     // sombrero y gafas: siguen la cabeza del modelo
     const c=this.N.Bip01_Head;c.getWorldPosition(v1);c.getWorldQuaternion(q1).multiply(q2.copy(q.b.rep.Bip01_Head).invert());m1.compose(v1,q1,e1.set(1.04,1.06,1.05));H.m.updateMatrix();H.cM.copy(m2.copy(H.m.matrix).invert().multiply(m1))}
   // Centro de la palma, donde va el arma
-  mano(izq,v){const h=this.N[izq?'Bip01_L_Hand':'Bip01_R_Hand'],a=this.N[izq?'Bip01_L_Forearm':'Bip01_R_Forearm'];h.getWorldPosition(v);a.getWorldPosition(e1);e1.sub(v).normalize();return v.addScaledVector(e1,-.075)}
+  mano(izq,v){const h=this.N[izq?'Bip01_L_Hand':'Bip01_R_Hand'],a=this.N[izq?'Bip01_L_Forearm':'Bip01_R_Forearm'];h.getWorldPosition(v);const o=this.g.her.P_;if(o?.wa){const m=HUESOS[izq?7:10];e1.set(m[1],m[5],m[9]).transformDirection(this.g.her.m.matrix)}else{a.getWorldPosition(e1);e1.sub(v).normalize()}return v.addScaledVector(e1,-.075)}
 }

@@ -23,7 +23,7 @@ const TINTE=`{vec3 a=diffuseColor.rgb;float l_=dot(a,vec3(.3333));float pi_=smoo
   if(uTin.w>.5){float X_=abs(vMapUv.x-.5),y_=1.-vMapUv.y;a=mix(a,uTin.rgb*(.35+l_*7.),smoothstep(.13,.06,l_)*step(y_,.45)*(1.-smoothstep(.14,.12,X_)*step(.175,y_)));}
   #endif
   diffuseColor.rgb=a*mix(vec3(1.),uPie,pi_);}`;
-const q1=new T.Quaternion(),q2=new T.Quaternion(),q3=new T.Quaternion(),m4=new T.Matrix4(),v1=new T.Vector3(),v2=new T.Vector3(),EY=new T.Vector3(0,1,0);
+const q1=new T.Quaternion(),q2=new T.Quaternion(),q3=new T.Quaternion(),m4=new T.Matrix4(),v1=new T.Vector3(),v2=new T.Vector3(),EY=new T.Vector3(0,1,0),EZ=new T.Vector3(0,0,1);
 const mio=(a,b,k)=>a+(b-a)*k;
 export class Figuras{
   constructor(g){this.g=g;this.L=[];this.uso=[];this.n=0}
@@ -51,7 +51,7 @@ export class Figuras{
   // Ropa, calzado, tono de piel y tinte de cada persona
   viste(q,p){const u=q.u;u.uPie.value.set(...(p.pie_||[1,1,1]));const ti=p.tin;u.uTin.value.set(...(ti||[0,0,0]),ti?1:0);u.uPan.value.set(...(p.pan_||[0,0,0]),p.pan_?1:0);u.uPiel.value.set(...p.c3);u.uCor.value=p.mo?.56:0;if(!q.b.d.cu)return;u.uC1.value.set(...p.c1);u.uC2.value.set(...p.c2);u.uC4.value.set(...(p.c4||[.4,.4,.4]));u.uZa.value.set(...ZAP(p.zap||0));u.uPat.value=p.pat||0;u.uLar.value=p.mo?0:1;u.uTat.value=p.tat?1:0}
   mueve(q,p,ps,k){const dt=this.dt,s=q.nu?1:min(1,dt*7),V=max(0,p.est===2?0:p.v||0),cc=this.cic[q.b.d.sexo],v=q.b.d.sexo==='m'?[1.40,3.07]:[1.29,3.16],e=q.b.e*k;
-    q.V+=(V-q.V)*s;const cor=max(0,min(1,(q.V/e-1.9)/1.0));q.c+=(cor-q.c)*s;q.h+=((ps===7?1:0)-q.h)*min(1,s*.6);const and=min(1,q.V/.55),cl=(ps===0||ps===7)&&p.est!==2&&!(p.gol>0)&&!(p.coj>0)&&!(p.aga>0)&&!p.arm&&!p.apu;q.R=q.nu?(cl?0:1):q.R+((cl?0:1)>q.R?1:-1)*min(abs((cl?0:1)-q.R),dt*3.2);q.nu=0;let Rb=q.R;if(q.her){const H=q.her;q.R=H.l;Rb=Math.max(H.l,H.b);q.ph=H.ph}
+    q.V+=(V-q.V)*s;const cor=max(0,min(1,(q.V/e-1.9)/1.0));q.c+=(cor-q.c)*s;q.h+=((ps===7?1:0)-q.h)*min(1,s*.6);const and=min(1,q.V/.55),cl=(ps===0||ps===7)&&p.est!==2&&!(p.gol>0)&&!(p.gu>.02)&&!(p.coj>0)&&!(p.aga>0)&&!p.arm&&!p.apu;q.R=q.nu?(cl?0:1):q.R+((cl?0:1)>q.R?1:-1)*min(abs((cl?0:1)-q.R),dt*3.2);q.nu=0;let Rb=q.R;if(q.her){const H=q.her;q.R=H.l;Rb=Math.max(H.l,H.b);q.ph=H.ph}
     // el paso avanza lo mismo que la persona: el pie apoyado no patina
     const lar=mio(v[0]*cc.caminar.d,v[1]*cc.correr.d,q.c)*e;if(!q.her)q.ph=(q.ph+q.V*dt/lar)%1;q.t+=dt;if(!q.o.visible)return;
     const tw=q.ph*cc.caminar.d,tr=q.ph*cc.correr.d,ti=q.t%cc.quieto.d,th=q.t%cc.conversar.d,R=q.R*q.R*(3-2*q.R);let y=0;
@@ -61,6 +61,8 @@ export class Figuras{
     for(let i=0;i<q.hs.length;i++){const h=q.hs[i],n=h.name,pa=q.pa[i],o=h.quaternion;mz(o,n,cc.quieto,ti,1);mz(o,n,cc.conversar,th,q.h);mz(o,n,cc.caminar,tw,and);mz(o,n,cc.correr,tr,q.c);
       const P=pa<0?null:q.w[pa];if(my&&P&&(n==='Bip01_Neck'||n==='Bip01_Head')){q2.setFromAxisAngle(EY,my*.45);q3.copy(P).invert();o.premultiply(P).premultiply(q2).premultiply(q3)}
       const Ri=q.br[i]?Rc:R;if(R>0||Rc>0){const Pr=pa<0?null:q.r[pa],j=MAPA[n],re=q.b.rep[n];if(re){gira(j,q3);q.r[i].copy(q3).multiply(re)}else{q.r[i].copy(o);if(Pr)q.r[i].premultiply(Pr)}if(Ri>0){q3.copy(q.r[i]);if(P)q3.premultiply(q2.copy(P).invert());o.slerp(q3,Ri)}}
+      // dedos cerrados sobre el arma o en puño
+      if(p.pu>.3&&Ri>.3&&n.startsWith('Finger',8)){const u=n[14]==='0'?.35:n.length>15?1.25:1.05;o.multiply(q2.setFromAxisAngle(EZ,u*Ri*min(1,p.pu)))}
       q.w[i].copy(o);if(P)q.w[i].premultiply(P)}
     const W=HUESOS[0],c=q.b.cad,sR=R>0?1/q.b.e*100:0;q.raiz.position.set(R>0?W[3]*sR*R:0,R>0?mio(y,(c+(W[7]-.95)*c/.95)*100,R):y,R>0?W[11]*sR*R:0)}
   fin(){for(let i=this.uso.length;i--;){const q=this.uso[i];if(!q.vi){q.o.visible=false;if(q.due?._q===q)q.due._q=null;q.due=null;q.b.libres.push(q);this.uso.splice(i,1)}}}
