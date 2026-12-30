@@ -2,7 +2,7 @@
 export const PRE={
   // tri: triángulos por objeto · tex: lado máximo de textura · hue: huesos · dc: llamadas de dibujo por objeto
   heroe:{tri:45000,tex:2048,hue:75,dc:4,cerca:'siempre'},
-  npc:{tri:15000,tex:1024,hue:55,dc:2,cerca:'8 completos; los demás por instancias'},
+  npc:{tri:15000,tex:1024,hue:55,dc:3,cerca:'8 completos; los demás por instancias'},
   npcLejos:{tri:1500,tex:0,hue:17,dc:0,cerca:'desde 16 m'},
   vehiculo:{tri:30000,tex:1024,hue:0,dc:8,cerca:'6 completos; los demás por instancias'},
   vehiculoLejos:{tri:5000,tex:512,hue:0,dc:0,cerca:'desde 55 m, sin bajos ni detalles'},

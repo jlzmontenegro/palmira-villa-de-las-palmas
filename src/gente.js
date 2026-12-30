@@ -1,5 +1,6 @@
 // Personas: mallas esculpidas, esqueleto de 17 huesos en una textura y marcha con cinemática inversa.
 import * as T from 'three';
+import {reparte} from './elenco.js';
 import {LOD} from './presupuesto.js';
 import {parche} from './materiales.js';
 const {sin,cos,abs,min,max,sqrt,hypot,acos,atan2,PI}=Math,ci=(v,a,b)=>v<a?a:v>b?b:v,ss=(a,b,v)=>{v=ci((v-a)/(b-a),0,1);return v*v*(3-2*v)},mz=(a,b,k)=>a+(b-a)*k;
@@ -208,7 +209,7 @@ export class Heroe{
 export class Multitud{
   constructor(esc,n=150){this.k={};for(const t in MO){if(t[0]==='h')continue;const a=malla_(MO[t][1],8),b=malla_(MO[t][2],30),c=malla_(MO[t][3],70);c.m.castShadow=false;b.m.name=c.m.name='lejos';esc.add(a.m,b.m,c.m);this.k[t]=[a,b,c]}this.max=min(n,FIL-1);this.n=0;this.M=new T.Matrix4();this.q=new T.Quaternion();this.e=new T.Euler(0,0,0,'YXZ');this.v=new T.Vector3();this.s=new T.Vector3()}
   inicia(cam,t){this.n=0;this.t=t;this.cam=cam;if(cam){const e=cam.matrixWorld.elements;this.dx=-e[8];this.dz=-e[10]}for(const k in this.k)for(const l of this.k[k])l.n=0}
-  pon(p){if(this.n>=this.max||this.glb&&this.glb(p))return;const X=p.x-this.cam.position.x,Z=p.z-this.cam.position.z,d=hypot(X,Z);if(d>9&&(X*this.dx+Z*this.dz)<d*-.05)return;const K=this.k[p.tp]||this.k.joven;let i0=d<4.5*LOD.k?0:d<16*LOD.k?1:2,l=K[i0];while(l&&l.n>=l.cap)l=K[++i0];if(!l)return;const f=++this.n,i=l.n++;this.e.set(p.cab||0,p.h,p.ala||0);this.q.setFromEuler(this.e);const k=p.alt||1;this.M.compose(this.v.set(p.x,p.y,p.z),this.q,this.s.set(k*(p.gor||1),k,k*(p.gor||1)));l.m.setMatrixAt(i,this.M);l.a.setX(i,f);
+  pon(p){if(this.n>=this.max||this.glb&&this.glb(p)||this.fig?.pon(p))return;const X=p.x-this.cam.position.x,Z=p.z-this.cam.position.z,d=hypot(X,Z);if(d>9&&(X*this.dx+Z*this.dz)<d*-.05)return;const K=this.k[p.tp]||this.k.joven;let i0=d<4.5*LOD.k?0:d<16*LOD.k?1:2,l=K[i0];while(l&&l.n>=l.cap)l=K[++i0];if(!l)return;const f=++this.n,i=l.n++;this.e.set(p.cab||0,p.h,p.ala||0);this.q.setFromEuler(this.e);const k=p.alt||1;this.M.compose(this.v.set(p.x,p.y,p.z),this.q,this.s.set(k*(p.gor||1),k,k*(p.gor||1)));l.m.setMatrixAt(i,this.M);l.a.setX(i,f);
     esqueleto(p,this.t);if(p.arm&&p.est!==2)this.alPoner?.(p,this.M);escribe(D_,f*TX_*4);colores(f,p)}
   fin(){for(const k in this.k)for(const l of this.k[k]){l.m.count=l.n;l.m.visible=l.n>0;if(l.n){l.m.instanceMatrix.needsUpdate=l.a.needsUpdate=true}}tHu.needsUpdate=true}
 }
@@ -221,11 +222,11 @@ const HAW=[[[.045,.10,.18],[.10,.26,.13]],[[.30,.045,.05],[.10,.20,.09]],[[.62,.
 // Quién anda por la calle: cada tipo con la ropa, el corte y el calzado que le van
 // Quién camina por cada zona: oficina y compras en el centro, estudiantes junto a los campus, ropa fresca en los barrios
 const ZONAS={centro:['joven','gorra','vecino','senor','senor','mujer','mujer','mujer','flaca','senora','chica'],campus:['estud','estud','estud','estud','joven','chica','chica','flaca','mujer','senora'],barrio:['joven','joven','gorra','gorra','gorra','vecino','vecino','senor','mujer','flaca','senora','senora','chica'],parque:['joven','gorra','estud','vecino','senor','senor','mujer','flaca','senora','senora','chica','chica']};
-export const ropaZona=z=>{const o=ropa(el(ZONAS[z]||ZONAS.barrio));o.zo=z;if(z==='centro'&&(o.tp==='senor'||o.tp==='vecino')&&az()<.5){o.pat=el([6,2]);o.c1=el([[.62,.66,.72],[.70,.69,.66],[.34,.44,.60],[.16,.20,.28]]);o.c2=el([[.035,.038,.050],[.10,.085,.062],[.055,.058,.065]])}return o};
+export const ropaZona=z=>{const o=ropa(el(ZONAS[z]||ZONAS.barrio));o.zo=z;if(o.mod===undefined&&z==='centro'&&(o.tp==='senor'||o.tp==='vecino')&&az()<.5){o.pat=el([6,2]);o.c1=el([[.62,.66,.72],[.70,.69,.66],[.34,.44,.60],[.16,.20,.28]]);o.c2=el([[.035,.038,.050],[.10,.085,.062],[.055,.058,.065]])}return o};
 export const ropa=tp=>{tp??=el(['joven','joven','joven','gorra','gorra','estud','estud','vecino','vecino','senor','mujer','mujer','mujer','flaca','flaca','senora','chica','chica']);const f=['mujer','flaca','senora','chica'].includes(tp),vi=tp==='senor'||tp==='senora'||tp==='vecino'&&az()<.4,jo=['joven','gorra','estud'].includes(tp);
   const o={tp,c1:el(TELA),c2:el(PAN),c3:el(PIEL).map(v=>v*(.92+az()*.16)),c4:tp==='senor'?el([[.62,.52,.34],[.60,.56,.46],[.12,.08,.05]]):el(ACC),id:az(),zap:tp==='senor'||tp==='vecino'?.8+az()*.15:az()<.55?az()*.06:az()*.72,pelo:vi&&az()<.7?.95:az()*.8,pat:tp==='senor'?el([6,2,2,6]):tp==='vecino'?el([6,1,2,6]):tp==='senora'?el([7,0,1,7]):tp==='mujer'?el([0,0,1]):el([0,0,1,3,3]),barba:!f&&az()<(jo?.4:.5),tat:(jo||tp==='flaca')&&az()<.45,corte:tp==='joven'||tp==='estud'?el([6,6,5,4,1,2,-1]):f?-2:-1,alt:(f?.92:.975)+az()*.075,gor:tp==='vecino'||tp==='senora'?1+az()*.08:.94+az()*.09};
   // tonos de pelo teñido, camisas estampadas y sudaderas de licra
-  if((tp==='mujer'||tp==='chica'||tp==='flaca')&&az()<.3)o.tin=el([[.30,.16,.07],[.42,.27,.11],[.20,.05,.04]]);if(jo&&tp!=='estud'&&az()<.2||o.pat===7){const h=el(HAW);o.pat=7;o.c1=h[0];if(tp!=='gorra')o.c4=h[1]}if(tp==='chica'&&az()<.6)o.c2=el([[.026,.027,.031],[.10,.03,.09],[.03,.07,.12]]);return o};
+  if((tp==='mujer'||tp==='chica'||tp==='flaca')&&az()<.3)o.tin=el([[.30,.16,.07],[.42,.27,.11],[.20,.05,.04]]);if(jo&&tp!=='estud'&&az()<.2||o.pat===7){const h=el(HAW);o.pat=7;o.c1=h[0];if(tp!=='gorra')o.c4=h[1]}if(tp==='chica'&&az()<.6)o.c2=el([[.026,.027,.031],[.10,.03,.09],[.03,.07,.12]]);return reparte(o)};
 export const ropaPoli=()=>({...ropa('poli'),c1:[.10,.13,.045],c2:[.055,.075,.03],c4:[.07,.095,.035],pat:5,barba:false,tat:0,alt:1,gor:1,zap:.7});
 export const ropaMoto=()=>({...ropa('moto'),c4:el([[.02,.02,.022],[.5,.03,.03],[.6,.6,.6],[.03,.08,.3],[.55,.32,.02]]),pat:az()<.55?5:0});
-export {W as HUESOS};
+export {W as HUESOS,IN as INV,JO as JUNTAS};

@@ -55,7 +55,7 @@ Nombres de material del mundo: `asfalto`, `anden`, `tierra`, `ladrillo`, `teja`.
 | | Triángulos | Textura | Huesos | Materiales |
 |---|---|---|---|---|
 | Protagonista | 45.000 | 2048 | 75 | 4 |
-| Persona cercana (hasta 8) | 15.000 | 1024 | 55 | 2 |
+| Persona cercana (hasta 8) | 15.000 | 1024 | 55 | 3 |
 | Vehículo cercano (hasta 6) | 30.000 | 1024 | | 8 |
 
 Al pasarse, la consola del navegador avisa con el nombre del archivo.
