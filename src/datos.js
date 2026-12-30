@@ -66,7 +66,7 @@ export const fijo=(x,z,r,h=3)=>{const k=km(Math.floor(x/T),Math.floor(z/T));let 
 function meteMuro(ax,az,bx,bz,y){const o=[ax,az,bx,bz,y];const n=Math.max(1,Math.ceil(Math.hypot(bx-ax,bz-az)/(T*.5)));let u=null;for(let i=0;i<=n;i++){const k=km(Math.floor((ax+(bx-ax)*i/n)/T),Math.floor((az+(bz-az)*i/n)/T));if(k===u)continue;u=k;let a=mur.get(k);if(!a)mur.set(k,a=[]);a.push(o)}}
 export const muroExtra=meteMuro;
 export function prepara(x,z,R=70){for(let i=Math.floor((x-R)/C);i<=Math.floor((x+R)/C);i++)for(let j=Math.floor((z-R)/C);j<=Math.floor((z+R)/C);j++){const k=clave(i,j);if(hechas.has(k))continue;hechas.add(k);const c=M.edif.get(k);
-  if(c)leerEdif(c,(p,pisos,u,conv,fr)=>{if(esQuitado(p))return;const a=areaP(p);if(!conv&&a>260)return;const y=alt(p[0],p[1])+(conv?pisos*3.2:2.6);for(let q=0,r=p.length-2;q<p.length;r=q,q+=2)meteMuro(p[r],p[r+1],p[q],p[q+1],y)});
+  if(c)leerEdif(c,(p,pisos,u,conv,fr)=>{if(esQuitado(p))return;const a=areaP(p);if(!conv&&a>260)return;metePol(p);const y=alt(p[0],p[1])+(conv?pisos*3.2:2.6);for(let q=0,r=p.length-2;q<p.length;r=q,q+=2)meteMuro(p[r],p[r+1],p[q],p[q+1],y)});
   for(const t of M.arbC.get(k)||[])fijo(t.x,t.z,t.t===1?.22:.28*Math.max(.7,t.s),5);for(const t of M.posC.get(k)||[])fijo(t.x,t.z,.18,8)}}
 export const areaP=p=>{let a=0;for(let i=0,j=p.length-2;i<p.length;j=i,i+=2)a+=p[j]*p[i+1]-p[i]*p[j+1];return Math.abs(a/2)};
 // Empuja un círculo fuera de muros y postes. Devuelve normal acumulada o null.
@@ -75,6 +75,11 @@ export function choca(x,z,r,y=0){let hit=false;res.nx=res.nz=res.p=0;for(let it=
   if(a)for(const m of a){if(y>m[4])continue;const q=seg(x,z,m[0],m[1],m[2],m[3]);if(q.d<r){let nx=x-q.x,nz=z-q.z;const l=q.d||1;if(q.d<1e-4){nx=m[3]-m[1];nz=m[0]-m[2];const L=Math.hypot(nx,nz)||1;nx/=L;nz/=L}else{nx/=l;nz/=l}const e=r-q.d;x+=nx*e;z+=nz*e;res.nx+=nx;res.nz+=nz;res.p=Math.max(res.p,e);hit=true}}
   const f=fijos.get(k);if(f)for(const o of f){if(o.r<=0)continue;const dx=x-o.x,dz=z-o.z,d=Math.hypot(dx,dz)||.001,R=r+o.r;if(d<R){x+=dx/d*(R-d);z+=dz/d*(R-d);res.nx+=dx/d;res.nz+=dz/d;res.p=Math.max(res.p,R-d);hit=true}}}}
   res.x=x;res.z=z;if(!hit)return null;const l=Math.hypot(res.nx,res.nz)||1;res.nx/=l;res.nz/=l;return res}
+// ¿El punto está dentro de un edificio? Los polígonos se guardan en casillas de 25 m
+const pol=new Map();const metePol=p=>{let a=1e9,b=-1e9,c=1e9,d=-1e9;for(let i=0;i<p.length;i+=2){a=Math.min(a,p[i]);b=Math.max(b,p[i]);c=Math.min(c,p[i+1]);d=Math.max(d,p[i+1])}for(let i=Math.floor(a/25);i<=Math.floor(b/25);i++)for(let j=Math.floor(c/25);j<=Math.floor(d/25);j++){const k=km(i,j);let l=pol.get(k);if(!l)pol.set(k,l=[]);l.push(p)}};
+export function adentro(x,z){prepara(x,z,60);const l=pol.get(km(Math.floor(x/25),Math.floor(z/25)));if(l)for(const p of l){let d=false;for(let i=0,j=p.length-2;i<p.length;j=i,i+=2)if((p[i+1]>z)!==(p[j+1]>z)&&x<(p[j]-p[i])*(z-p[i+1])/(p[j+1]-p[i+1])+p[i])d=!d;if(d)return true}return false}
+// Punto de acera libre junto a una vía: prueba ambos lados y se acerca a la calzada si hay un edificio encima
+export function acera(q,o,k){for(const f of [1,-1,.86,-.86,.7,-.7,.5,0]){const x=q.x-o.dz*k*f,z=q.z+o.dx*k*f;if(!adentro(x,z)&&!adentro(x-o.dz*.6*Math.sign(f),z+o.dx*.6*Math.sign(f)))return {x,z,s:Math.sign(f)||1}}return {x:q.x,z:q.z,s:1}}
 // Rayo 2D con altura (cámara, disparos). Devuelve distancia libre.
 export function rayo(x,z,y0,dx,dz,dy,R){let m=R;const paso=T*.5;const vis=new Set();for(let d=0;d<=R+paso;d+=paso){const k=km(Math.floor((x+dx*Math.min(d,R))/T),Math.floor((z+dz*Math.min(d,R))/T));if(vis.has(k))continue;vis.add(k);const a=mur.get(k);if(a)for(const w of a){const ex=w[2]-w[0],ez=w[3]-w[1],D=dx*ez-dz*ex;if(Math.abs(D)<1e-7)continue;const t=((w[0]-x)*ez-(w[1]-z)*ex)/D,u=((w[0]-x)*dz-(w[1]-z)*dx)/D;if(t>0&&t<m&&u>=0&&u<=1&&y0+dy*t<w[4])m=t}if(m<d-paso)break}return m}
 
