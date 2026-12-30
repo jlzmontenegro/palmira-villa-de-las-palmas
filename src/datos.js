@@ -15,6 +15,8 @@ export function saleInt(){if(!INT.d)return;mur=fuera.m;fijos=fuera.f;INT.d=null}
 export function afuera(f){const d=INT.d;if(!d)return f();const a=mur,b=fijos;mur=fuera.m;fijos=fuera.f;INT.d=null;try{return f()}finally{mur=a;fijos=b;INT.d=d}}
 const pisoInt=(x,z)=>{const d=INT.d,a=x-d.X,b=z-d.Z;let h=0;for(const q of d.pl)if(a>=q[0]&&a<=q[1]&&b>=q[2]&&b<=q[3])h=Math.max(h,q[5]===undefined?q[4]:q[4]+(q[5]-q[4])*(b-q[2])/(q[3]-q[2]));return d.y+h};
 export const clave=(i,j)=>i*1000+j;
+// Vías y objetos que se agregan a los datos antes de indexarlos
+export const EXT={vias:null};
 export async function cargar(prog){
   let k=0;const p=f=>f.then(v=>{prog(++k/7);return v});
   const [ed,re,su,ca,lu,ho]=await Promise.all([p(bin('edificios.bin.gz')),p(bin('relieve.bin.gz')),p(bin('suelo.bin.gz')),p(json('calles.json.gz')),p(json('lugares.json.gz')),p(bin('horizonte.bin.gz')),p(bin('personas.bin.gz').then(cargaGente))]);
@@ -36,6 +38,7 @@ export async function cargar(prog){
   {const f=new Set('-985.5,1738.1 -956.7,1739.5 -991.8,1736.2 2048.2,2529.6 2603,2450.1 2566.2,2436.5 -1716.9,2015 -2065.7,2121.7 -1763.6,2029.3 -1774.3,2033.1 -2869.1,1520.1 -2348.6,1655.3 -2747.7,1527.2 -2099.4,1579.3 -2062.1,1568.2 -1907.1,1521.8 -2110.5,1583.3 -1901.1,1520.3'.split(' '));/* árboles que el mapa ubica sobre la calzada */M.arboles=M.arboles.filter(t=>!f.has(t.x+','+t.z))}
   M.postes=[];for(let i=0;i<lu.postes.length;i+=5)M.postes.push({x:lu.postes[i]/10,z:lu.postes[i+1]/10,a:lu.postes[i+2]/100,prev:lu.postes[i+3],av:lu.postes[i+4]});
   {const u=new Uint16Array(ho);M.hor={A:u[0],R:u[1],h:u.subarray(2)}}
+  EXT.vias?.(M);
   // índices por celda
   const idx=(arr,f)=>{const m=new Map();for(const o of arr){const [x,z]=f(o),k=clave(Math.floor(x/C),Math.floor(z/C));let a=m.get(k);if(!a)m.set(k,a=[]);a.push(o)}return m};
   // luminarias del Parque Bolívar

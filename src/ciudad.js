@@ -23,7 +23,7 @@ export function sitiosNuevos(){const r=[],pon=(n,p,o)=>{if(p)r.push({n,p,...o})}
   sala('pelu','✂',[['Barbería Zamorano','Zamorano',90,20],['Barbería El Parche','La Italia',20,90],['Peluquería Las Flores','Las Flores',-40,-40],['Barbería La Ciudadela','Ciudadela Palmira',-90,-40],['Peluquería El Prado','El Prado',-60,-50],['Barbería San Pedro','San Pedro',40,-60],['Barbería Coronado','Coronado',-60,-60],['Peluquería Santa Ana','Santa Ana',40,40],['Barbería Las Mercedes','Las Mercedes',60,-40]]);
   sala('ropa','R',[['Almacén El Norte','Zamorano',-90,-30],['Boutique Llanogrande','Llanogrande',50,-40],['Variedades La Italia','La Italia',-30,40],['Moda Ciudadela','Ciudadela Palmira',60,-20],['Boutique El Prado','El Prado',0,90]]);
   sala('ropa','Z',[['Calzado Las Mercedes','Las Mercedes',0,80],['Calzado San Pedro','San Pedro',80,20],['Calzado Coronado','Coronado',20,-80]],{zap:1});
-  r.push(...sitiosNegocios(ba));
+  r.push(...sitiosNegocios(ba));pon('Aeropuerto Alfonso Bonilla Aragón',[-2441,-1480],{id:'sala',sala:'aero',ic:'avion',l:'V',a:'Entrar',lado:1});
   sala('hosp','H',[['Puesto de Salud Zamorano','Zamorano',20,-50],['Puesto de Salud La Italia','La Italia',60,40],['Puesto de Salud Coronado','Coronado',-20,40]]);
   return r}
 

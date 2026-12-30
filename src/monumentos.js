@@ -105,7 +105,7 @@ export function monumentos(esc){const mat=parche(new T.MeshStandardMaterial({ver
   const vic=[[-14,-41,2.8],[24,-35.5,2.75]].map(([x,z,h])=>{const v=pon(victoria(),x,z,h,piso(x,z));fijo(x+sin(h)*-.2,z+cos(h)*-.2,1.0,3);fijo(x+sin(h)*2.2,z+cos(h)*2.2,.7,3);return v});
   const N=46,pg=paloma().geo(),pm=new T.InstancedMesh(pg,mat,N);pm.castShadow=true;pm.frustumCulled=false;esc.add(pm);const P=[];for(let i=0;i<N;i++){const a=i*2.4,r=3+(i*7%19)*.45,c=i%2?[-8,-14]:[14,4];P.push({x:c[0]+cos(a)*r,z:c[1]+sin(a)*r,h:a*3,t:i*.37,y:0,vu:0,ox:c[0]+cos(a)*r,oz:c[1]+sin(a)*r})}
   const A=new T.Matrix4(),q=new T.Quaternion(),e=new T.Euler(0,0,0,'YXZ'),v=new T.Vector3(),s=new T.Vector3();
-  return {paso(dt,J){const lejos=hypot(J.x,J.z)>160;pm.visible=!lejos;if(lejos||!dt)return;for(let i=0;i<N;i++){const p=P[i],dx=p.x-J.x,dz=p.z-J.z,d=hypot(dx,dz);p.t+=dt;let ca=0;
+  return {pon,mundo,muros,mat,paso(dt,J){const lejos=hypot(J.x,J.z)>160;pm.visible=!lejos;if(lejos||!dt)return;for(let i=0;i<N;i++){const p=P[i],dx=p.x-J.x,dz=p.z-J.z,d=hypot(dx,dz);p.t+=dt;let ca=0;
         if(p.vu<=0&&d<2.6){p.vu=2.6+(i%5)*.3;p.h=Math.atan2(dx,dz)+(i%3-1)*.5}
         if(p.vu>0){p.vu-=dt;const sube=p.vu>1.3;p.y=Math.max(0,p.y+(sube?2.6:-2.7)*dt);if(!sube)p.h+=dt*1.6;p.x+=sin(p.h)*5*dt;p.z+=cos(p.h)*5*dt;if(p.y<=0&&!sube){p.y=0;p.vu=0}ca=sin(p.t*38)*.5}
         else{const f=p.t%4.5;if(f<1.6){p.x+=sin(p.h)*.28*dt;p.z+=cos(p.h)*.28*dt;ca=abs(sin(p.t*9))*.12}else if(f<2.9)ca=.45+.35*sin(p.t*14);else if(f>4.4)p.h+=dt*9*(i%2?1:-1);if(hypot(p.x-p.ox,p.z-p.oz)>6)p.h=Math.atan2(p.ox-p.x,p.oz-p.z)}

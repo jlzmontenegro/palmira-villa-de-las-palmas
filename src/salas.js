@@ -130,4 +130,5 @@ export function ropaT(I,d){const zap=d.zap,s=new Sala(10,10.4,3.2,{pared:[.72,.7
 let i_=0;
 import {uni,cole,insti,biblio} from './campus.js';
 import {conce,cinco} from './negocios.js';
-export const SALAS={get uni(){return uni},get cole(){return cole},get insti(){return insti},get biblio(){return biblio},get conce(){return conce},get cinco(){return cinco},casa,armas,hosp,catedral,alcaldia,banco,teatro,estadio,mini,pelu,ropa:ropaT};
+import {aero} from './aeropuerto.js';
+export const SALAS={get aero(){return aero},get uni(){return uni},get cole(){return cole},get insti(){return insti},get biblio(){return biblio},get conce(){return conce},get cinco(){return cinco},casa,armas,hosp,catedral,alcaldia,banco,teatro,estadio,mini,pelu,ropa:ropaT};
