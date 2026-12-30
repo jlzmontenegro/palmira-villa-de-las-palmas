@@ -1,7 +1,7 @@
 // Texturas PBR generadas por código y materiales de la ciudad.
 import * as T from 'three';
 import {CIELO} from './cielo.js';
-import {atlasGraf} from './calle.js';
+import {atlasGraf,atlasMural} from './murales.js';
 export const NL=10;
 export const U={uT:{value:0},uNoche:{value:0},uMoj:{value:0},uLlu:{value:0},uLamps:{value:Array.from({length:NL},()=>new T.Vector4(0,-999,0,0))},uSol:{value:new T.Vector3(0,1,0)},uSolC:{value:new T.Color(1,1,1)},uSolE:{value:20},uBruma:{value:1},
   uRefl:{value:null},uReflM:{value:new T.Matrix4()},uReflOn:{value:0},uCamP:{value:new T.Vector3()},uRad:{value:900},uRuido:{value:null},uFarP:{value:new T.Vector4()},uFarD:{value:new T.Vector3(0,0,1)}};
@@ -46,12 +46,12 @@ export const MAT={};
 export function materiales(sueloTex,box){
   const std=o=>new T.MeshStandardMaterial(Object.assign({color:0xffffff,roughness:.9,metalness:0,envMapIntensity:1},o));
   // Fachadas: ventanas, puertas, rejas, persianas y techos dibujados en el fragmento
-  MAT.edif=parche(std({side:T.DoubleSide}),{id:'edif',u:{tLad:{value:TX.lad},tTej:{value:TX.tej},tCon:{value:TX.con},tGra:{value:MAT.tGra=atlasGraf()}},
+  MAT.edif=parche(std({side:T.DoubleSide}),{id:'edif',u:{tLad:{value:TX.lad},tTej:{value:TX.tej},tCon:{value:TX.con},tGra:{value:MAT.tGra=atlasGraf()},tMur:{value:MAT.tMur=atlasMural()}},
     cabV:`attribute vec4 aM,aI;varying vec4 vM;varying vec4 vI;`,v:`vM=aM;vI=aI;`,
-    cabF:`varying vec4 vM;varying vec4 vI;uniform sampler2D tLad,tTej,tCon,tGra;float gEmi,gRug,gMet;vec3 gEc;vec3 gNt;float gNk;
+    cabF:`varying vec4 vM;varying vec4 vI;uniform sampler2D tLad,tTej,tCon,tGra,tMur;float gEmi,gRug,gMet;vec3 gEc;vec3 gNt;float gNk;
       vec3 pinta(float r){if(r<.27)return vec3(.80,.785,.74);if(r<.37)return vec3(.76,.67,.48);if(r<.45)return vec3(.77,.49,.34);if(r<.51)return vec3(.66,.27,.19);if(r<.57)return vec3(.74,.47,.43);if(r<.62)return vec3(.09,.18,.44);if(r<.70)return vec3(.50,.68,.54);if(r<.75)return vec3(.28,.45,.27);if(r<.82)return vec3(.78,.54,.22);if(r<.91)return vec3(.57,.56,.53);return vec3(.44,.58,.67);}
       vec3 pmod(float r){if(r<.36)return vec3(.80,.80,.785);if(r<.52)return vec3(.60,.60,.59);if(r<.62)return vec3(.33,.34,.35);if(r<.76)return vec3(.71,.66,.57);if(r<.86)return vec3(.60,.51,.42);if(r<.94)return vec3(.56,.62,.62);return vec3(.60,.34,.24);}
-      vec4 graf(vec2 q,float h,vec2 gx,vec2 gy){float k=1.+floor(h*14.99);vec2 e=vec2(mod(k,4.),floor(k/4.));if(q.x<0.||q.x>1.||q.y<0.||q.y>1.)return vec4(0.);q=clamp(q,.012,.988);return textureGrad(tGra,vec2((e.x+q.x)*.25,1.-(e.y+1.-q.y)*.25),gx*vec2(.25,.25),gy*vec2(.25,.25));}
+      vec4 graf(vec2 q,float h,vec2 gx,vec2 gy){if(gx.x*gy.y-gx.y*gy.x<0.)q.x=1.-q.x;float k=1.+floor(h*14.99);vec2 e=vec2(mod(k,4.),floor(k/4.));if(q.x<0.||q.x>1.||q.y<0.||q.y>1.)return vec4(0.);q=clamp(q,.012,.988);return textureGrad(tGra,vec2((e.x+q.x)*.25,1.-(e.y+1.-q.y)*.25),gx*vec2(.25,.25),gy*vec2(.25,.25));}
       vec3 zoca(float r){if(r<.32)return vec3(.31,.085,.06);if(r<.46)return vec3(.15,.28,.14);if(r<.60)return vec3(.12,.07,.045);if(r<.72)return vec3(.055,.12,.32);if(r<.87)return vec3(.34,.33,.32);return vec3(.52,.31,.10);}
       vec3 teja(float r){return mix(vec3(.36,.17,.105),vec3(.52,.27,.17),r);}
       float caja(vec2 p,vec2 a,vec2 b,vec2 w){vec2 q=smoothstep(a-w,a+w,p)*(1.-smoothstep(b-w,b+w,p));return q.x*q.y;}`,
@@ -68,11 +68,12 @@ export function materiales(sueloTex,box){
         if(mo_&&fr>.5&&uso==1.&&v>3.2){vec2 q=abs(fract(vec2(u/1.25,v/1.07))-.5);c=pmod(fract(s*9.7))*(.93+.1*rn.g);c*=1.-.42*step(.488,max(q.x,q.y))*lej;gRug=.38;gMet=.25;}
         float pi=floor(max(v,0.)/3.2),fv=v-pi*3.2;
         if(v>al-.02&&v<al+.12)c*=.8;
-        if(fr<.5||uso==2.){float kg=floor(u/5.2);float hg=h21(vec2(kg*3.1+7.,vI.x));if(hg<(uso==2.?.55:.20)){gQ=vec2((mod(u,5.2)-.4)/4.4,(v-.22)/2.2);gH=fract(hg*47.);}}
+        float mur=0.,Lq=floor(L*2.+.5)*.5;if((fr<.5||uso==2.&&L>9.)&&Lq>4.6&&al>2.5&&fract(s*83.7+Lq*.37)<.17){float W=min(L,al*2.5),A=W/al,k=floor(fract(s*51.3+Lq*.71)*7.99);if(u<W){vec2 q=vec2(u/W,v/al),e=vec2(min(1.,A*.5),min(1.,2./A));if(dFdx(u)*dFdy(v)-dFdx(v)*dFdy(u)<0.)q.x=1.-q.x;vec2 t=.5+(q-.5)*e;if(q.y<1.){t=clamp(t,.004,.996);vec2 K=e/vec2(W,al)*vec2(.5,.25);vec3 m=textureGrad(tMur,vec2((mod(k,2.)+t.x)*.5,1.-(floor(k*.5)+1.-t.y)*.25),vec2(dFdx(u),dFdx(v))*K,vec2(dFdy(u),dFdy(v))*K).rgb;float de=smoothstep(.70,.80,rn.g*.6+rn.r*.4);c=mix(m*(.70+.18*rn.g)*(lad?.74+.40*tl.b:1.),c,de*.55);mur=1.;}}}
+        if(mur<.5&&(fr<.5||uso==2.)){float kg=floor(u/5.2);float hg=h21(vec2(kg*3.1+7.,vI.x));if(hg<(uso==2.?.55:.20)){gQ=vec2((mod(u,5.2)-.4)/4.4,(v-.22)/2.2);gH=fract(hg*47.);vec4 gt=graf(gQ,gH,vec2(dFdx(vM.x),dFdx(vM.y))/gE,vec2(dFdy(vM.x),dFdy(vM.y))/gE);c=mix(c,gt.rgb*.80*(lad?.78+.35*tl.b:1.),gt.a*.93);}}
         if(uso==2.){float o=.5+.5*sin(u*18.);if(v>3.)c=mix(vec3(.55,.57,.58),c,.3)*(.82+.18*mix(.5,o,lej));if(fr>.5){float n=max(1.,floor(L/9.)),cw=L/n,x=mod(u,cw);float d=caja(vec2(x,v),vec2(cw*.5-2.2,0.),vec2(cw*.5+2.2,4.2),fw);c=mix(c,vec3(.30,.36,.42)*(.8+.2*sin(v*22.)),d);gMet=d*.5;gRug=mix(gRug,.5,d);}}
         else if(pis>3.5&&fr>.5&&v>3.4&&v<al&&L>6.&&fract(s*3.91)<.30){vec2 q=vec2(u/.62,(v-3.4)/1.55),f=abs(fract(q)-.5);float al_=smoothstep(.36,.40,f.x)+smoothstep(.455,.475,f.y),h=clamp(al_,0.,1.);vec3 co=vec3(.60,.58,.52)*(.85+.2*rn.g);c=mix(mix(vec3(.10,.10,.095),co*.35,smoothstep(.0,.4,fract(q).x)),co,mix(.45,h,lej));}
         else if(L>1.5&&v<al&&v>0.){
-          if(pi<.5&&fr>.5&&uso==1.){float n=max(1.,floor(L/3.6+.4)),cw=L/n,k=floor(u/cw),x=u-k*cw;float ra=h21(vec2(k,vI.x));float vit=caja(vec2(x,fv),vec2(.14,.12),vec2(cw-.14,2.65),fw);float ab=step(uNoche*.55,ra)*step(ra,mo_?.95:.84);if(ab<.5&&fract(ra*17.3)<.55){gQ=vec2((x-.16)/(cw-.32),(fv-.35)/((cw-.32)*.5));gE=vec2(cw-.32,(cw-.32)*.5);gH=fract(ra*31.);}
+          if(pi<.5&&fr>.5&&uso==1.){float n=max(1.,floor(L/3.6+.4)),cw=L/n,k=floor(u/cw),x=u-k*cw;float ra=h21(vec2(k,vI.x));float vit=caja(vec2(x,fv),vec2(.14,.12),vec2(cw-.14,2.65),fw);float ab=step(uNoche*.55,ra)*step(ra,mo_?.95:.84);if(ab<.5&&fract(ra*17.3)<.55){gQ=vec2((x-.16)/(cw-.32),(fv-.35)/((cw-.32)*.5));gE=vec2(cw-.32,(cw-.32)*.5);gH=fract(ra*31.);vec4 gt=graf(gQ,gH,vec2(dFdx(vM.x),dFdx(vM.y))/gE,vec2(dFdy(vM.x),dFdy(vM.y))/gE);c=mix(c,gt.rgb*.80,gt.a*.92);}
               vec3 per=mix(vec3(.62,.64,.66),pinta(fract(ra*5.3)),.35)*(.78+.22*mix(.5,.5+.5*sin(fv*52.),lej));float tip=fract(ra*7.7);vec2 ce=tip<.5?vec2(x*5.5,fv*2.6):vec2(x*2.2,fv*2.);vec2 ci=floor(ce),cf=fract(ce);float pr=h21(ci+vI.x);vec3 fo=mix(vec3(.30,.27,.22),vec3(.42,.42,.40),r2);vec3 pq=pinta(fract(pr*3.7+ra))*(.55+.5*fract(pr*9.1));float ph=.35+.5*fract(pr*5.3);float hay=step(.18,cf.x)*step(cf.x,.86)*step(.1,cf.y)*step(cf.y,ph+.1)*step(.22,pr);float ent=smoothstep(cw*.5-.62,cw*.5-.6,x)*(1.-smoothstep(cw*.5+.6,cw*.5+.62,x))*step(2.6,cw);
               float es=step(tip,.2);vec3 ti=mix(fo*.55,pq*.75,hay*es*mix(.6,1.,lej));ti=mix(ti,vec3(.12,.11,.10),(1.-smoothstep(.0,.09,cf.y))*lej*es);if(es<.5){ti=fo*(.30+.35*smoothstep(.3,2.6,fv));float mo=step(fv,.98)*step(x,cw*.62);ti=mix(ti,pinta(fract(ra*3.1))*.42*(.7+.3*step(.06,abs(fv-.92))),mo*step(tip,.62));float mx=abs(x-cw*.8),cu=(1.-smoothstep(.16,.19,mx*(1.+.5*step(1.35,fv))))*step(.35,fv)*step(fv,1.42)+(1.-smoothstep(.075,.09,length(vec2(mx,fv-1.56))));ti=mix(ti,pinta(fract(ra*6.3))*.5,min(cu,1.)*step(.42,tip)*step(tip,.62));}ti=mix(ti,fo*.32*(1.-.5*smoothstep(1.,0.,fv)),max(ent,step(fv,.32)*.6));ti=mix(vec3(dot(ti,vec3(.33))),ti,.55);ti*=smoothstep(2.9,1.6,fv)*.5+.3;ti*=tip>.62?.34:.55;{vec3 V=normalize(cameraPosition-vPW);float re=pow(1.-abs(dot(V,normalize(cross(dFdx(vPW),dFdy(vPW))))),3.);ti=mix(ti,vec3(.34,.38,.42)*(1.-uNoche),clamp(.10+re*.6,0.,.6));if(tip>.62){float af=caja(vec2(x,fv),vec2(cw*.12,1.0),vec2(cw*.12+.62,1.9),fw);vec3 ac=pinta(fract(ra*9.1));ti=mix(ti,ac*.75*(1.-.35*step(.6,fract(fv*5.))),af);}}
               c=mix(c,ab>.5?ti:per,vit);if(ab>.5){gRug=mix(gRug,.12,vit);gEmi+=vit*(.10+uNoche*.55);gEc=vec3(1.,.90,.74)*(ti*2.+.12);}else{gRug=mix(gRug,.5,vit);gMet=vit*.6;}
@@ -106,7 +107,6 @@ export function materiales(sueloTex,box){
       else if(tp>12.5&&tp<13.5){c=r2<.42?vec3(.11,.115,.12):r2<.72?vec3(.76,.76,.745):vec3(.32,.18,.10)*(.8+.3*step(.12,fract(vM.x*6.5)));c*=.9+.15*rn.g;gRug=.55;}
       else if(tp>13.5){vec2 q=abs(fract(vM.xy/vec2(.18,.18))-.5);c=mix(vec3(.012,.022,.06),vec3(.20,.22,.25),step(.465,max(q.x,q.y))*max(lej,.2));gRug=.12;gMet=.3;}
       else{vec2 q=abs(fract(vM.xy/.30)-.5);c=mix(vec3(.40,.115,.075)*(.8+.35*h21(floor(vM.xy/.30))),vec3(.66,.64,.60),smoothstep(.455,.475,max(q.x,q.y))*max(lej,.35));gRug=.6;}
-      if(gQ.x>=0.){vec4 gt=graf(gQ,gH,vec2(dFdx(vM.x),dFdx(vM.y))/gE,vec2(dFdy(vM.x),dFdy(vM.y))/gE);c=mix(c,gt.rgb*.82,gt.a*.92);}
       diffuseColor.rgb=c;}`,
     rug:`roughnessFactor=mix(gRug,min(gRug,.55),uMoj*.5);`,met:`metalnessFactor=gMet;`,
     nor:`if(gNk>.01){vec3 dp1=dFdx(vViewPosition),dp2=dFdy(vViewPosition);vec2 d1=dFdx(vM.xy),d2=dFdy(vM.xy);vec3 a=cross(dp2,normal),b=cross(normal,dp1);vec3 t=a*d1.x+b*d2.x,bt=a*d1.y+b*d2.y;float iv=inversesqrt(max(max(dot(t,t),dot(bt,bt)),1e-12));normal=normalize(mix(normal,normalize(mat3(t*iv,bt*iv,normal)*gNt),gNk*.8));}`,

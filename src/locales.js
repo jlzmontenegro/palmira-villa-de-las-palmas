@@ -20,7 +20,7 @@ const lista=(g,i,l)=>{const P=g.vida.pro;return l[(P['v'+i]=(P['v'+i]??-1)+1)%l.
 const carta=(I,n,t,L)=>I.menu(n,t,L.map(([a,p,v,d])=>({n:a,d:d||'Recupera '+v+' de salud',p,f:()=>{I.g.J.salud=min(100,I.g.J.salud+v);I.g.hud.nota(a)},sigue:()=>carta(I,n,t,L)})));
 
 // ── Discotecas ──
-export function disco(I,d){const g=I.g,J=g.J,K=!!d.karaoke,A=K?[.75,.10,.30]:[.06,.35,.70],B=K?[.85,.42,.06]:[.35,.10,.70],s=new Sala(22,18,5,{r:3.2,pared:[.045,.04,.06],piso:[[.05,.05,.06],MR],techo:[.02,.02,.025],zocalo:A,pw:2.6,ph:2.7}),G_=s.g;s.osc=.22;
+export function disco(I,d){const g=I.g,J=g.J,K=!!d.karaoke,A=K?[.75,.10,.30]:[.06,.35,.70],B=K?[.85,.42,.06]:[.35,.10,.70],s=new Sala(22,18,5,{liso:1,r:3.2,pared:[.045,.04,.06],piso:[[.05,.05,.06],MR],techo:[.02,.02,.025],zocalo:A,pw:2.6,ph:2.7}),G_=s.g;s.osc=.22;
   // pista redonda que se ilumina con la música
   arco(s,-1,.4,3.9,4.15,0,PI2,0,.07,GS,ME,0);
   s.arma=gr=>{const y0=.03,m=new T.Mesh(new T.CircleGeometry(3.9,72),new T.ShaderMaterial({uniforms:{t:s.ut={value:0},a:{value:new T.Vector3(...A)},b:{value:new T.Vector3(...B)}},vertexShader:'varying vec2 p;void main(){p=position.xy;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:`varying vec2 p;uniform float t;uniform vec3 a,b;float h(vec2 q){return fract(sin(dot(q,vec2(12.99,78.23)))*43758.5);}void main(){float r=length(p),n=floor(r/.65),N=max(1.,floor(6.28*(n+.5))),an=(atan(p.y,p.x)/6.2832+.5)*N,c=floor(an),f=fract(an),e=fract(r/.65),be=floor(t*2.);vec2 w=vec2(c,n);float o=h(w+be),q=h(w+be+1.),k=mix(o,q,smoothstep(.0,.35,fract(t*2.)));float bo=smoothstep(.0,.05,f)*smoothstep(1.,.95,f)*smoothstep(.0,.05,e)*smoothstep(1.,.95,e);vec3 col=mix(a,b,h(w+3.));gl_FragColor=vec4(col*(.06+1.5*pow(k,3.))*bo+vec3(.004),1.);}`}));m.rotation.x=-PI/2;m.position.set(-1,y0,.4);gr.add(m);
@@ -46,7 +46,7 @@ export function disco(I,d){const g=I.g,J=g.J,K=!!d.karaoke,A=K?[.75,.10,.30]:[.0
   s.punto(2.2,6.6,'Hacer turno en la puerta',()=>faena(I,'por'+d.n,'Revisar la entrada sin dejar colar a nadie',8,4000,8),{r:1.3});return s}
 
 // ── Alkimia: bar en segundo piso con ventanal a la carrera ──
-export function pub(I,d){const g=I.g,J=g.J,s=new Sala(16,11,3.6,{r:1.3,pared:[.20,.10,.07],kp:LA,piso:[[.24,.13,.06],MA],techo:[.06,.055,.05],zocalo:NG}),G_=s.g;s.osc=.42;
+export function pub(I,d){const g=I.g,J=g.J,s=new Sala(16,11,3.6,{liso:1,r:1.3,pared:[.20,.10,.07],kp:LA,piso:[[.24,.13,.06],MA],techo:[.06,.055,.05],zocalo:NG}),G_=s.g;s.osc=.42;
   s.cuadro(0,1.9,-5.5,0,11,2.1,[.34,.46,.62],LU,NG);for(let i=-4;i<=4;i++)G_.caja(i*1.35,1.9,-5.42,.06,2.2,.06,NG,ME);for(let i=0;i<4;i++){const x=-4.4+i*2.6;redonda(s,x,-4.2,.42,1.02,MC);butaco(s,x-.7,-4.2,.74,NG);butaco(s,x+.7,-4.2,.74,NG)}s.per.push({x:-3.7,z:-4.2,h:-PI/2,tp:'chica',ps:6,y:.30},{x:-5.1,z:-4.2,h:PI/2,tp:'joven',ps:6,y:.30},{x:2.9,z:-4.2,h:PI/2-PI,tp:'estud',ps:6,y:.30});
   barra(s,-8,1.6,3.3,PI*.12,PI*.88,1.12,[.17,.08,.035],[.13,.07,.035],MA);for(const y of [1.2,1.65,2.1])G_.caja(-7.82,y,1.6,.28,.04,3.6,MD,MA);for(const y of [1.22,1.67,2.12])for(let i=0;i<11;i++){const z=0+i*.32,C=[[.10,.28,.10],[.45,.22,.04],[.55,.58,.60],[.30,.04,.03]][(i*5+(y*9|0))%4];G_.cil([-7.8,y,z],[-7.8,y+.24,z],.036,.036,8,C,ME)}s.p(-6.4,1.6,1,'joven',{at:1,c1:NG,pat:0,barba:true});for(let i=0;i<4;i++){const a=PI*.24+i*PI*.17;butaco(s,-8+sin(a)*3.8,1.6+cos(a)*3.8,.74,[.30,.12,.05])}
   for(const [x,z,a] of [[6.3,-1.6,-PI/2],[6.1,2.6,-PI/2]]){sofa(s,x,z,1.45,a+PI/2,a+PI*1.5,[.22,.08,.04]);redonda(s,x-.15,z,.45,.62)}s.per.push({x:7.35,z:-1.6,h:-PI/2,tp:'mujer',ps:6});
