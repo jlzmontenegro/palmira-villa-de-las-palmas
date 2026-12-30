@@ -102,6 +102,13 @@ export class Sonido{
   chancla(){this.ruido(.035,1500,.9,.7);this.ruido(.06,380,.7,.8,0,'lowpass')}
   cauchera(){if(!this.on)return;const t=this.a.currentTime;this.tono(310,.13,.12,'triangle',120,t);this.ruido(.05,1900,.10,1.2,t);this.ruido(.16,2600,.05,3,t+.02,'bandpass',900)}
   cohete(){if(!this.on)return;const t=this.a.currentTime;this.ruido(.12,300,.8,.6,t,'lowpass',90);this.ruido(1.25,1500,.38,1.1,t+.03,'bandpass',5200);this.tono(1300,1.1,.05,'sine',3400,t+.05)}
+  // Cascos contra el pavimento y relincho: hechos aquí, sin grabación
+  casco(g=1,V=2){if(!this.on)return;const t=this.a.currentTime+az()*.012,k=g*(.10+.05*min(1,V/5))*(.75+az()*.5),f=620+az()*260;this.tono(f,.055,k*.9,'sine',f*.55,t);this.tono(f*2.3,.022,k*.5,'triangle',f*1.4,t);this.ruido(.028,1500+az()*700,k*1.5,1.3,t);this.ruido(.05,260,k*1.1,.9,t)}
+  relincho(g=1){if(!this.on)return;const a=this.a,t=a.currentTime+.02,D=1.55+az()*.3,N=160,F=new Float32Array(N),A=new Float32Array(N),k0=.92+az()*.16;for(let i=0;i<N;i++){const u=i/(N-1),tr=Math.sin(2*Math.PI*(9.5*u*D+1.6*u*u*D));F[i]=k0*(u<.14?620+3900*u:1166-690*(u-.14)/.86)*(1+tr*(.05+.13*u));A[i]=Math.min(1,u*11)*Math.pow(1-u,.65)*(.72+.28*tr*Math.min(1,u*3))*g*.17+.00001}
+    const v=a.createGain();v.gain.setValueCurveAtTime(A,t,D);const s1=a.createBiquadFilter();s1.type='lowpass';s1.frequency.value=5200;for(const [fr,q,m] of [[1050,2.2,1],[2300,3.2,.8],[3500,4,.35]]){const b=a.createBiquadFilter(),w=a.createGain();b.type='bandpass';b.frequency.value=fr;b.Q.value=q;w.gain.value=m;v.connect(b).connect(w).connect(s1)}s1.connect(this.m);s1.connect(this.eco);
+    for(const [ty,mu,am] of [['sawtooth',1,.8],['square',.5,.22],['sawtooth',2.01,.16]]){const o=a.createOscillator(),w=a.createGain();o.type=ty;o.frequency.setValueCurveAtTime(F.map(f=>f*mu),t,D);w.gain.value=am;o.connect(w).connect(v);o.start(t);o.stop(t+D+.05)}const n=a.createBufferSource(),w=a.createGain();n.buffer=this.nb;n.loop=true;w.gain.value=.30;n.connect(w).connect(v);n.start(t,az());n.stop(t+D+.05);
+    // resoplido final
+    for(let i=0;i<9;i++)this.ruido(.05,420+az()*160,g*.13*(1-i/11),1.1,t+D+.12+i*.047)}
   campanita(){if(!this.on)return;const t=this.a.currentTime;for(let i=0;i<5;i++)this.modos([[1760,.5,.6],[2790,.35,.4],[4180,.2,.25]],.13*(i%2?.7:1),t+i*.17)}
   clave(){this.modos([[2350,.06,1],[3900,.04,.4]],.22)}tijeras(){if(this.on)for(let i=0;i<4;i++)this.clic(this.a.currentTime+i*.19,4200,.24)}
   // ── Rock compuesto aquí mismo: cuatro estilos, tono, riff y acordes al azar en cada tema ──
