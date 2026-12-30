@@ -1,6 +1,6 @@
 // Interiores: entrar y salir de los locales, lo que se hace adentro y los juegos de tarima y cancha.
 import * as T from 'three';
-import {INT,entraInt,saleInt,muroExtra,fijo,alt,calleEn,enLinea} from './datos.js';
+import {INT,entraInt,saleInt,muroExtra,fijo,alt,piso,calleEn,enLinea} from './datos.js';
 import {parche} from './materiales.js';
 import {SALAS} from './salas.js';
 import {G} from './vehiculos.js';
@@ -38,10 +38,12 @@ export class Interiores{
     entraInt({X,Z,y,pl:s.pl,abierto:s.abierto,h:s.h,n:d.n,piso:(s.piso||[0,1])[1]});for(const m of s.mu)muroExtra(X+m[0],Z+m[1],X+m[2],Z+m[3],y+m[4]);for(const c of s.ci)fijo(X+c[0],Z+c[1],c[2],c[3]);
     const gr=this.gr=new T.Group();gr.position.set(X,y,Z);const m=new T.Mesh(s.g.geo(),material());m.receiveShadow=true;m.castShadow=false;gr.add(m);for(const l of s.le)gr.add(letrero(l));if(s.gente)gr.add(this.publico(s));s.arma?.(gr);g.esc.add(gr);this.ocu=new Set();this.s=s;this.d=d;s.clave=clave;s.X=X;s.Z=Z;s.y=y;this.oculta();
     g.sim.V=[];g.sim.P=[];g.com.sue=[];g.com.ch=[];g.com.gr=[];g.com.lt=[];
-    for(const q of s.per){const r=q.poli?ropaPoli():ropa(q.tp),p={pq:0,a:{L:0,p:[0,0]},s:0,sen:1,des:0,f:az(),v:0,t:0,A:.4,sal:50,...r,...q,int:1,est:q.mani?5:0,x:X+q.x,z:Z+q.z,h0:q.h??0,h:q.h??0,pose:q.ps||0};p.lx=q.x;p.lz=q.z;p.y=q.y!==undefined?y+q.y:alt(p.x,p.z);if(q.mani){p.c3=[.55,.52,.47];p.pelo=.99;p.barba=0}g.sim.P.push(p)}
+    for(const q of s.per)this.mete(q);
     for(const q of s.veh||[]){const v=g.sim.nuevo(q.t,X+q.x,Z+q.z,q.h,'expo');v.col=q.c;v.cond=null;v.vf=undefined;v.y=y+(q.y||0);v.enc=0}
     for(const [id,x,z] of s.ha||[])if(!g.com.tiene(id))g.com.sue.push({id,x:X+x,z:Z+z,y:alt(X+x,Z+z),n:0,t:1e9,fijo:1,g:0});
     const n=s.nace||[0,s.l/2-1.7,PI];J.x=X+n[0];J.z=Z+n[1];J.y=alt(J.x,J.z);J.h=g.cy=n[2];g.cp=-.08;J.v=0;g.dC=undefined;g.oy=undefined;J.agaM=false;g.envT=0;this.tP=0;this.jue=null;if(!o.callado)g.fundido();g.son.puerta?.(0);g.hud.lugar(d.n,'Interior');g.hud.sub('',0);g.tN=2;g.mis.alEntrar?.(s,d)}
+  // Pone a alguien adentro. q: posición local, tipo de persona y pose
+  mete(q){const g=this.g,s=this.s,X=s.X,Z=s.Z,y=s.y,r=q.poli?ropaPoli():ropa(q.tp),p={pq:0,a:{L:0,p:[0,0]},s:0,sen:1,des:0,f:az(),v:0,t:0,A:.4,sal:50,...r,...q,int:1,est:q.mani?5:0,x:X+q.x,z:Z+q.z,h0:q.h??0,h:q.h??0,pose:q.ps||0};p.lx=q.x;p.lz=q.z;p.y=q.y!==undefined?y+q.y:alt(p.x,p.z);if(q.mani){p.c3=[.55,.52,.47];p.pelo=.99;p.barba=0}g.sim.P.push(p);return p}
   oculta(){const g=this.g;for(const c of g.esc.children)if(c.visible&&c!==this.gr&&!g.queda.has(c)&&!this.mias?.has(c)){c.visible=false;this.ocu.add(c)}}
   sale(rapido){const g=this.g,J=g.J,s=this.s;if(!s)return;J.sen=null;this.acabaJuego();s.fin?.();if(this.gr){g.esc.remove(this.gr);this.gr.traverse(o=>{if(!o.isMesh)return;o.geometry.dispose();if(o.material!==mat){o.material.map?.dispose();o.material.dispose()}o.dispose?.()});this.gr=null}for(const c of this.ocu)c.visible=true;saleInt();
     const F=this.fu;g.sim.V=F.V;g.sim.P=F.P;g.com.sue=F.sue;g.com.ch=F.ch;g.com.gr=[];this.s=null;this.fu=null;const v=this.vuelve;J.x=v.x;J.z=v.z;J.y=alt(J.x,J.z);J.v=0;J.vy=0;const q=calleEn(J.x,J.z,6,40);if(q){const o=enLinea(q.e,q.s,{});J.h=g.cy=atan2(o.dx,o.dz)}g.cp=-.05;g.dC=undefined;g.oy=undefined;g.envT=0;g.vida.cerca=null;g.vida.tEs=1.2;if(!rapido){g.fundido();g.son.puerta?.(0)}g.mis.alSalir?.(s,this.d);if(J.est)g.tL=0;this.d=null}
@@ -80,7 +82,7 @@ export class Interiores{
   garaje(d){const g=this.g;this.sale();g.vida.garaje(d)}
   // ── Catedral ──
   vela(i){const g=this.g,s=this.s,v=s.vel[i];if(v.on)return;v.on=1;const m=new T.Mesh(new T.ConeGeometry(.035,.15,8),new T.MeshBasicMaterial({color:new T.Color(14,6.5,1.6)}));m.position.set(v.x,v.y,v.z);this.gr.add(m);g.son.campana?.(.35);const n=s.vel.filter(q=>q.on).length;s.pts=s.pts.filter(p=>p.a!=='Encender el velón'||hypot(p.x-v.x,p.z-v.z)>1.2);if(n<3)return g.hud.sub(n===1?'Un velón encendido. Hay dos más.':'Dos velones encendidos. Falta uno.',4);
-    if(g.com.tiene('espada'))return g.hud.sub('Los tres velones arden. El altar ya entregó lo que guardaba.',4);g.son.bien();g.hud.dice('Párroco','Ciento cincuenta años guardada… Úsela para cuidar, no para vengar.',6);g.com.sue.push({id:'espada',x:s.X+s.cripta[0],z:s.Z+s.cripta[1],y:alt(s.X+s.cripta[0],s.Z+s.cripta[1])+.25,n:0,t:1e9,fijo:1,g:0})}
+    if(g.com.tiene('espada'))return g.hud.sub('Los tres velones arden. El altar ya entregó lo que guardaba.',4);g.son.bien();g.hud.dice('Inscripción','«Ciento cincuenta años guardada. Úsela para cuidar, no para vengar.»',5);g.hud.aviso('Se abrió la losa','La espada está frente a la balaustrada',4,'oro');g.com.sue.push({id:'espada',x:s.X+s.cripta[0],z:s.Z+s.cripta[1],y:piso(s.X+s.cripta[0],s.Z+s.cripta[1])+.25,n:0,t:1e9,fijo:1,g:0})}
   altar(){this.dice('Inscripción','«Tres luces despiertan lo que duerme bajo el altar.»',4.5)}
   // ── Juego de ritmo y puntería: barra con una zona verde ──
   barra(o){const g=this.g;for(const q in g.tec)g.tec[q]=false;this.jue={i:0,ok:0,x:0,s:1,esp:.6,...o};let e=document.getElementById('compas');if(!e){e=document.createElement('div');e.id='compas';e.innerHTML='<b></b><div><i></i><u></u></div><span></span>';document.getElementById('hud').append(e)}e.hidden=false;this.nueva()}
