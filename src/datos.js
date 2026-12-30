@@ -42,7 +42,7 @@ export async function cargar(prog){
   // índices por celda
   const idx=(arr,f)=>{const m=new Map();for(const o of arr){const [x,z]=f(o),k=clave(Math.floor(x/C),Math.floor(z/C));let a=m.get(k);if(!a)m.set(k,a=[]);a.push(o)}return m};
   // luminarias del Parque Bolívar
-  for(const [x,z] of [[-30,-30],[-8,-36],[16,-32],[38,-28],[-32,-4],[-12,8],[20,-8],[38,4],[-30,18],[8,24],[28,24]]){if(M.arboles.some(t=>Math.hypot(t.x-x,t.z-z)<2.2))continue;const h=Math.atan2(2-x,-5-z);M.postes.push({x,z,a:h,prev:-1,av:1})}
+  for(const [x,z] of [[-30,-30],[-8,-36],[16,-32],[38,-28],[-32,-4],[-5.5,10],[20,-8],[38,4],[-30,18],[8,24],[28,24]]){if(M.arboles.some(t=>Math.hypot(t.x-x,t.z-z)<2.2))continue;const h=Math.atan2(2-x,-5-z);M.postes.push({x,z,a:h,prev:-1,av:1})}
   M.arbC=idx(M.arboles,o=>[o.x,o.z]);M.posC=idx(M.postes,o=>[o.x,o.z]);M.lugC=idx(M.lugares.filter(l=>l.nx!==null),o=>[o.x,o.z]);
   M.aceC=idx(M.aceras,a=>{const k=(a.p.length>>2)*2;return [a.p[k],a.p[k+1]]});M.zonC=idx(M.zonas,z=>[z.x,z.z]);
   M.cebC=idx(M.cebras,c=>[c[0]/10,c[1]/10]);M.parC=idx(M.pares,c=>[c[0]/10,c[1]/10]);
