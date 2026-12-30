@@ -1,5 +1,6 @@
 // Personas: mallas esculpidas, esqueleto de 17 huesos en una textura y marcha con cinemática inversa.
 import * as T from 'three';
+import {LOD} from './presupuesto.js';
 import {parche} from './materiales.js';
 const {sin,cos,abs,min,max,sqrt,hypot,acos,atan2,PI}=Math,ci=(v,a,b)=>v<a?a:v>b?b:v,ss=(a,b,v)=>{v=ci((v-a)/(b-a),0,1);return v*v*(3-2*v)},mz=(a,b,k)=>a+(b-a)*k;
 // 0 cadera 1 columna 2 pecho 3 cuello 4 cabeza 5-7 brazo I 8-10 brazo D 11-13 pierna I 14-16 pierna D
@@ -86,6 +87,9 @@ export function esqueleto(p,t){R.fill(0);fijo.fill(0);raiz[0]=raiz[1]=raiz[2]=0;
     if(ps===7){const g=sin(t*2.3+id)*sin(t*.9+id*2);r(5,-.35-.35*max(0,g),.2,.14);r(6,-1.0-.5*max(0,g));r(8,-.30-.4*max(0,-g),-.2,-.14);r(9,-.9-.6*max(0,-g));r(4,.03*sin(t*3+id),.25*sin(t*.4+id),0)}
     if(p.apu){R[24]=-1.52-(p.inc||0);R[25]=-.12;R[26]=.02;r(9,-.05);r(10,.04);R[15]=-1.36-(p.inc||0);R[16]=.0;R[17]=-.50;r(6,-.30);r(4,-(p.inc||0)*.6);R[7]=0}
     if(p.gol>0){const k=sin(ci(p.gol,0,1)*PI);r(2,.1*k,.55*k-.1,0);r(8,-1.52*k-.4*(1-k),-.1,.05);r(9,-1.9*(1-k)-.05);r(5,-.7,.2,.12);r(6,-1.9)}
+    if(p.my&&ps!==5&&ps!==8){R[13]+=p.my*.58;R[10]+=p.my*.26;R[7]+=p.my*.10}
+    // al cambiar de gesto, los brazos y la cabeza pasan de una pose a otra en un tercio de segundo
+    if(p.id!==undefined&&!p.apu&&!(p.gol>0)){const o=p._r||(p._r=new Float32Array(NB*3)),k=ps+(p.arm?20:0);if(p._k===undefined)p._k=k;if(p._k!==k){p._k=k;p._t=t;(p._a||(p._a=new Float32Array(NB*3))).set(o)}const e=p._t===undefined?1:(t-p._t)/.38;if(e<1&&e>=0){const q=e*e*(3-2*e);for(let i=6;i<33;i++)R[i]=mz(p._a[i],R[i],q)}o.set(R)}
     piesIK=1}
   // se levanta adolorido: k va de −1 (tendido) a 0 (sentado en el piso) y a 1 (de pie, encorvado)
   else if(ps===10){const k=p.k??-1,w=max(0,-k),q=max(0,k),m3=(a,b,c)=>q<.5?mz(a,b,ss(0,.5,q)):mz(b,c,ss(.5,1,q)),so=sin(t*5+id)*.05*(1-q)+sin(t*1.9+id)*.04;raiz[1]=m3(-.80,-.40,-.045)*(1-w);raiz[2]=m3(-.46,-.32,-.05)*(1-w);r(0,m3(-.12,.92,.26)*(1-w));r(1,m3(.26,.20,.24)+so,0,.05);r(2,m3(.20,.12,.20)+so);r(3,m3(0,-.35,-.08));r(4,m3(.22,-.25,.22)+so,.35*sin(t*1.7+id)*(1-q*.4),0);zI=.05;zD=-.02+.06*w;yI=yD=.085;aI=aD=0;piesIK=1}
@@ -179,7 +183,7 @@ function material(){if(mat)return mat;const U={tHu:{value:tHu},tTat:{value:tatua
     else if(vZ<6.5){c=vD.rgb*(.9+.15*fi.b);gR=mix(.9,.28,step(1.4,abs(r.y-0.))*step(4.9,mod(vD.w,10.))*step(mod(vD.w,10.),5.1));if(r.y>1.6&&dot(vD.rgb,vec3(1.))>1.2&&vD.r>vD.b*1.4){c*=.78+.22*sin(length(r.xz)*900.);}}
     else{c=vec3(.012,.014,.018);gR=.07;}
     diffuseColor.rgb=max(c,vec3(.002));}`,
-  rug:`roughnessFactor=mix(gR,gR*.55,uMoj);`,nor:`if(gB!=0.){vec3 dx=dFdx(vViewPosition),dy=dFdy(vViewPosition);float hx=dFdx(gB),hy=dFdy(gB);vec3 r1=cross(dy,normal),r2=cross(normal,dx);float de=dot(dx,r1);vec3 g=sign(de)*(hx*r1+hy*r2);float lj=smoothstep(.006,.0015,length(dx));normal=normalize(mix(normal,normalize(abs(de)*normal+g*1.),lj));}`,
+  rug:`roughnessFactor=mix(gR,gR*(gPiel>.5?.62:.72),uMoj);if(gPiel<.5)diffuseColor.rgb*=1.-.34*uMoj;`,nor:`if(gB!=0.){vec3 dx=dFdx(vViewPosition),dy=dFdy(vViewPosition);float hx=dFdx(gB),hy=dFdy(gB);vec3 r1=cross(dy,normal),r2=cross(normal,dx);float de=dot(dx,r1);vec3 g=sign(de)*(hx*r1+hy*r2);float lj=smoothstep(.006,.0015,length(dx));normal=normalize(mix(normal,normalize(abs(de)*normal+g*1.),lj));}`,
   emi:`if(gPiel>.5){float sss=pow(1.-max(dot(normalize(vViewPosition),normal),0.),3.);totalEmissiveRadiance+=diffuseColor.rgb*vec3(1.,.35,.2)*sss*.35*max(uSol.y,0.)*(1.-uNoche);}`});
   mat.userData.U=U;prof=new T.MeshDepthMaterial();prof.onBeforeCompile=s=>{s.uniforms.tHu=U.tHu;s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\n'+HV).replace('#include <begin_vertex>',HM+`vec3 transformed=(Hm*vec4(position,1.)).xyz;`)};return mat}
 function malla_(g0,n){const g=new T.BufferGeometry();g.index=g0.index;for(const k in g0.attributes)g.setAttribute(k,g0.attributes[k]);const a=new T.InstancedBufferAttribute(new Float32Array(n),1);a.setUsage(T.DynamicDrawUsage);g.setAttribute('aId',a);const m=new T.InstancedMesh(g,material(),n);m.customDepthMaterial=prof;m.frustumCulled=false;m.castShadow=m.receiveShadow=true;m.instanceMatrix.setUsage(T.DynamicDrawUsage);m.count=0;return {m,a,n:0,cap:n}}
@@ -204,7 +208,7 @@ export class Heroe{
 export class Multitud{
   constructor(esc,n=150){this.k={};for(const t in MO){if(t[0]==='h')continue;const a=malla_(MO[t][1],8),b=malla_(MO[t][2],30),c=malla_(MO[t][3],70);c.m.castShadow=false;b.m.name=c.m.name='lejos';esc.add(a.m,b.m,c.m);this.k[t]=[a,b,c]}this.max=min(n,FIL-1);this.n=0;this.M=new T.Matrix4();this.q=new T.Quaternion();this.e=new T.Euler(0,0,0,'YXZ');this.v=new T.Vector3();this.s=new T.Vector3()}
   inicia(cam,t){this.n=0;this.t=t;this.cam=cam;if(cam){const e=cam.matrixWorld.elements;this.dx=-e[8];this.dz=-e[10]}for(const k in this.k)for(const l of this.k[k])l.n=0}
-  pon(p){if(this.n>=this.max)return;const X=p.x-this.cam.position.x,Z=p.z-this.cam.position.z,d=hypot(X,Z);if(d>9&&(X*this.dx+Z*this.dz)<d*-.05)return;const K=this.k[p.tp]||this.k.joven;let i0=d<4.5?0:d<16?1:2,l=K[i0];while(l&&l.n>=l.cap)l=K[++i0];if(!l)return;const f=++this.n,i=l.n++;this.e.set(p.cab||0,p.h,p.ala||0);this.q.setFromEuler(this.e);const k=p.alt||1;this.M.compose(this.v.set(p.x,p.y,p.z),this.q,this.s.set(k*(p.gor||1),k,k*(p.gor||1)));l.m.setMatrixAt(i,this.M);l.a.setX(i,f);
+  pon(p){if(this.n>=this.max||this.glb&&this.glb(p))return;const X=p.x-this.cam.position.x,Z=p.z-this.cam.position.z,d=hypot(X,Z);if(d>9&&(X*this.dx+Z*this.dz)<d*-.05)return;const K=this.k[p.tp]||this.k.joven;let i0=d<4.5*LOD.k?0:d<16*LOD.k?1:2,l=K[i0];while(l&&l.n>=l.cap)l=K[++i0];if(!l)return;const f=++this.n,i=l.n++;this.e.set(p.cab||0,p.h,p.ala||0);this.q.setFromEuler(this.e);const k=p.alt||1;this.M.compose(this.v.set(p.x,p.y,p.z),this.q,this.s.set(k*(p.gor||1),k,k*(p.gor||1)));l.m.setMatrixAt(i,this.M);l.a.setX(i,f);
     esqueleto(p,this.t);if(p.arm&&p.est!==2)this.alPoner?.(p,this.M);escribe(D_,f*TX_*4);colores(f,p)}
   fin(){for(const k in this.k)for(const l of this.k[k]){l.m.count=l.n;l.m.visible=l.n>0;if(l.n){l.m.instanceMatrix.needsUpdate=l.a.needsUpdate=true}}tHu.needsUpdate=true}
 }
@@ -215,6 +219,9 @@ const PIEL=[[.52,.33,.235],[.44,.265,.175],[.40,.235,.15],[.34,.195,.125],[.28,.
 const TELA=[[.035,.036,.04],[.66,.65,.62],[.035,.036,.04],[.30,.035,.035],[.05,.10,.26],[.07,.22,.13],[.62,.44,.10],[.46,.40,.31],[.20,.34,.46],[.40,.16,.20],[.25,.26,.28],[.55,.24,.10],[.16,.08,.16],[.10,.30,.32],[.50,.30,.42]];
 const HAW=[[[.045,.10,.18],[.10,.26,.13]],[[.30,.045,.05],[.10,.20,.09]],[[.62,.60,.54],[.12,.32,.30]],[[.030,.031,.035],[.42,.24,.08]],[[.05,.24,.24],[.55,.50,.35]]];
 // Quién anda por la calle: cada tipo con la ropa, el corte y el calzado que le van
+// Quién camina por cada zona: oficina y compras en el centro, estudiantes junto a los campus, ropa fresca en los barrios
+const ZONAS={centro:['joven','gorra','vecino','senor','senor','mujer','mujer','mujer','flaca','senora','chica'],campus:['estud','estud','estud','estud','joven','chica','chica','flaca','mujer','senora'],barrio:['joven','joven','gorra','gorra','gorra','vecino','vecino','senor','mujer','flaca','senora','senora','chica'],parque:['joven','gorra','estud','vecino','senor','senor','mujer','flaca','senora','senora','chica','chica']};
+export const ropaZona=z=>{const o=ropa(el(ZONAS[z]||ZONAS.barrio));o.zo=z;if(z==='centro'&&(o.tp==='senor'||o.tp==='vecino')&&az()<.5){o.pat=el([6,2]);o.c1=el([[.62,.66,.72],[.70,.69,.66],[.34,.44,.60],[.16,.20,.28]]);o.c2=el([[.035,.038,.050],[.10,.085,.062],[.055,.058,.065]])}return o};
 export const ropa=tp=>{tp??=el(['joven','joven','joven','gorra','gorra','estud','estud','vecino','vecino','senor','mujer','mujer','mujer','flaca','flaca','senora','chica','chica']);const f=['mujer','flaca','senora','chica'].includes(tp),vi=tp==='senor'||tp==='senora'||tp==='vecino'&&az()<.4,jo=['joven','gorra','estud'].includes(tp);
   const o={tp,c1:el(TELA),c2:el(PAN),c3:el(PIEL).map(v=>v*(.92+az()*.16)),c4:tp==='senor'?el([[.62,.52,.34],[.60,.56,.46],[.12,.08,.05]]):el(ACC),id:az(),zap:tp==='senor'||tp==='vecino'?.8+az()*.15:az()<.55?az()*.06:az()*.72,pelo:vi&&az()<.7?.95:az()*.8,pat:tp==='senor'?el([6,2,2,6]):tp==='vecino'?el([6,1,2,6]):tp==='senora'?el([7,0,1,7]):tp==='mujer'?el([0,0,1]):el([0,0,1,3,3]),barba:!f&&az()<(jo?.4:.5),tat:(jo||tp==='flaca')&&az()<.45,corte:tp==='joven'||tp==='estud'?el([6,6,5,4,1,2,-1]):f?-2:-1,alt:(f?.92:.975)+az()*.075,gor:tp==='vecino'||tp==='senora'?1+az()*.08:.94+az()*.09};
   // tonos de pelo teñido, camisas estampadas y sudaderas de licra

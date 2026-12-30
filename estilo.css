@@ -51,3 +51,5 @@ h1,#aviso b,#tienda h2{font-family:var(--muro);font-weight:400;letter-spacing:0}
 #menu>#ajustes{position:absolute;right:clamp(12px,4vw,56px);top:clamp(12px,4vh,48px);max-height:calc(100% - 2*clamp(12px,4vh,48px));width:min(470px,calc(100vw - 24px));overflow:auto;background:#0d1512f2;border-radius:12px;padding:20px 24px;box-shadow:0 18px 60px #0009}#ajustes .cab{display:flex;justify-content:space-between;align-items:center}#ajustes h2{margin:0;font:400 27px/1 var(--afiche);color:var(--oro)}#ajustes .cab .sec{margin:0}.cre{font-size:13px;color:#a9a48f;margin:12px 0 0}.cre a{color:inherit}
 @media(max-width:560px){#modos{grid-template-columns:1fr}}
 @media(max-height:520px){#modos{gap:8px;margin-bottom:9px}#modos button{padding:8px 13px}#modos b{font-size:18px}#modos span{font-size:13px;margin-top:3px}#menu .avi{margin-top:7px;font-size:12px}}
+@media(pointer:coarse){body.cine #palo,body.cine #bots button:not([data-k="KeyE"]){visibility:hidden}body.cine #sub{max-width:62vw}}
+@media(pointer:fine) and (max-width:1000px){body:not(.cine) #sub{left:310px;right:20px;transform:none;max-width:none;bottom:96px}}

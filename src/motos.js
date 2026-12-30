@@ -1,5 +1,5 @@
 // Las motos que más ruedan por aquí, según los modelos más vendidos del país. Siluetas propias, sin marcas ni logos.
-const {sin,cos,PI}=Math;
+const {sin,cos,PI,hypot}=Math;
 const B=[1,1,1],NG=[.025,.025,.028],GR=[.16,.16,.17],CR=[.62,.63,.65],PL=[.85,.62,.05],FA=[1,1,.95],RJ=[.8,.02,.02],AM=[.75,.28,.02];
 const b={W:.7,moto:1,masa:.35,r:.29,ej:.65};
 export const MOTOS={
@@ -17,7 +17,9 @@ export const colorMoto=k=>{const e={doble:[[.62,.62,.60],[.55,.02,.02],[.018,.01
 const lado=(g,dx,f)=>{const n=g.p.length;f(g);for(let i=n;i<g.p.length;i+=3)g.p[i]+=dx};
 // Guardabarros: arco sobre la llanta
 const arco=(g,z,r,R,a0,a1,w,c,n=7)=>{const Q=(t,x,k=0)=>[x,r+sin(t)*(R-k),z+cos(t)*(R-k)];for(let i=0;i<n;i++){const a=a0+(a1-a0)*i/n,e=a0+(a1-a0)*(i+1)/n;for(const [p,q] of [[-w,w]]){g.cuad(Q(a,p),Q(a,q),Q(e,q),Q(e,p),c);g.cuad(Q(a,q),Q(a,p),Q(e,p),Q(e,q),c)}for(const s of [-1,1]){g.cuad(Q(a,s*w),Q(e,s*w),Q(e,s*w,.05),Q(a,s*w,.05),c);g.cuad(Q(e,s*w),Q(a,s*w),Q(a,s*w,.05),Q(e,s*w,.05),c)}}};
-export function moto(k,G){const P=new G(),D=new G(),V=new G(),L=new G(),t=MOTOS[k],r=t.r,ej=t.ej,sc=k==='maxi',do_=k==='doble',cl=k==='clas',ct=k==='ct',pu=k==='pulso';
+// Marca qué piezas giran con la dirección: las que quedan sobre el eje inclinado o pegadas a la llanta de adelante
+export function moto(k,G0){class G extends G0{constructor(){super();this.fr=[];this.ni=0}de(f){if(this.ni)return f();const a=this.p.length;this.ni=1;const r=f();this.ni=0;let m=1,c=1;for(let i=a;i<this.p.length;i+=3){const y=this.p[i+1],z=this.p[i+2];if(z-(.65-(y-.29)*.3766)<-.165)m=0;if(hypot(y-.30,z-.65)>.375)c=0}for(let i=a;i<this.p.length;i+=3)this.fr.push(m||c);return r}cuad(...a){return this.de(()=>super.cuad(...a))}caja(...a){return this.de(()=>super.caja(...a))}cil(...a){return this.de(()=>super.cil(...a))}loft(...a){return this.de(()=>super.loft(...a))}}
+  const P=new G(),D=new G(),V=new G(),L=new G(),t=MOTOS[k],r=t.r,ej=t.ej,sc=k==='maxi',do_=k==='doble',cl=k==='clas',ct=k==='ct',pu=k==='pulso';
   // horquilla, manubrio, espejos y tablero
   const hy=do_?1.10:1.06;for(const s of [-1,1]){D.cil([s*.085,r,ej],[s*.085,r+.28,ej-.10],.030,.030,8,do_?NG:GR);D.cil([s*.085,r+.26,ej-.09],[s*.075,hy-.06,.36],.020,.020,8,CR);D.cil([0,hy,.36],[s*.20,hy+.03,.33],.013,.013,7,NG);D.cil([s*.20,hy+.03,.33],[s*.35,1.09,.24],.013,.013,7,NG);D.cil([s*.24,1.075,.31],[s*.36,1.09,.235],.021,.021,8,[.05,.05,.052]);D.cil([s*.22,1.08,.35],[s*.35,1.075,.31],.006,.006,5,CR);const e=cl||ct?1.30:1.28;D.cil([s*.26,1.08,.31],[s*.31,e-.04,.29],.006,.006,5,cl?CR:NG);cl||ct?D.cil([s*.32,e,.275],[s*.32,e,.30],.056,.050,12,NG):lado(D,s*.33,g=>g.loft([[.262,.052,e-.032,e+.036,.8,.004],[.29,.058,e-.036,e+.04,.8,.004],[.312,.034,e-.02,e+.024,.8,0]],NG))}
   D.cil([0,.60,.44],[0,hy-.02,.36],.040,.036,8,GR);
@@ -44,7 +46,7 @@ export function moto(k,G){const P=new G(),D=new G(),V=new G(),L=new G(),t=MOTOS[
   else{P.loft([[-.16,.075,.77,.88,.9,.02],[0,.120,.74,.95,.86,.04],[.16,.158,.74,.99,.84,.05],[.30,.135,.78,.98,.86,.04],[.40,.050,.84,.94,.9,0]],B);D.cil([0,1.02,.16],[0,1.045,.155],.045,.045,14,CR);for(const s of [-1,1])D.caja(s*.150,.87,.18,.012,.045,.16,CR);P.loft([[-.46,.10,.58,.74,.8,.01],[-.26,.125,.55,.76,.8,.01],[-.08,.105,.58,.74,.8,0]],B);D.loft([[-.80,.115,.88,.98,.8,.03],[-.52,.130,.85,.96,.8,.03],[-.44,.130,.82,.89,.8,.03],[-.05,.095,.81,.90,.85,.02]],NG);D.cil([-.12,.98,-.80],[.12,.98,-.80],.012,.012,6,CR);for(const s of [-1,1]){D.cil([s*.12,.80,-.62],[s*.12,1.16,-.86],.011,.011,6,CR)}D.cil([-.12,1.16,-.86],[.12,1.16,-.86],.011,.011,6,CR);
     faro(.96,.58,.098);L.cil([0,.80,-.90],[0,.80,-.93],.05,.045,12,RJ,2);dirs(.90,.52,.74,-.89);placa(.64,-.92);arco(D,ej,r,.345,.25,2.75,.060,CR,9);arco(D,-ej,r,.352,.20,2.45,.072,CR,9)}
   if(!sc)D.caja(0,.60,-.30,.13,.12,.30,NG);
-  return {P,D,V,L}}
+  return {P,D,V,L,fr:{P:P.fr,D:D.fr,V:V.fr,L:L.fr}}}
 // ── Carros: siluetas de los que más se venden nuevos y usados en el país, con nombres propios ──
 export const AUTOS={
   hatch:{n:'Ónice',tp:2,L:4.08,W:1.73,b0:.18,B:.96,ht:1.49,r:.30,ej:1.25,p2:1,T:[[-2.04,.90],[-1.99,1.06],[-1.74,1.40],[-1.35,1.475],[0,1.49],[.22,1.465],[1.06,1.01],[1.5,.94],[1.86,.82],[2.04,.69]],v:[-1.95,-1.66,.24,1.06],zB:-.18,incl:.38,vm:43,ac:7,masa:1},

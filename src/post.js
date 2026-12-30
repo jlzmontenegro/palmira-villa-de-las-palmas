@@ -34,7 +34,7 @@ export class Post{
         c=aces(c*1.18);
         // gradación: sombras frías, luces cálidas, atardecer dorado
         float l=dot(c,vec3(.2126,.7152,.0722));float at=smoothstep(.42,.04,uSol.y)*smoothstep(-.12,.02,uSol.y)*(1.-uLlu);
-        vec3 som=mix(vec3(1.,1.,1.),vec3(.90,.98,1.12),uNoche),luz=mix(vec3(1.015,1.,.98),vec3(1.07,1.,.89),at);c*=mix(som,luz,smoothstep(.05,.75,l));c=mix(vec3(l),c,1.04-.12*uLlu-uGris);c=mix(c,c*c*(3.-2.*c),.22);
+        vec3 som=mix(vec3(1.,1.,1.),vec3(.90,.98,1.12),uNoche),luz=mix(vec3(1.015,1.,.98),vec3(1.07,1.,.89),at);c*=mix(som,luz,smoothstep(.05,.75,l));{float mx=max(c.r,max(c.g,c.b)),mn=min(c.r,min(c.g,c.b)),sa=(mx-mn)/max(mx,.001);c=mix(vec3(l),c,.97-.16*smoothstep(.45,.95,sa)-.12*uLlu-uGris);}c=mix(c,c*c*(3.-2.*c),.26);
         c=pow(max(c,0.),vec3(1./2.2));c*=1.-r2*.16;c=mix(c,vec3(.55,.02,.02),uDano*smoothstep(.08,.5,r2));c+=(fract(sin(dot(gl_FragCoord.xy+fract(uT)*97.,vec2(12.9898,78.233)))*43758.5453)-.5)*.006;gl_FragColor=vec4(c,1.);}`,this.uF);
     this.prevVP=new T.Matrix4();this.ex=[0,1].map(()=>new T.WebGLRenderTarget(1,1,{type:T.HalfFloatType,depthBuffer:false,minFilter:T.NearestFilter,magFilter:T.NearestFilter}));this.pri=true}
   tam(w,h,cfg){this.w=w;this.h=h;this.cfg=cfg;for(const k of ['rt','rc','rv'])this[k]?.dispose();for(const b of this.bl||[])b.dispose();const o={type:T.HalfFloatType,depthBuffer:false};
