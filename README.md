@@ -24,6 +24,8 @@ Mundo abierto en el navegador sobre Palmira, Valle del Cauca (Colombia). Calles,
 | H, C, M | Pito o campana del triciclo, cámara, mapa |
 | P | Cuadros por segundo y consumo |
 
+También se puede jugar con control de Xbox, PlayStation o genérico, por USB o Bluetooth (`src/mando.js`). La lista de botones está en Configuración → Control o mando.
+
 En la dirección se puede fijar `?calidad=minima|baja|media|alta|ultra`, `&hora=18.2` y `&clima=sol|lluvia`.
 
 En celular aparecen controles táctiles.
