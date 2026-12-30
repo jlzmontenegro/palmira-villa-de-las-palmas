@@ -35,6 +35,7 @@ En celular aparecen controles táctiles.
 - **Interiores:** Catedral, Teatro Municipal, Alcaldía, bancos, estadio, hospital, colegios, universidades, oficinas públicas, minimarkets, casas, tiendas de armas, peluquerías, almacenes de ropa y zapatos, concesionarios y tiendas de «Todo a $ 5.000». Por dentro son inventados.
 - **Noche y servicios:** discotecas, un bar en segundo piso, comidas rápidas, repuestos para moto, spa, estudios de tatuaje y consultorios de odontología, oftalmología y psicología. Todos tienen algo que hacer y aparecen en misiones.
 - **Aeropuerto:** al noroccidente, con terminal, pista y un avión que despega y aterriza. Su forma y distancia están adaptadas al borde del mapa.
+- **Tráfico aéreo:** de vez en cuando cruzan jets altos con una estela que se ensancha y se borra, y aviones más bajos con luces de noche.
 - **Rampas:** siete pistas que pagan saltos, volteretas y giros. En el aire, S y W dan la voltereta; A y D, el giro.
 - **Disparar al volante:** Z y X apuntan a los lados y G dispara.
 - **Guerra de barrios:** ocho zonas que se conquistan, dan renta y hay que defender.
