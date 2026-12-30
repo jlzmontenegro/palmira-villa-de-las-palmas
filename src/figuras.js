@@ -25,6 +25,8 @@ const TINTE=`{vec3 a=diffuseColor.rgb;float l_=dot(a,vec3(.3333));float pi_=smoo
   diffuseColor.rgb=a*mix(vec3(1.),uPie,pi_);}`;
 const q1=new T.Quaternion(),q2=new T.Quaternion(),q3=new T.Quaternion(),m4=new T.Matrix4(),v1=new T.Vector3(),v2=new T.Vector3(),EY=new T.Vector3(0,1,0),EZ=new T.Vector3(0,0,1);
 const mio=(a,b,k)=>a+(b-a)*k;
+// Altura de la cadera (m) con la que se grabaron los pasos de mujer: quien tiene piernas más cortas baja y acorta el paso
+const CADERA=.923;
 export class Figuras{
   constructor(g){this.g=g;this.L=[];this.uso=[];this.n=0}
   // Cargador y ciclos de caminar, correr, esperar y conversar: se piden una sola vez
@@ -35,7 +37,7 @@ export class Figuras{
     await Promise.all(ELENCO.map(async(d,i)=>{this.L[i]=this.alista((await L.loadAsync(B+d.archivo+'.glb')).scene,d)}));this.lista=1}
   // Mide el modelo y calcula la corrección entre su esqueleto y el del juego
   alista(o,d){const b={o,d,libres:[]};let tri=0;o.updateMatrixWorld(true);const N={};o.traverse(x=>{N[x.name]=x;if(x.isMesh){tri+=x.geometry.index.count/3;x.castShadow=x.receiveShadow=true;x.frustumCulled=false;const u=x.material;if(u.normalMap)u.normalScale.setScalar(1);for(const k of ['map','normalMap'])if(u[k])u[k].anisotropy=4}});
-      const c=new T.Box3().setFromObject(o);b.e=d.alto/(c.max.y-c.min.y);b.cad=N.Bip01.getWorldPosition(v1).y;b.f=revisa(d.heroe?'heroe':'npc',{tri,tex:d.heroe?2048:1024,hue:52,dc:3});if(b.f.length)console.warn(d.archivo,b.f.join());
+      const c=new T.Box3().setFromObject(o);b.e=d.alto/(c.max.y-c.min.y);b.cad=N.Bip01.getWorldPosition(v1).y;b.ky=d.propia?b.cad/CADERA:1;b.f=revisa(d.heroe?'heroe':'npc',{tri,tex:d.heroe?2048:1024,hue:52,dc:3});if(b.f.length)console.warn(d.archivo,b.f.join());
       // corrección entre la postura de reposo de cada esqueleto
       b.rep={};for(const n in MAPA){const h=N[n];if(!h)continue;const q=h.getWorldQuaternion(new T.Quaternion()),k=n.slice(8),hi=HIJO[k],j=MAPA[n];if(hi){h.getWorldPosition(v1);N[n.slice(0,8)+hi].getWorldPosition(v2);v2.sub(v1).normalize();v1.set(...JUNTAS[j+1].map((x,r)=>x-JUNTAS[j][r])).normalize();b.ult=new T.Quaternion().setFromUnitVectors(v2,v1);q.premultiply(b.ult)}else if(k==='Hand'){N[n.slice(0,8)+'Forearm'].getWorldPosition(v1);h.getWorldPosition(v2);v2.sub(v1).normalize();v1.set(...JUNTAS[j].map((x,r)=>x-JUNTAS[j-1][r])).normalize();q.premultiply(q3.setFromUnitVectors(v2,v1))}b.rep[n]=q}
       return b}
@@ -53,10 +55,10 @@ export class Figuras{
   mueve(q,p,ps,k){const dt=this.dt,s=q.nu?1:min(1,dt*7),V=max(0,p.est===2?0:p.v||0),cc=this.cic[q.b.d.sexo],v=q.b.d.sexo==='m'?[1.40,3.07]:[1.29,3.16],e=q.b.e*k;
     q.V+=(V-q.V)*s;const cor=max(0,min(1,(q.V/e-1.9)/1.0));q.c+=(cor-q.c)*s;q.h+=((ps===7?1:0)-q.h)*min(1,s*.6);const and=min(1,q.V/.55),cl=(ps===0||ps===7)&&p.est!==2&&!(p.gol>0)&&!(p.gu>.02)&&!(p.coj>0)&&!(p.aga>0)&&!p.arm&&!p.apu;q.R=q.nu?(cl?0:1):q.R+((cl?0:1)>q.R?1:-1)*min(abs((cl?0:1)-q.R),dt*3.2);q.nu=0;let Rb=q.R;if(q.her){const H=q.her;q.R=H.l;Rb=Math.max(H.l,H.b);q.ph=H.ph}
     // el paso avanza lo mismo que la persona: el pie apoyado no patina
-    const lar=mio(v[0]*cc.caminar.d,v[1]*cc.correr.d,q.c)*e;if(!q.her)q.ph=(q.ph+q.V*dt/lar)%1;q.t+=dt;if(!q.o.visible)return;
+    const lar=mio(v[0]*cc.caminar.d,v[1]*cc.correr.d,q.c)*e*q.b.ky;if(!q.her)q.ph=(q.ph+q.V*dt/lar)%1;q.t+=dt;if(!q.o.visible)return;
     const tw=q.ph*cc.caminar.d,tr=q.ph*cc.correr.d,ti=q.t%cc.quieto.d,th=q.t%cc.conversar.d,R=q.R*q.R*(3-2*q.R);let y=0;
     const mz=(q2,n,c,t,w)=>{const i=c.t[n]?.quaternion;if(i&&w>.001){q1.fromArray(i.evaluate(t));w>=.999?q2.copy(q1):q2.slerp(q1,w)}},al=(c,t)=>c.t.Bip01.position.evaluate(t);
-    y=al(cc.quieto,ti)[1];y=mio(y,al(cc.caminar,tw)[1],and);y=mio(y,al(cc.correr,tr)[1],q.c);
+    y=al(cc.quieto,ti)[1];y=mio(y,al(cc.caminar,tw)[1],and);y=mio(y,al(cc.correr,tr)[1],q.c)*q.b.ky;
     const my=p.my||0;const Rc=q.her?Rb*Rb*(3-2*Rb):R;if((R>0||Rc>0)&&!q.her)esqueleto(p,this.g.sim.t);
     for(let i=0;i<q.hs.length;i++){const h=q.hs[i],n=h.name,pa=q.pa[i],o=h.quaternion;mz(o,n,cc.quieto,ti,1);mz(o,n,cc.conversar,th,q.h);mz(o,n,cc.caminar,tw,and);mz(o,n,cc.correr,tr,q.c);
       const P=pa<0?null:q.w[pa];if(my&&P&&(n==='Bip01_Neck'||n==='Bip01_Head')){q2.setFromAxisAngle(EY,my*.45);q3.copy(P).invert();o.premultiply(P).premultiply(q2).premultiply(q3)}

@@ -13,7 +13,7 @@ const K={taxi:{n:'Turno de taxi',base:5000,km:9,r0:90,r1:250,d0:400,d1:1800,ok:v
 const HAB={mraton:['¡Con cuidadito, que tengo el pelo recién planchado!','¿Y el casco? Bueno, dele, que voy tarde.','Métase por la ciclorruta… mentira, no se meta.','Yo le tengo más miedo a los huecos que a usted.','Mi mamá cree que ando en bus.','¡Agárrese usted, que yo ya estoy agarrada!'],
   taxi:['Por la treinta y uno no, que eso es un trancón.','¿Usted es de por acá?','Póngale volumen a esa salsa.','Déjeme en la esquina, no más.'],
   didi:['Hola, ¿me regala un poquito de aire?','Me siento adelante, por si acaso.','¿Lleva mucho trabajando con la aplicación?','¿Será que me presta el cargador?','Ponga la ruta que dice el mapa, por favor.']};
-export const servicio=v=>!v||v.roto?null:v.tipo==='taxi'?'taxi':MOTOS[v.tipo]?'mraton':PART.includes(v.tipo)&&!v.banda?'didi':null;
+export const servicio=v=>!v||v.roto?null:v.tipo==='policia'?'poli':v.tipo==='taxi'?'taxi':MOTOS[v.tipo]?'mraton':PART.includes(v.tipo)&&!v.banda?'didi':null;
 export const NOMBRE=k=>K[k].n;
 export function viajes(m,k){const g=m.g,J=g.J,s=g.sim;if(m.act){if(K[m.act.d.id])m.fin(true);return}const c=K[k];if(!J.veh||!c.ok(J.veh))return;
   const a=m.act={d:{id:k,turno:1,n:c.n},pago:0,t:1e9,n:0,pas:null};const v0=J.veh;let f=0,per=null,yo=null,T_=0,ofe=null,cal=5,dan=0,hab=0,fue=0;

@@ -17,6 +17,9 @@ Mundo abierto en el navegador sobre Palmira, Valle del Cauca (Colombia). Calles,
 | 9 | Armas escondidas que hayas encontrado |
 | R | Recargar; en el carro, cambiar o apagar la radio |
 | X | Agacharse |
+| V | Cubrirse en muros, carros y motos |
+| B | Sacar el celular |
+| T | Empezar turno (taxi, DiDi, motorratón o patrulla de policía) |
 | E | Hablar, entrar, comprar, reintentar |
 | T | Turno de taxi, motorratón o conductor DiDi |
 | H, C, M | Pito o campana del triciclo, cámara, mapa |
@@ -92,6 +95,8 @@ En `src/`, `pintas.js` dibuja los grafitis, `jets.js` el tráfico aéreo, `comba
 Tipografías: Sedgwick Ave Display, Anton y Barlow Semi Condensed, servidas por [Google Fonts](https://fonts.google.com/) (OFL).
 
 Personas de cerca: ocho modelos y sus animaciones de [Microsoft Rocketbox](https://github.com/microsoft/Microsoft-Rocketbox) (MIT, © 2020 Microsoft; licencia en [activos/personajes/LICENCIA-ROCKETBOX.md](activos/personajes/LICENCIA-ROCKETBOX.md)), convertidos a `.glb` con texturas de 1024 px y sin huesos faciales. `src/elenco.js` dice quién usa cada uno y `src/figuras.js` los mueve. De lejos se dibujan las personas esculpidas por código, con la misma ropa.
+
+La abuela está armada con piezas de [MakeHuman](https://github.com/makehumancommunity/makehuman) (CC0; licencia en [activos/personajes/LICENCIA-MAKEHUMAN.md](activos/personajes/LICENCIA-MAKEHUMAN.md)).
 
 Librerías: [three.js](https://threejs.org/) (MIT) y [earcut](https://github.com/mapbox/earcut) (ISC).
 

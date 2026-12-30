@@ -49,7 +49,7 @@ export function casa(I,d){const q=CASAS[d.cl]||CASAS.abuela,{w,l}=q,a=w/2,b=l/2,
   if(d.cl!=='abuela'){s.c(-a+2.9,0,b-1.0,.9,1.0,.35,MD,MA);s.cil(-a+2.9,1.0,b-1,.35,.05,[.10,.25,.12],LI,.03,10,0)}
   s.punto(cx+1.3,cz+.4,'Dormir y guardar',()=>I.duerme(d),{n:'cama'}).punto(-a+1.1,cz+2.35,'Cambiarse de ropa',()=>I.g.rop.armario()).punto(1.0,b-3.0,'Guardar partida',()=>I.guarda(d),{r:1.1});s.pts[0].x=0;s.punto(-1.4,b-.75,'Sacar vehículo',()=>I.garaje(d),{r:.95});
   if(d.cl==='abuela'&&I.g.vida.pro.olla){const q={x:a-2.3,z:-b+2.2,r:1.3,a:'Entregarle la olla a la abuela',f:()=>{const g=I.g;g.vida.pro.olla=0;s.pts=s.pts.filter(p=>p!==q);g.J.salud=100;g.J.dinero+=12000;g.son.moneda();g.guarda();I.dice('Abuela','¡Ay, mijo, una olla nueva! Tenga, para la gaseosa. Y siéntese, que ya le sirvo.',6)}};s.pts.push(q)}
-  if(d.cl==='abuela'){s.cuadro(a-.0,1.7,.9,3,.42,.55,[.30,.42,.70],LI,OR);s.ha=[['chancla',cx+1.25,cz+.15]];s.per.push({x:a-1.3,z:-b+1.5,h:PI/2,tp:'senora',pelo:.97,at:1,dice:['Abuela','Mijo, coma algo antes de salir. Y no me llegue tarde.']})}
+  if(d.cl==='abuela'){s.cuadro(a-.0,1.7,.9,3,.42,.55,[.30,.42,.70],LI,OR);s.ha=[['chancla',cx+1.25,cz+.15]];s.per.push({x:a-1.3,z:-b+1.5,h:PI/2,...I.g.mis.cara['Abuela Rosa'],at:1,dice:['Abuela','Mijo, coma algo antes de salir. Y no me llegue tarde.']})}
   return s}
 // ── El Cerrajero ──
 export function armas(I,d){const s=new Sala(7.4,8.2,2.9,{pared:[.20,.21,.20],piso:[[.26,.25,.24],BA],techo:[.30,.30,.29],kp:LA});s.mostrador(0,-1.3,5.0,.75,1.05,MD,[.10,.10,.11]);s.c(-3.35,0,-1.3,.7,2.2,.75,MD,MA);s.p(0,-2.35,0,'gorra',{at:1,c1:[.10,.11,.12]});

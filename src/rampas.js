@@ -14,6 +14,16 @@ const perfil=(r,t)=>r.d===0?r.H*(.5-.5*cos(t*4*PI)):r.H*Math.pow(r.d>0?t:1-t,PE)
 export function sobre(x,z){for(const p of PISTAS){const X=x-p.x,Z=z-p.z;if(X>60||X<-60||Z>60||Z<-60)continue;const u=X*p.s+Z*p.c,w=X*p.c-Z*p.s;if(abs(u)>LP/2||abs(w)>WP/2)continue;for(const r of RAM)if(u>=r.u&&u<=r.u+r.L&&abs(w-r.w)<=r.b/2)return ECO+perfil(r,(u-r.u)/r.L);return ECO}return -1}
 // Si se va subiendo por una rampa, cuánto sube por metro en la dirección que lleva
 export function pendiente(x,z,vx,vz){const h=sobre(x,z);if(h<.25)return null;const l=hypot(vx,vz);if(l<4)return null;const e=.35,b=sobre(x-vx/l*e,z-vz/l*e);if(b<0)return null;return {h,m:(h-b)/e,p:PISTAS.find(p=>hypot(p.x-x,p.z-z)<62)}}
+// Un vehículo contra el costado o la cara alta de una rampa. El centro del vehículo decide por dónde sale, así nunca
+// lo empujan dos lados a la vez; si dos rampas lo aprietan, pasa. Devuelve cuánto moverlo y hacia dónde, o null
+const PU=[[1,0],[1,.8],[1,-.8],[-1,0],[-1,.8],[-1,-.8],[0,1],[0,-1],[.5,0],[-.5,0],[.5,1],[.5,-1],[-.5,1],[-.5,-1]],SA={nx:0,nz:0,p:0,X:0,Z:0};
+export function costado(v,L,W){let n=0,ax=0,az_=0,mp=0,X=0,Z=0;const s=sin(v.h),c=cos(v.h),k=sin(v.cab||0),l=sin(v.ala||0);
+  for(const p of PISTAS){const dx=v.x-p.x,dz=v.z-p.z;if(abs(dx)>64||abs(dz)>64)continue;const cu=dx*p.s+dz*p.c,cw=dx*p.c-dz*p.s;
+    for(const r of RAM){if(cu<r.u-L||cu>r.u+r.L+L||abs(cw-r.w)>r.b/2+L)continue;let q=0,ex=0,ey=0,bx=0,bz=0;
+      const lados=[[0,1,r.w+r.b/2-cw],[0,-1,cw-r.w+r.b/2]];if(r.d>0)lados.push([1,0,r.u+r.L-cu]);if(r.d<0)lados.push([-1,0,cu-r.u]);lados.sort((a,b)=>a[2]-b[2]);const [eu,ew]=lados[0];
+      for(const [a,b] of PU){const o=a*L/2,m=b*W/2,x=s*o+c*m,z=c*o-s*m,u=cu+x*p.s+z*p.c,w=cw+x*p.c-z*p.s;if(u<=r.u||u>=r.u+r.L||abs(w-r.w)>=r.b/2)continue;const y=v.y-alt(v.x,v.z)-k*o+l*m;if(ECO+perfil(r,(u-r.u)/r.L)-y<.55)continue;const pe=eu>0?r.u+r.L-u:eu<0?u-r.u:ew>0?r.w+r.b/2-w:w-r.w+r.b/2;if(pe>q){q=pe;bx=x;bz=z}}
+      if(q>0){ex=eu*p.s+ew*p.c;ey=eu*p.c-ew*p.s;if(n&&ax*ex+az_*ey<-.2)return null;n++;if(q>mp){mp=q;ax=ex;az_=ey;X=bx;Z=bz}}}}
+  if(!n)return null;SA.nx=ax;SA.nz=az_;SA.p=mp;SA.X=X;SA.Z=Z;return SA}
 export class Rampas{
   constructor(g){this.g=g;const P=[],N=[],C=[],L=[],I=[];
     const v=(p,u,w,y,n,c)=>{const x=p.x+u*p.s+w*p.c,z=p.z+u*p.c-w*p.s;P.push(x,alt(x,z)+y,z);N.push(n[0]*p.s+n[2]*p.c,n[1],n[0]*p.c-n[2]*p.s);C.push(...c);L.push(0);return P.length/3-1},cara=(a,b,c,d)=>I.push(a,b,c,a,c,d);
@@ -25,8 +35,8 @@ export class Rampas{
       const raya=(u,w,a,b,c)=>cara(v(p,u-a/2,w-b/2,ECO+.012,[0,1,0],c),v(p,u-a/2,w+b/2,ECO+.012,[0,1,0],c),v(p,u+a/2,w+b/2,ECO+.012,[0,1,0],c),v(p,u+a/2,w-b/2,ECO+.012,[0,1,0],c));
       for(let u=-LP/2+2;u<LP/2;u+=4)for(const s of [-1,1])raya(u,s*(WP/2-.35),3,.14,BL);for(const [u,w] of [[-30,-3.3],[-25,-3.3],[-16,3.3],[-12,3.3]])for(const k of [-1,1])for(let i=0;i<5;i++)raya(u-i*.22,w+k*i*.30,.5,.32,AM);
       for(const r of RAM){const n=r.d?14:24,W0=r.w-r.b/2,W1=r.w+r.b/2;for(let i=0;i<n;i++){const t0=i/n,t1=(i+1)/n,u0=r.u+t0*r.L,u1=r.u+t1*r.L,y0=perfil(r,t0)+ECO,y1=perfil(r,t1)+ECO,m=(y1-y0)/(u1-u0),l=hypot(1,m),nn=[-m/l,1/l,0],pin=r.d&&(r.d>0?t0>.92:t1<.08),c=pin?(i%2?AM:AM):r.d?(i%2?MA:MA.map(q=>q*.9)):GR;cara(v(p,u0,W0,y0,nn,c),v(p,u0,W1,y0,nn,c),v(p,u1,W1,y1,nn,c),v(p,u1,W0,y1,nn,c));
-          for(const [w,s] of [[W0,-1],[W1,1]]){const q=[v(p,u0,w,0,[0,0,s],GR),v(p,u0,w,y0,[0,0,s],GR),v(p,u1,w,y1,[0,0,s],GR),v(p,u1,w,0,[0,0,s],GR)];s>0?cara(q[3],q[2],q[1],q[0]):cara(...q);const h=max(y0,y1)-.45;if(h>.35){const a=this.pto(p,u0,w),b=this.pto(p,u1,w);muroExtra(...a,...b,alt(...a)+h)}}}
-        if(r.d){const u=r.d>0?r.u+r.L:r.u,q=[v(p,u,W0,0,[r.d,0,0],GR),v(p,u,W0,r.H+ECO,[r.d,0,0],GR),v(p,u,W1,r.H+ECO,[r.d,0,0],GR),v(p,u,W1,0,[r.d,0,0],GR)];r.d>0?cara(...q):cara(q[3],q[2],q[1],q[0]);const a=this.pto(p,u,W0),b=this.pto(p,u,W1);muroExtra(...a,...b,alt(...a)+r.H-.7);
+          for(const [w,s] of [[W0,-1],[W1,1]]){const q=[v(p,u0,w,0,[0,0,s],GR),v(p,u0,w,y0,[0,0,s],GR),v(p,u1,w,y1,[0,0,s],GR),v(p,u1,w,0,[0,0,s],GR)];s>0?cara(q[3],q[2],q[1],q[0]):cara(...q);const h=max(y0,y1)-.45;if(h>.35){const a=this.pto(p,u0,w),b=this.pto(p,u1,w);muroExtra(...a,...b,alt(...a)+h,1)}}}
+        if(r.d){const u=r.d>0?r.u+r.L:r.u,q=[v(p,u,W0,0,[r.d,0,0],GR),v(p,u,W0,r.H+ECO,[r.d,0,0],GR),v(p,u,W1,r.H+ECO,[r.d,0,0],GR),v(p,u,W1,0,[r.d,0,0],GR)];r.d>0?cara(...q):cara(q[3],q[2],q[1],q[0]);const a=this.pto(p,u,W0),b=this.pto(p,u,W1);muroExtra(...a,...b,alt(...a)+r.H-.7,1);
           // cubo de guadua y tablas de refuerzo para que no parezca un bloque
           for(const w of [W0-.05,W1+.05])for(let i=2;i<=4;i++){const t=i/4*.97,uu=r.u+(r.d>0?t:1-t)*r.L;caja(p,uu,w,0,.12,.10,perfil(r,(uu-r.u)/r.L),MA)}}}
       // llantas apiladas en las cuatro esquinas y valla con el nombre
@@ -37,6 +47,8 @@ export class Rampas{
     g.sim.ev.salto=s=>this.salto(s)}
   pto(p,u,w){return [p.x+u*p.s+w*p.c,p.z+u*p.c-w*p.s]}
   cerca(x,z,R=70){return PISTAS.find(p=>hypot(p.x-x,p.z-z)<R)}
+  // Encajado entre dos rampas (un bus, por ejemplo): si acelera y no se mueve, se desliza hacia el costado libre
+  atasco(v,ac,dt){const p=abs(v.vf||0)<.8&&abs(ac)>.3&&!v.ai&&this.cerca(v.x,v.z,60);this.tAt=p?(this.tAt||0)+dt:0;if(this.tAt<1.6)return;const w=(v.x-p.x)*p.c-(v.z-p.z)*p.s,u=(v.x-p.x)*p.s+(v.z-p.z)*p.c;if(abs(u)>30||abs(w)>9)return;const s=w<0?-1:1;v.x+=s*p.c*dt*2.6;v.z-=s*p.s*dt*2.6}
   // Mientras vuela
   vuelo(){const v=this.g.J.veh,a=v?.ai;if(!a||a.t<.35||a.cae)return;const vp=floor(abs(a.sp)/(2*PI)+.12),gi=floor(abs(a.sy)/(2*PI)+.12);this.g.hud.sub(`${hypot(v.x-a.x0,v.z-a.z0).toFixed(0)} m · ${a.ym.toFixed(1)} m de alto${vp?` · ${vp} ${vp>1?'volteretas':'voltereta'}`:''}${gi?` · ${gi} ${gi>1?'giros':'giro'}`:''}`,.4)}
   // Al caer: paga por distancia, altura, volteretas y giros; repetir lo mismo en la misma pista paga cada vez menos

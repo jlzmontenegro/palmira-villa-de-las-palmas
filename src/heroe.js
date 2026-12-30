@@ -41,7 +41,7 @@ export class Protagonista{
     this.on=true;g.her.m.count=0;this.o.visible=false}
   actualiza(dt,p,H){const F=this.g.fig,q=this.q,r=H.ropa,u=this.u,h=this.her,M=p.pose||0,k=min(1,dt*9);
     u.uC1.value.set(...r.c1);u.uC2.value.set(...r.c2);u.uC4.value.set(...r.c4);u.uZa.value.set(...(ZAP(r.zap)));u.uPat.value=r.pat||0;u.uLar.value=H.lar||0;u.uBar.value=r.barba?1:.12;u.uTat.value=r.tat?1:0;{const co=r.co??6;u.uCo.value=co;u.uGo.value=H.som?1:0;this.mel.visible=co<6;this.mec.visible=!H.som&&co>=5}const ti=r.tin;u.uTin.value.set(...(ti||[0,0,0]),ti?1:0);
-    const pie=M===0||M===7,l=!pie||p.aga>.02||p.coj>.02||p.hun>.02||p.tor&&Math.abs(p.tor)>.05||p.gol>0||p.gu>.02?1:ss(2.6,4.4,p.v||0),b=p.arm||p.apu||p.gol>0||p.gu>.02||p.larga?1:0;h.l+=(l-h.l)*(l>h.l?min(1,dt*16):k);h.b+=(b-h.b)*min(1,dt*14);if(!pie)h.l=Math.max(h.l,min(1,h.l+dt*8));h.ph=(((p.f||0)+this.fa[q.c>.5?'correr':'caminar'])%1+1)%1;
+    const pie=M===0||M===7,l=!pie||p.aga>.02||p.coj>.02||p.hun>.02||p.tor&&Math.abs(p.tor)>.05||p.gol>0||p.gu>.02?1:ss(2.6,4.4,p.v||0),b=p.arm||p.cel>.02||p.apu||p.gol>0||p.gu>.02||p.larga?1:0;h.l+=(l-h.l)*(l>h.l?min(1,dt*16):k);h.b+=(b-h.b)*min(1,dt*14);if(!pie)h.l=Math.max(h.l,min(1,h.l+dt*8));h.ph=(((p.f||0)+this.fa[q.c>.5?'correr':'caminar'])%1+1)%1;
     q.o.position.copy(H.m.position);q.o.quaternion.copy(H.m.quaternion);q.o.visible=H.m.visible;F.dt=min(dt,.1);F.mueve(q,p,M,1);q.o.updateMatrixWorld(true);
     // sombrero y gafas: siguen la cabeza del modelo
     const c=this.N.Bip01_Head;c.getWorldPosition(v1);c.getWorldQuaternion(q1).multiply(q2.copy(q.b.rep.Bip01_Head).invert());m1.compose(v1,q1,e1.set(1.04,1.06,1.05));H.m.updateMatrix();H.cM.copy(m2.copy(H.m.matrix).invert().multiply(m1))}

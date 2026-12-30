@@ -101,7 +101,7 @@ export class Sonido{
   abucheo(){if(!this.on)return;const t=this.a.currentTime;this.ruido(1.7,420,.42,1,t,'bandpass',300);this.ruido(1.4,900,.14,1,t)}
   alarma(){if(!this.on)return;const t=this.a.currentTime;for(let i=0;i<14;i++)this.tono(i%2?940:1240,.24,.10,'square',0,t+i*.27)}
   saca(){if(this.on)this.clic(this.a.currentTime,1700,.10)}seco(){if(this.on)this.clic(this.a.currentTime,2900,.28)}
-  recarga(d){if(!this.on)return;const t=this.a.currentTime;this.clic(t+.08,1500,.12);this.ruido(.12,900,.05,1,t+.12);this.clic(t+d*.55,1100,.16);this.clic(t+d*.62,2300,.10);this.clic(t+d*.86,1900,.15);this.clic(t+d*.93,1300,.15)}
+  recarga(d,L,k=1){if(!this.on)return;const t=this.a.currentTime;if(L){for(const [q,f,v] of L)this.clic(t+q*d,f,v*k);return}this.clic(t+.08,1500,.12);this.ruido(.12,900,.05,1,t+.12);this.clic(t+d*.55,1100,.16);this.clic(t+d*.62,2300,.10);this.clic(t+d*.86,1900,.15);this.clic(t+d*.93,1300,.15)}
   metal(d){const g=.20/(1+d*.10);this.modos([[900+az()*900,.07,.6],[2100+az()*1300,.05,.5],[4100+az()*1500,.035,.3]],g);this.ruido(.03,2600,g*1.2,.8)}
   impacto(d){if(d>45)return;const g=.22/(1+d*.12);this.ruido(.05,1500+az()*900,g,.8);this.ruido(.09,420,g*.8,.7,0,'lowpass')}
   zumba(p){if(!this.on)return;const t=this.a.currentTime;this.ruido(.13,3600+az()*1400,.13,5,t,'bandpass',1300)}
