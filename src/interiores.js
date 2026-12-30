@@ -7,6 +7,7 @@ import {G} from './vehiculos.js';
 import {ropa,ropaPoli} from './gente.js';
 import {ARMAS} from './combate.js';
 import {pesos} from './hud.js';
+import {masCosas} from './ciudad.js';
 const {hypot,sin,cos,atan2,PI,min,max,random:az}=Math;
 let mat;
 function material(){return mat||(mat=parche(new T.MeshStandardMaterial({vertexColors:true,roughness:.8,side:T.DoubleSide}),{id:'sala',din:1,cabV:`attribute float aLuz;varying float vK;varying vec3 vL,vNL;`,v:`vK=aLuz;vL=position;vNL=normal;`,
@@ -33,15 +34,16 @@ export class Interiores{
   constructor(g){this.g=g;this.s=null;this.jue=null}
   get dentro(){return !!this.s}
   // d: definición del local (x, z, n, sala)
-  entra(d,o={}){const g=this.g,J=g.J;if(this.s)return;const clave=d.sala||d.id,s=SALAS[clave](this,d),X=J.x,Z=J.z,y=alt(J.x,J.z);this.vuelve={x:J.x,z:J.z,def:d};this.fu={V:g.sim.V,P:g.sim.P,sue:g.com.sue,ch:g.com.ch};
+  entra(d,o={}){const g=this.g,J=g.J;if(this.s)return;const clave=d.sala||d.id,s=SALAS[clave](this,d);masCosas(this,s,d,clave);const X=J.x,Z=J.z,y=alt(J.x,J.z);this.vuelve={x:J.x,z:J.z,def:d};this.fu={V:g.sim.V,P:g.sim.P,sue:g.com.sue,ch:g.com.ch};
     entraInt({X,Z,y,pl:s.pl,abierto:s.abierto,h:s.h,n:d.n,piso:(s.piso||[0,1])[1]});for(const m of s.mu)muroExtra(X+m[0],Z+m[1],X+m[2],Z+m[3],y+m[4]);for(const c of s.ci)fijo(X+c[0],Z+c[1],c[2],c[3]);
     const gr=this.gr=new T.Group();gr.position.set(X,y,Z);const m=new T.Mesh(s.g.geo(),material());m.receiveShadow=true;m.castShadow=false;gr.add(m);for(const l of s.le)gr.add(letrero(l));if(s.gente)gr.add(this.publico(s));g.esc.add(gr);this.ocu=new Set();this.s=s;this.d=d;s.clave=clave;s.X=X;s.Z=Z;s.y=y;this.oculta();
     g.sim.V=[];g.sim.P=[];g.com.sue=[];g.com.ch=[];g.com.gr=[];g.com.lt=[];
     for(const q of s.per){const r=q.poli?ropaPoli():ropa(q.tp),p={pq:0,a:{L:0,p:[0,0]},s:0,sen:1,des:0,f:az(),v:0,t:0,A:.4,sal:50,...r,...q,int:1,est:q.mani?5:0,x:X+q.x,z:Z+q.z,h0:q.h??0,h:q.h??0,pose:q.ps||0};p.lx=q.x;p.lz=q.z;p.y=q.y!==undefined?y+q.y:alt(p.x,p.z);if(q.mani){p.c3=[.55,.52,.47];p.pelo=.99;p.barba=0}g.sim.P.push(p)}
+    for(const q of s.veh||[]){const v=g.sim.nuevo(q.t,X+q.x,Z+q.z,q.h,'expo');v.col=q.c;v.cond=null;v.vf=undefined;v.y=y+(q.y||0);v.enc=0}
     for(const [id,x,z] of s.ha||[])if(!g.com.tiene(id))g.com.sue.push({id,x:X+x,z:Z+z,y:alt(X+x,Z+z),n:0,t:1e9,fijo:1,g:0});
     const n=s.nace||[0,s.l/2-1.7,PI];J.x=X+n[0];J.z=Z+n[1];J.y=alt(J.x,J.z);J.h=g.cy=n[2];g.cp=-.08;J.v=0;g.dC=undefined;g.oy=undefined;J.agaM=false;g.envT=0;this.tP=0;this.jue=null;if(!o.callado)g.fundido();g.son.puerta?.(0);g.hud.lugar(d.n,'Interior');g.hud.sub('',0);g.tN=2;g.mis.alEntrar?.(s,d)}
   oculta(){const g=this.g;for(const c of g.esc.children)if(c.visible&&c!==this.gr&&!g.queda.has(c)&&!this.mias?.has(c)){c.visible=false;this.ocu.add(c)}}
-  sale(rapido){const g=this.g,J=g.J,s=this.s;if(!s)return;this.acabaJuego();if(this.gr){g.esc.remove(this.gr);this.gr.traverse(o=>{if(!o.isMesh)return;o.geometry.dispose();if(o.material!==mat){o.material.map?.dispose();o.material.dispose()}o.dispose?.()});this.gr=null}for(const c of this.ocu)c.visible=true;saleInt();
+  sale(rapido){const g=this.g,J=g.J,s=this.s;if(!s)return;J.sen=null;this.acabaJuego();if(this.gr){g.esc.remove(this.gr);this.gr.traverse(o=>{if(!o.isMesh)return;o.geometry.dispose();if(o.material!==mat){o.material.map?.dispose();o.material.dispose()}o.dispose?.()});this.gr=null}for(const c of this.ocu)c.visible=true;saleInt();
     const F=this.fu;g.sim.V=F.V;g.sim.P=F.P;g.com.sue=F.sue;g.com.ch=F.ch;g.com.gr=[];this.s=null;this.fu=null;const v=this.vuelve;J.x=v.x;J.z=v.z;J.y=alt(J.x,J.z);J.v=0;J.vy=0;const q=calleEn(J.x,J.z,6,40);if(q){const o=enLinea(q.e,q.s,{});J.h=g.cy=atan2(o.dx,o.dz)}g.cp=-.05;g.dC=undefined;g.oy=undefined;g.envT=0;g.vida.cerca=null;g.vida.tEs=1.2;if(!rapido){g.fundido();g.son.puerta?.(0)}g.mis.alSalir?.(s,this.d);if(J.est)g.tL=0;this.d=null}
   // Tribuna: figuras sencillas que saltan cuando hay gol
   publico(s){const b=new G();b.loft([[-.11,.17,.36,.86,.8,.02],[0,.21,.34,.92,.8,.03],[.11,.17,.36,.86,.8,.02]],[1,1,1]);b.caja(0,.30,.16,.34,.14,.42,[.10,.11,.16]);b.cil([0,.92,0],[0,1.16,0],.085,.07,7,[.34,.20,.13]);const M=s.gente.length,m=new T.InstancedMesh(b.geo(),this.mPu||(this.mPu=parche(new T.MeshStandardMaterial({vertexColors:true,roughness:.9}),{id:'publico',din:1,u:{uGol:this.uGol||(this.uGol={value:0})},cabV:`uniform float uGol,uT;`,v:`{float f=fract(sin(instanceMatrix[3].x*12.9+instanceMatrix[3].z*78.2)*4375.5);transformed.y+=abs(sin(uT*(3.+f*5.)+f*20.))*(.03+uGol*.34)*step(.35-uGol*.35,f);}`})),M);const A=new T.Matrix4(),c=new T.Color();s.gente.forEach(([x,h,z,ry,q],i)=>{A.makeRotationY(ry);A.setPosition(x,h,z);m.setMatrixAt(i,A);m.setColorAt(i,c.setRGB(...q))});m.frustumCulled=false;return m}
@@ -52,7 +54,7 @@ export class Interiores{
     if(this.rob){const r=this.rob,d=hypot(J.x-s.X-r.x,J.z-s.Z-r.z);if(!J.vivo)this.rob=null;else if(d<1.9){r.t+=dt;if(r.t>r.c){r.t=0;r.n++;J.dinero+=r.v;g.son.moneda();g.hud.nota('+ '+pesos(r.v));r.alSacar?.(r.n);if(r.n>=r.m){this.rob=null;g.hud.sub('Ya no cabe más. ¡Corre!',4);r.fin?.()}}if(this.rob)g.hud.sub(`Llenando el maletín… ${Math.round((r.n+r.t/r.c)/r.m*100)} %`,.4)}else if(!r.av||(r.av-=dt)<=0){r.av=5;g.hud.sub(r.d||'Ponte frente a la caja para sacar la plata.',3)}}
     if(s.eq2===undefined&&s.abierto)this.partido(dt);
     if(this.jue){this.juega(dt);return}
-    let b=null,m=9;for(const p of s.pts){if(p.no?.())continue;const d=hypot(J.x-s.X-p.x,J.z-s.Z-p.z);if(d<p.r&&d<m){m=d;b=p}}if(b&&J.vivo)g.vida.cerca={id:'int',a:b.a,n:'',f:b.sal?()=>{if(this.rob)this.rob=null;this.sale()}:b.f}}
+    let b=null,m=9;for(const p of s.pts){if(p.no?.())continue;const d=hypot(J.x-s.X-p.x,J.z-s.Z-p.z);if(d<p.r&&d+(p.con?.8:0)<m){m=d+(p.con?.8:0);b=p}}if(b&&J.vivo&&!J.sen)g.vida.cerca={id:'int',a:b.a,n:'',f:b.sal?()=>{if(this.rob)this.rob=null;this.sale()}:b.f}}
   agente(x,z,arm){const g=this.g,s=this.s;const p=g.com.crea(s.X+x,s.Z+z,{bando:'poli',arm,sal:80,al:1});p.a={L:0,p:[0,0]};return p}
   // Personas de adentro cuando están tranquilas
   gente(p,dt){const J=this.g.J,s=this.s;if(!s)return;p.vr=0;if(p.est===1){p.pose=2;p.aga=1;return}p.pose=p.ps||0;let h=p.h0;if(p.baila!==undefined){const t=this.g.sim.t*4.2+p.baila*PI*2;p.vr=1.05;p.f+=dt*1.05;p.x=s.X+p.lx+sin(t*.5)*.10;p.h=p.h0+sin(t*.5)*.5+(sin(t*.125)>.92?t*2:0);p.y=alt(p.x,p.z);return}

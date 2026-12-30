@@ -20,9 +20,11 @@ export const ARMAS={
   hechiza:{n:'Escopeta hechiza',dano:19,per:10,cad:.6,carg:1,rec:1.5,dis:.052,ret:.10,semi:1,larga:1,alc:26,mun:9000,dot:12,hech:1},
   volador:{n:'Lanzavoladores',lanza:1,dano:0,cad:1.1,carg:1,rec:1.4,dis:.01,ret:.05,semi:1,larga:1,alc:90,mun:30000,dot:6},
   espada:{n:'Espada del Palmar',cu:1,dano:120,cad:.6,alc:2.7,filo:1},
+  escoba:{n:'Escoba',cu:1,dano:18,cad:.6,alc:2.5,con:1},
+  sarten:{n:'Sartén',cu:1,dano:36,cad:.7,alc:2.0,con:1},
   granada:{n:'Granada',tira:1,cad:1.1,carg:1,rec:.6,alc:30,pr:80000},
   marcadora:{n:'Marcadora de pintura',pin:1,dano:0,cad:.17,carg:99,rec:1,dis:.012,ret:.004,una:1,alc:70}};
-export const ORDEN=['punos','machete','pistola','sub','escopeta','fusil','granada','marcadora','raqueta','chancla','guadua','cauchera','hechiza','volador','espada'];
+export const ORDEN=['punos','machete','pistola','sub','escopeta','fusil','granada','marcadora','raqueta','chancla','guadua','cauchera','hechiza','volador','espada','escoba','sarten'];
 const RAR=ORDEN.slice(8);
 const NG=[.018,.019,.021],AC=[.10,.105,.11],MD=[.17,.075,.03],MO=[.22,.11,.045];
 // Piezas: [ancho, alto, largo, x, y, z, color, giroX]; la empuñadura queda en el origen y el cañón mira a +z
@@ -41,6 +43,8 @@ const PZ={
   hechiza:[[.036,.036,.52,0,.055,.30,[.16,.13,.11]],[.044,.044,.030,0,.055,.55,[.22,.20,.18]],[.044,.055,.20,0,.030,.06,MD],[.036,.11,.045,0,-.02,-.03,MO,.4],[.046,.020,.050,0,.052,.16,[.38,.37,.34]],[.046,.020,.050,0,.052,.40,[.38,.37,.34]]],
   volador:[[.085,.085,.95,0,.09,.12,[.36,.37,.34]],[.094,.094,.06,0,.09,.58,[.55,.05,.04]],[.094,.094,.06,0,.09,-.33,[.55,.05,.04]],[.034,.12,.045,0,-.01,.02,NG,.2],[.034,.10,.045,0,0,.28,NG]],
   cohete:[[.05,.05,.22,0,0,.08,[.60,.05,.04]],[.034,.034,.05,0,0,.21,[.70,.50,.05]],[.010,.010,.42,0,-.02,-.20,MO]],
+  escoba:[[.022,.022,1.25,0,0,.36,[.60,.05,.05]],[.26,.05,.07,0,0,.99,[.60,.05,.05]],[.29,.045,.16,0,0,1.09,[.62,.50,.20]]],
+  sarten:[[.024,.018,.24,0,0,.06,NG],[.24,.016,.12,0,0,.31,NG],[.20,.016,.20,0,0,.31,NG],[.12,.016,.24,0,0,.31,NG],[.24,.05,.010,0,.02,.19,NG],[.24,.05,.010,0,.02,.43,NG],[.010,.05,.24,.12,.02,.31,NG],[.010,.05,.24,-.12,.02,.31,NG]],
   espada:[[.008,.052,.82,0,0,.52,[.62,.63,.66]],[.012,.014,.78,0,0,.50,[.40,.41,.44]],[.19,.026,.030,0,0,.10,[.62,.44,.10]],[.026,.028,.15,0,0,.01,[.16,.03,.03]],[.040,.040,.040,0,0,-.08,[.62,.44,.10]]],
   corona:[[.20,.05,.20,0,0,0,[.68,.48,.08]],...[[0,.1],[.1,0],[0,-.1],[-.1,0],[.07,.07],[-.07,.07],[.07,-.07],[-.07,-.07]].map(([x,z])=>[.030,.12,.030,x,.07,z,[.72,.52,.10]]),[.04,.03,.02,0,0,.105,[.05,.45,.12]]],
   plata:[[.17,.035,.085,0,.0,0,[.10,.30,.12]],[.04,.037,.087,0,0,0,[.6,.58,.45]]],
@@ -62,7 +66,7 @@ export class Combate{
   numero(n){if(n===9||n===0){const l=RAR.filter(i=>this.tiene(i));if(l.length)this.usa(l[(l.indexOf(this.id)+1)%l.length]);return}const id=ORDEN[n-1];if(id)this.usa(id)}
   recarga(){const a=this.a,q=this.inv[this.id];if(this.rec>0||a.cu||a.tira||!q||q.c>=a.carg||q.r<=0&&!a.pin)return;this.rec=a.rec;this.g.son.recarga(a.rec)}
   // Dispara o golpea según el arma. nueva: el gatillo se acaba de oprimir
-  ataca(nueva){const g=this.g,J=g.J,a=this.a,q=this.inv[this.id];if(this.rec>0)return;if(J.veh&&!a.una)return;if(a.cu)return this.golpea();if(a.semi&&!nueva&&!g.tactil)return;g.tA=a.cad;
+  ataca(nueva){const g=this.g,J=g.J,a=this.a,q=this.inv[this.id];if(g.ints.s?.paz){if(nueva)g.hud.sub('Aquí no. Este es un lugar de paz.',2.5);return}if(this.rec>0)return;if(J.veh&&!a.una)return;if(a.cu)return this.golpea();if(a.semi&&!nueva&&!g.tactil)return;g.tA=a.cad;
     if(a.vuela){const d=this.mira();this.gr.push({k:'chancla',x:J.x+d.x*.5,y:J.y+1.6,z:J.z+d.z*.5,vx:d.x*21,vy:d.y*21+1.6,vz:d.z*21,t:1.4,r:0,h:atan2(d.x,d.z)});g.her.gol=1;g.son.ruido(.10,1200,.12);return}
     if(a.tira){if(q.c<=0&&q.r<=0)return;const d=this.mira();this.gr.push({x:J.x+d.x*.5,y:J.y+1.6,z:J.z+d.z*.5,vx:d.x*15,vy:d.y*15+4.2,vz:d.z*15,t:2.4,r:0});g.her.gol=1;q.r>0?q.r--:q.c--;if(q.c+q.r<=0){delete this.inv.granada;J.arma='punos'}g.son.saca();return}
     if(q.c<=0){if(nueva)g.son.seco();this.recarga();return}if(a.hech&&az()<.08){g.son.seco();g.tA=.8;return g.hud.sub('¡Se trabó!',1)}q.c--;if(a.pin&&q.c<=0)q.c=a.carg;g.her.apu=.7;if(!a.sil)J.tT=0;if(g.tactil)this.ayuda(.30);
@@ -93,7 +97,7 @@ export class Combate{
   // El conductor cae: la moto queda tirada y el carro, suelto
   sinConductor(v,d,mio){const g=this.g,t=TIPOS[v.tipo];if(t.moto&&v.cond){const p=this.crea(v.x,v.z,{...v.cond,bando:v.banda?'banda':undefined,sal:0,h:v.h,est:1,mis:v.mis});p.y=v.y+.6;g.sim.tumba(p,v.vx*.7+d.x*2,2,v.vz*.7+d.z*2,1);this.muere(p,mio);v.cond=null}else if(mio)g.delito(v.banda?.1:v.est==='policia'?1.4:.9);v.ultima=v.est;v.est='libre';v.banda=0;v.ia=null;v.sir=0;v.fijo=0;v.sinC=1;v.t0=g.sim.t;if(mio)g.hud.marca(1)}
   hiere(p,n,dx,dz,mio,y,limpio,cab){const g=this.g;if(p.muerto||p.quieto||p.mani)return;if(p.rinde&&p.sal-n<45){p.sal=45;p.quieto=1;p.bando=undefined;p.arm=undefined;return}p.sal-=n;p.fl=.22+az()*.15;p.al=1;p.heridoPor=mio;if(!limpio&&this.sangre)g.par.emite(3,cab?14:8,p.x,y||p.y+1.2,p.z,{v:[dx*1.6,.9,dz*1.6],d:.9,c:[.20,.006,.006],s:.032,vida:.5});if(mio)g.hud.marca(p.sal<=0?1:0,cab);if(p.sal<=0){this.muere(p,mio);g.sim.tumba(p,dx*2.6,1.3,dz*2.6,0)}else if(!p.bando){p.est=1;p.t=14;if(mio)g.delito(.5)}}
-  muere(p,mio){if(p.muerto)return;const g=this.g,J=g.J;p.muerto=1;p.t=45;p.sal=0;p.apu=0;if(this.sangre)this.ch.push({p,t:0});if(this.ch.length>34)this.ch.shift();if(p.arm&&PZ[p.arm]&&p.arm!=='punos')this.suelta(p.arm,p.x+dxz(),p.z+dxz(),ARMAS[p.arm].carg||0);if(p.bando==='banda'&&az()<.55)this.suelta('plata',p.x+dxz(),p.z+dxz(),4000+Math.round(az()*16)*1000);if(mio){this.bajas++;if(p.bando==='poli')g.delito(1.3);else if(p.bando==='banda')g.delito(p.civil?.35:.2);else g.delito(1.1)}p.alCaer?.()}
+  muere(p,mio){if(p.muerto)return;const g=this.g,J=g.J;p.muerto=1;p.t=45;p.sal=0;p.apu=0;if(this.sangre)this.ch.push({p,t:0});if(this.ch.length>34)this.ch.shift();if(p.arm&&PZ[p.arm]&&p.arm!=='punos')this.suelta(p.arm,p.x+dxz(),p.z+dxz(),ARMAS[p.arm].carg||0);if(p.bando==='banda'&&az()<.55)this.suelta('plata',p.x+dxz(),p.z+dxz(),4000+Math.round(az()*16)*1000);if(mio){this.bajas++;if(p.bando==='poli')g.delito(1.3);else if(p.bando==='banda')g.delito(p.civil?.35:.2);else g.delito(p.pol?1.8:1.1)}p.alCaer?.()}
   suelta(id,x,z,n){this.sue.push({id,x,z,y:piso(x,z),n,t:80,g:az()*6});if(this.sue.length>24)this.sue.shift()}
   alboroto(x,z){const s=this.g.sim,t=s.t;if(t-(this.tAl||-9)<.6)return;this.tAl=t;s.asusta(x,z,48,11);for(const p of s.P)if(p.bando==='banda'&&hypot(p.x-x,p.z-z)<55)p.al=1;for(const v of s.V)if(v.est==='trafico'&&hypot(v.x-x,v.z-z)<45){v.pr=1.7;v.para=0}}
   // ── Gente armada ──

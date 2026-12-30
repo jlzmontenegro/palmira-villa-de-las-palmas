@@ -29,16 +29,20 @@
   <div class="tit"><h1>La Palma</h1><p>Palmira, Valle del Cauca</p></div>
   <div id="carga"><div class="barra"><i id="prog"></i></div><span id="estado">Descargando la ciudad…</span></div>
   <div id="ops" hidden>
-    <button id="jugar">Jugar</button>
+    <div id="modos" role="radiogroup" aria-label="Modo de juego"><button type="button" role="radio" data-m="historia"><b>Modo historia</b><span>Llegas sin un peso. La ciudad se abre capítulo a capítulo.</span></button><button type="button" role="radio" data-m="libre"><b>Juego libre</b><span>$ 50.000 en el bolsillo y toda la ciudad abierta.</span></button></div>
+    <div id="acc"><button id="jugar">Jugar</button><button type="button" id="conf" class="sec" aria-expanded="false" aria-controls="ajustes">Configuración</button></div>
+    <p class="avi">Contiene violencia con armas. La historia, las bandas y los personajes son ficción.</p>
+  </div>
+  <div id="ajustes" hidden><div class="cab"><h2>Configuración</h2><button type="button" id="cierraConf" class="sec">Cerrar</button></div>
     <div class="fila"><label>Calidad<select id="cal"><option value="auto">Automática</option><option value="minima">Mínima</option><option value="baja">Baja</option><option value="media">Media</option><option value="alta">Alta</option><option value="ultra">Ultra</option></select></label>
     <label>Hora<input id="sHora" type="range" min="0" max="24" step="0.25" value="9.25"></label>
     <label>Clima<select id="cli"><option value="auto">Cambiante</option><option value="sol">Despejado</option><option value="lluvia">Lluvia</option></select></label>
+    <label>Radio del carro<select id="rad"></select></label>
     <label>Sangre<select id="san"><option value="si">Sí</option><option value="no">No</option></select></label>
     <label>Volumen<input id="vol" type="range" min="0" max="1" step="0.05" value="0.6"></label></div>
     <details id="hist"><summary>Historia <span id="avance"></span></summary><ul id="lista"></ul><button type="button" id="cero" class="sec">Empezar de cero</button></details>
-    <details><summary>Controles</summary><dl><dt>WASD</dt><dd>Caminar o conducir</dd><dt>Ratón</dt><dd>Mirar</dd><dt>F</dt><dd>Subir o bajar de un vehículo</dd><dt>Mayús</dt><dd>Correr</dd><dt>Espacio</dt><dd>Saltar, freno de mano</dd><dt>Clic</dt><dd>Golpear o disparar</dd><dt>Clic der.</dt><dd>Apuntar</dd><dt>Q, 1 a 8</dt><dd>Cambiar de arma</dd><dt>9</dt><dd>Armas escondidas que hayas encontrado</dd><dt>X</dt><dd>Agacharse</dd><dt>H</dt><dd>Pito o campana del triciclo</dd><dt>R</dt><dd>Recargar; radio en el carro</dd><dt>T</dt><dd>Turno de taxi</dd><dt>C</dt><dd>Cámara</dd><dt>E</dt><dd>Hablar, entrar, reintentar</dd><dt>M</dt><dd>Mapa</dd><dt>Esc</dt><dd>Menú</dd></dl></details>
-    <details><summary>De dónde sale la ciudad</summary><p>Calles, nombres, parques y cebras: © colaboradores de <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> (ODbL). Edificios y pisos: <a href="https://www.datos.gov.co/d/pj73-4r57">catastro de Palmira 2024</a> (CC BY-SA 4.0). Relieve y bosques: cartografía 1:10.000 del <a href="https://www.igac.gov.co/">IGAC</a>. Semáforos y <a href="https://www.datos.gov.co/d/sjpx-eqfp">barrios</a>: <a href="https://www.datos.gov.co/d/6hkg-wtby">Alcaldía de Palmira</a>. Comercios: OpenStreetMap y <a href="https://overturemaps.org/">Overture Maps</a>. Cordilleras: Terrain Tiles (Mapzen/AWS).</p><p>Fachadas, farolas, vehículos, personajes y sonidos son generados por código. Los lugares emblemáticos se modelaron mirando fotos de Wikimedia Commons. Las historias son ficción.</p></details>
-  <p class="avi">Contiene violencia con armas. La historia, las bandas y los personajes son ficción.</p>
+    <details><summary>Controles</summary><dl><dt>WASD</dt><dd>Caminar o conducir</dd><dt>Ratón</dt><dd>Mirar</dd><dt>F</dt><dd>Subir o bajar de un vehículo</dd><dt>Mayús</dt><dd>Correr</dd><dt>Espacio</dt><dd>Saltar, freno de mano</dd><dt>Clic</dt><dd>Golpear o disparar</dd><dt>Clic der.</dt><dd>Apuntar</dd><dt>Q, 1 a 8</dt><dd>Cambiar de arma</dd><dt>9</dt><dd>Armas escondidas que hayas encontrado</dd><dt>X</dt><dd>Agacharse</dd><dt>H</dt><dd>Pito o campana del triciclo</dd><dt>R</dt><dd>Recargar; radio en el carro</dd><dt>T</dt><dd>Llevar pasajeros: taxi, motorratón en moto o conductor DiDi en carro</dd><dt>C</dt><dd>Cámara</dd><dt>E</dt><dd>Hablar, entrar, reintentar</dd><dt>M</dt><dd>Mapa</dd><dt>Esc</dt><dd>Menú</dd></dl></details>
+    <p class="cre">Mapa © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> · <a href="https://github.com/jlzmontenegro/palmira-villa-de-las-palmas#readme">Licencias</a></p>
   </div>
 </main>
 <noscript>Este juego necesita JavaScript y WebGL 2.</noscript>

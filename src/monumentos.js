@@ -1,6 +1,6 @@
 // Lugares emblemáticos modelados a mano, mirando fotos libres de Wikimedia Commons.
 import * as T from 'three';
-import {M,alt,piso,muroExtra,fijo,clave} from './datos.js';
+import {M,alt,piso,muroExtra,fijo,clave,solidifica} from './datos.js';
 import {MAT,parche,TX} from './materiales.js';
 import {G} from './vehiculos.js';
 import {Contacto} from './vehiculos.js';
@@ -92,7 +92,7 @@ function paloma(){const g=new G(),a=[.24,.25,.28],b=[.12,.14,.17];g.loft([[-.16,
 export function monumentos(esc){const mat=parche(new T.MeshStandardMaterial({vertexColors:true,side:T.DoubleSide,roughness:.9}),{id:'monu',u:{tLad:{value:TX.lad},tCon:{value:TX.con},tTej:{value:TX.tej}},cabV:`attribute float aLuz;varying float vK;varying vec3 vL,vLN;`,v:`vK=aLuz;vL=position;vLN=normal;`,cabF:`varying float vK;varying vec3 vL,vLN;uniform sampler2D tLad,tCon,tTej;float gR=.9,gE=0.,gH=0.;`,
     color:`{vec3 a=abs(vLN);vec2 q=a.y>.75?vL.xz:a.x>a.z?vL.zy:vL.xy;vec4 rn=texture2D(uRuido,q*.05);vec3 c=diffuseColor.rgb;float k=floor(vK+.5);if(k==1.){vec4 t=texture2D(tLad,q*.62);c*=.42+t.b*.95;gH=t.b*.006;}else if(k==2.){vec4 t=texture2D(tCon,q*.31);c*=.62+t.b*.52;c*=1.-.30*smoothstep(.45,.75,rn.r)*smoothstep(-.2,.5,1.-a.y);}else if(k==3.){vec4 t=texture2D(tTej,q*.5);c*=.55+t.b*.95;c=mix(c,vec3(.15,.13,.11),smoothstep(.55,.8,rn.r)*.4);}else if(k==4.){gR=.10;}else if(k==5.)gE=.9;c*=1.-.25*smoothstep(1.6,0.,vL.y)*rn.r;diffuseColor.rgb=c;}`,
     rug:`roughnessFactor=mix(gR,min(gR,.55),uMoj*.5);`,emi:`totalEmissiveRadiance+=diffuseColor.rgb*gE*uNoche*3.;`});
-  const pon=(g,x,z,h,y=alt(x,z))=>{const m=new T.Mesh(g.geo(),mat);m.position.set(x,y,z);m.rotation.y=h;m.castShadow=m.receiveShadow=true;esc.add(m);return m};const mundo=(x,z,h)=>{const c=cos(h),s=sin(h);return (a,b)=>[x+a*c+b*s,z-a*s+b*c]};const muros=(W,P,y)=>P.forEach((q,i)=>muroExtra(...W(...q),...W(...P[(i+1)%P.length]),y));
+  const pon=(g,x,z,h,y=alt(x,z))=>{const m=new T.Mesh(g.geo(),mat);m.position.set(x,y,z);m.rotation.y=h;m.castShadow=m.receiveShadow=true;esc.add(m);solidifica(m.geometry,x,y,z,h);return m};const mundo=(x,z,h)=>{const c=cos(h),s=sin(h);return (a,b)=>[x+a*c+b*s,z-a*s+b*c]};const muros=(W,P,y)=>P.forEach((q,i)=>muroExtra(...W(...q),...W(...P[(i+1)%P.length]),y));
   {const X=-42,Z=41.5,h=Math.atan2(-9,60),y=alt(X,Z+25)+.05;pon(catedral(),X,Z,h,y);muros(mundo(X,Z,h),[[-10.3,1],[10.3,1],[10.3,35.5],[13,35.5],[13,46.5],[10.3,46.5],[10.3,58],[-10.3,58],[-10.3,46.5],[-13,46.5],[-13,35.5],[-10.3,35.5]],y+16)}
   pon(alcaldia(),15,72,-.165,alt(12,75)+.1);
   {const X=-428,Z=67.5,h=-.07,y=alt(X,Z)+.1;pon(estacion(),X,Z,h,y);muros(mundo(X,Z,h),[[5,-64.6],[-8,-64.6],[-8,-8.6],[-9,-8.6],[-9,8.6],[-8,8.6],[-8,52.6],[5,52.6],[5,8.6],[7,8.6],[7,-8.6],[5,-8.6]],y+7);for(const u of [-7.6,-4.6,-1.6,1.6,4.6,7.6]){const [x,z]=mundo(X,Z,h)(10.3,u);fijo(x,z,.35,4)}}

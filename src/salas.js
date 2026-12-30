@@ -21,7 +21,7 @@ export class Sala{
   // d: 0 mira a +z, 1 a +x, 2 a -z, 3 a -x
   p(x,z,d,tp,o={}){this.per.push({x,z,h:d*PI/2,tp,...o});return this}
   letra(t,x,y,z,ry,w,h,f='#123c2a',c='#f2c230'){this.le.push({t,x,y,z,ry,w,h,f,c});return this}
-  silla(x,z,d,col=MD,k=MA){const s=[0,1,0,-1][d],c=[1,0,-1,0][d],g=this.g;g.caja(x,.45,z,.46,.05,.46,col,k);g.caja(x-s*.21,.75,z-c*.21,s?.05:.46,.55,s?.46:.05,col,k);for(const i of [-1,1])for(const j of [-1,1])g.caja(x+i*.19,.22,z+j*.19,.04,.44,.04,NG,ME);this.ci.push([x,z,.24,.9]);return this}
+  silla(x,z,d,col=MD,k=MA){const s=[0,1,0,-1][d],c=[1,0,-1,0][d],g=this.g;g.caja(x,.45,z,.46,.05,.46,col,k);g.caja(x-s*.21,.75,z-c*.21,s?.05:.46,.55,s?.46:.05,col,k);for(const i of [-1,1])for(const j of [-1,1])g.caja(x+i*.19,.22,z+j*.19,.04,.44,.04,NG,ME);this.ci.push([x,z,.24,.9]);(this.sil??=[]).push([x,z,d]);return this}
   mesa(x,z,w,l,h=.76,col=MC,k=MA){this.g.caja(x,h-.03,z,w,.06,l,col,k);for(const i of [-1,1])for(const j of [-1,1])this.g.caja(x+i*(w/2-.07),h/2,z+j*(l/2-.07),.06,h,.06,col,k);this.solido(x-w/2,x+w/2,z-l/2,z+l/2,h);return this}
   mostrador(x,z,w,l,h=1.05,col=MD,tapa=BL,k=MA){this.c(x,0,z,w,h-.05,l,col,k);this.g.caja(x,h-.02,z,w+.10,.06,l+.10,tapa,MR);return this}
   // Estante con mercancía a los lados largos
@@ -46,6 +46,7 @@ export function casa(I,d){const q=CASAS[d.cl]||CASAS.abuela,{w,l}=q,a=w/2,b=l/2,
   s.cuadro(-a+.0,1.6,b-1.9,1,.9,1.1,[.10,.26,.46],LI);s.cuadro(0,1.65,-b,0,.55,.75,[.62,.48,.16],LI,OR);s.cuadro(-a,1.6,.55,1,1.3,1.0,[.75,.86,1.0],LU);s.cuadro(a,1.6,b-2.4,3,1.5,1.0,[.75,.86,1.0],LU);s.mata(-a+.5,b-.6);s.lamp(0,0,.6,.6);s.lamp(cx,cz,.4,.4);s.lamp(a-1.4,-b+1.6,.9,.25);
   if(d.cl!=='abuela'){s.c(-a+2.9,0,b-1.0,.9,1.0,.35,MD,MA);s.cil(-a+2.9,1.0,b-1,.35,.05,[.10,.25,.12],LI,.03,10,0)}
   s.punto(cx+1.3,cz+.4,'Dormir y guardar',()=>I.duerme(d),{n:'cama'}).punto(-a+1.1,cz+2.35,'Cambiarse de ropa',()=>I.g.rop.armario()).punto(1.0,b-3.0,'Guardar partida',()=>I.guarda(d),{r:1.1});s.pts[0].x=0;s.punto(-1.4,b-.75,'Sacar vehículo',()=>I.garaje(d),{r:.95});
+  if(d.cl==='abuela'&&I.g.vida.pro.olla){const q={x:a-2.3,z:-b+2.2,r:1.3,a:'Entregarle la olla a la abuela',f:()=>{const g=I.g;g.vida.pro.olla=0;s.pts=s.pts.filter(p=>p!==q);g.J.salud=100;g.J.dinero+=12000;g.son.moneda();g.guarda();I.dice('Abuela','¡Ay, mijo, una olla nueva! Tenga, para la gaseosa. Y siéntese, que ya le sirvo.',6)}};s.pts.push(q)}
   if(d.cl==='abuela'){s.cuadro(a-.0,1.7,.9,3,.42,.55,[.30,.42,.70],LI,OR);s.ha=[['chancla',cx+1.25,cz+.15]];s.per.push({x:a-1.3,z:-b+1.5,h:PI/2,tp:'senora',pelo:.97,at:1,dice:['Abuela','Mijo, coma algo antes de salir. Y no me llegue tarde.']})}
   return s}
 // ── El Cerrajero ──
@@ -127,4 +128,6 @@ export function ropaT(I,d){const zap=d.zap,s=new Sala(10,10.4,3.2,{pared:[.72,.7
   if(zap)for(const x of [-4.7,4.7])s.solido(x-.3,x+.3,-4.4,2.8,2.1);for(const z of [-1.9,1.2]){s.mesa(0,z,2.0,.9,.75,MD);for(let i=0;i<6;i++)g.caja(-.75+(i%3)*.75,.80+(i>2?0:.08),z+(i>2?.2:-.2),.5,.08,.34,C[i],TE);if(i_=1)g.caja(-.75,.90,z-.2,.5,.07,.34,C[5],TE)}s.mostrador(2.6,-4.1,2.6,.7,1.05,MD,BL);s.p(2.6,-4.75,0,'mujer',{at:1});s.p(-2.0,-.2,1,'chica');s.p(-3.0,4.0,1,'joven',{est:1,quieto:1,mani:1,h:.6});s.p(3.0,4.0,3,'mujer',{quieto:1,mani:1,h:-.6});s.cuadro(-2.6,1.45,-5.2,0,1.2,2.2,[.55,.62,.66],ME,AC);s.letra(d.n,1.4,2.75,-5.16,0,4.4,.42,'#2b2f36','#ffcf3a');for(const z of [-3,0,3])for(const x of [-2.2,2.2])s.lamp(x,z,1.0,.18);
   s.punto(2.6,-3.3,zap?'Ver los zapatos':'Ver la ropa',()=>I.g.rop.tienda(zap?'z':'ropa'),{r:1.7});s.punto(-2.6,-4.2,'Mirarse al espejo',()=>I.g.rop.armario(),{r:1.2});return s}
 let i_=0;
-export const SALAS={casa,armas,hosp,catedral,alcaldia,banco,teatro,estadio,mini,pelu,ropa:ropaT};
+import {uni,cole,insti,biblio} from './campus.js';
+import {conce,cinco} from './negocios.js';
+export const SALAS={get uni(){return uni},get cole(){return cole},get insti(){return insti},get biblio(){return biblio},get conce(){return conce},get cinco(){return cinco},casa,armas,hosp,catedral,alcaldia,banco,teatro,estadio,mini,pelu,ropa:ropaT};
