@@ -118,13 +118,12 @@ export function esqueleto(p,t){R.fill(0);fijo.fill(0);raiz[0]=raiz[1]=raiz[2]=0;
   // se levanta adolorido: k va de −1 (tendido) a 0 (sentado en el piso) y a 1 (de pie, encorvado)
   else if(ps===10){const k=p.k??-1,w=max(0,-k),q=max(0,k),m3=(a,b,c)=>q<.5?mz(a,b,ss(0,.5,q)):mz(b,c,ss(.5,1,q)),so=sin(t*5+id)*.05*(1-q)+sin(t*1.9+id)*.04;raiz[1]=m3(-.80,-.40,-.045)*(1-w);raiz[2]=m3(-.46,-.32,-.05)*(1-w);r(0,m3(-.12,.92,.26)*(1-w));r(1,m3(.26,.20,.24)+so,0,.05);r(2,m3(.20,.12,.20)+so);r(3,m3(0,-.35,-.08));r(4,m3(.22,-.25,.22)+so,.35*sin(t*1.7+id)*(1-q*.4),0);zI=.05;zD=-.02+.06*w;yI=yD=.085;aI=aD=0;piesIK=1}
   else if(ps===9){const u=ci(p.sa??.5,0,1.15),c=ci(p.sv||0,0,1),L=p.sl?1:-1,a=ss(0,.30,u),b=ss(.55,1,u),K=(x,y,z)=>mz(mz(x,y,a),z,b),X=(q,w)=>mz(q,w,c);
-    // tronco: sale inclinado, se endereza en el aire y vuelve a doblarse para recibir el golpe
-    r(0,K(X(.30,.20),X(.16,.14),X(.24,.16)));r(1,K(.10,.14,.16));r(2,K(.02,.10,.12));r(3,-.06);r(4,K(-.26,-.24,-.12));raiz[1]=K(.01,.02,-.03);
-    // pierna que guía y pierna que empuja; en el salto parado van casi juntas
-    const g=L>0?11:14,e=L>0?14:11;r(g,K(X(.30,-.95),X(-1.02,-1.18),X(-.62,-.62)),0,L*.03);r(g+1,K(X(.22,1.05),X(1.30,.95),X(.42,.26)));r(g+2,K(X(.55,.10),X(.10,.05),X(-.02,-.10)));
-    r(e,K(X(.36,.52),X(-.80,.50),X(-.50,.10)),0,-L*.03);r(e+1,K(X(.20,.16),X(1.22,.88),X(.46,.62)));r(e+2,K(X(.60,.62),X(.22,.50),X(0,.15)));
-    // brazos: parado suben los dos al frente; corriendo van cruzados con las piernas
-    const B=(i,s,k)=>{r(i,K(X(-1.05,k>0?-.95:.70),X(-1.25,k>0?-.80:.55),X(-.45,-.35)),0,s*K(.16,X(.26,.30),.34));r(i+1,K(X(-.55,-1.35),X(-.70,-1.05),-.65))};B(5,1,L<0?1:-1);B(8,-1,L>0?1:-1)}
+    // un paso largo por el aire: empuja con una pierna, la otra sube al frente y recibe el piso con el talón
+    r(0,K(X(.12,.20),X(.07,.14),X(.12,.16)),-L*K(.12,.10,.08));r(1,K(.07,.09,.10),L*.06);r(2,K(.03,.06,.07),L*.07);r(3,-.05);r(4,K(-.16,-.16,-.14));raiz[1]=K(.015,.02,-.075);
+    const g=L>0?11:14,e=L>0?14:11;r(g,K(X(-.42,-.80),X(-.90,-1.16),X(-.50,-.60)),0,L*.03);r(g+1,K(X(.72,1.05),X(1.0,.98),X(.13,.22)));r(g+2,K(X(.20,.10),X(.10,.05),X(-.15,-.12)));
+    r(e,K(X(.34,.52),X(.22,.46),X(.16,.20)),0,-L*.03);r(e+1,K(X(.14,.16),X(.60,.85),X(.70,.85)));r(e+2,K(X(.58,.62),X(.42,.50),X(.24,.20)));
+    // brazos contrarios a las piernas, como al caminar o al correr
+    const B=(i,s,k)=>{r(i,k>0?K(X(-.48,-.95),X(-.66,-.80),X(-.38,-.40)):K(X(.40,.70),X(.34,.55),X(.24,.35)),0,s*K(.10,X(.16,.24),.15));r(i+1,K(X(-.50,-1.35),X(-.66,-1.05),X(-.45,-.90)))};B(5,1,L<0?1:-1);B(8,-1,L>0?1:-1)}
   else if(ps===4){r(0,0,0,0);r(1,.05,0,.06);r(2,.02);r(4,-.12,.5,0);r(5,-.3,0,1.1);r(6,-.5);r(8,.1,0,-1.4);r(9,-.9);r(11,-.25,0,.12);r(12,.55);r(13,.5);r(14,.05,0,-.16);r(15,.2);r(16,.6)}
   else if(ps===12){raiz[1]=-.46;r(0,-.10);r(1,.04);r(2,.08);r(4,-(p.inc||0)*.4+.02,ci(p.giroA||0,-1.1,1.1)*.75,0)}
   else if(ps===14){const k=.5+.5*cos((p.be||0)*2*PI);raiz[1]=-.43;r(0,-.04);r(1,.10);r(2,.13+.03*k);r(4,.02+.13*k,.30*sin((p.be||0)*.25),0)}

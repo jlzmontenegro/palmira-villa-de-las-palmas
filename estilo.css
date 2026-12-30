@@ -63,3 +63,4 @@ h1,#aviso b,#tienda h2{font-family:var(--muro);font-weight:400;letter-spacing:0}
 body.fono #mira{visibility:hidden}
 #fotos{position:fixed;inset:0;z-index:3;background-color:#0b120f;transition:background-color 1s;pointer-events:none;overflow:hidden}#fotos.no{background-color:transparent}#fotos i{position:absolute;inset:0;background:center/cover no-repeat;opacity:0;transition:opacity 1s}#fotos i.ver{opacity:1}#fotos.no i{opacity:0}#donde{position:absolute;right:clamp(16px,4vw,56px);bottom:clamp(16px,4vh,44px);font:600 19px/1 var(--fuente);color:#f3efe2;text-shadow:0 1px 6px #000c}
 @media(max-width:1000px),(max-height:520px){#donde{bottom:auto;top:clamp(14px,3vh,30px);font-size:16px}}
+#ajustes label{min-width:0}#ajustes input,#ajustes select{max-width:100%;box-sizing:border-box}#ajustes #vco{grid-column:1/-1;margin:0}
