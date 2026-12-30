@@ -5,7 +5,8 @@ const {sin,cos,min,max}=Math,DU=15;
 // f: foto · n: lugar · h: hora · ll: lluvia · c: centro de la carga · a,b: cámara al empezar y al terminar · m,k: hacia dónde mira · fo: campo de visión
 export const TOMAS=[
   {f:'bolivar',n:'Parque Bolívar',h:9.2,ll:0,c:[4,20],g:(t)=>{const a=-.72+t*.34;return [4+cos(a)*96,30+t*4,sin(a)*96]},m:[-6,15,54],k:[-6,15,54],fo:50},
-  {f:'carmen',n:'Iglesia del Carmen',h:7.4,ll:0,c:[250,-15],a:[254.6,3,-34.5],b:[252.5,3.8,-26],m:[229,10,-14],k:[228,11,-12],fo:64},
+  {f:'carmen',n:'Iglesia del Carmen',h:7.4,ll:0,c:[250,-15],a:[269,19,-49],b:[262,14,-43],m:[232,24,-11],k:[230,25,-12],fo:62},
+  {f:'trinidad',n:'Iglesia de La Trinidad',h:10.4,ll:0,c:[552,122],a:[566,19,98],b:[559,16,103],m:[551,16,146],k:[549,17.5,146],fo:58},
   {f:'veintiocho',n:'Carrera 28',h:17.3,ll:.9,c:[136,110],a:[137.6,3,98],b:[130,3.2,148],m:[127,4.4,165],k:[119,4.4,218],fo:58},
   {f:'cardenas',n:'Colegio Cárdenas',h:8.1,ll:0,c:[250,-605],a:[247.5,3,-571],b:[249,4,-590],m:[232,4,-606],k:[233,5,-618],fo:62},
   {f:'corredor',n:'Carrera 27 con calle 33',h:16.4,ll:0,c:[300,-200],a:[293,2.6,-216],b:[300,3.4,-207],m:[326,5,-192],k:[334,6,-190],fo:60},
