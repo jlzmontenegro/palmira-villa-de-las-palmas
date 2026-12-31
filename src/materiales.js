@@ -47,7 +47,7 @@ export function materiales(sueloTex,box){
   const std=o=>new T.MeshStandardMaterial(Object.assign({color:0xffffff,roughness:.9,metalness:0,envMapIntensity:1},o));
   // Fachadas: ventanas, puertas, rejas, persianas y techos dibujados en el fragmento
   MAT.edif=parche(std({side:T.DoubleSide}),{id:'edif',u:{tLad:{value:TX.lad},tTej:{value:TX.tej},tCon:{value:TX.con},tGra:{value:MAT.tGra=atlasGraf()},tMur:{value:MAT.tMur=atlasMural()}},
-    cabV:`attribute vec4 aM,aI;varying vec4 vM;flat varying vec4 vI;flat varying vec3 vR;invariant gl_Position;`,v:`vM=aM;vR=vec3(floor(aI.y/16.),floor(aI.w/16.),step(63.5,aI.z));vI=vec4(aI.x,mod(aI.y,16.),mod(aI.z,64.),mod(aI.w,16.));`,
+    cabV:`attribute vec4 aM,aI;varying vec4 vM;flat varying vec4 vI;flat varying vec3 vR;`,v:`vM=aM;vR=vec3(floor(aI.y/16.),floor(aI.w/16.),step(63.5,aI.z));vI=vec4(aI.x,mod(aI.y,16.),mod(aI.z,64.),mod(aI.w,16.));`,
     cabF:`varying vec4 vM;flat varying vec4 vI;flat varying vec3 vR;uniform sampler2D tLad,tTej,tCon,tGra,tMur;float gEmi,gRug,gMet;vec3 gEc;vec3 gNt;float gNk;
       // Colores anotados casa por casa
       vec3 real(float k){k=floor(k+.5);if(k<1.5)return vec3(.80,.80,.785);if(k<2.5)return vec3(.79,.74,.60);if(k<3.5)return vec3(.64,.57,.46);if(k<4.5)return vec3(.82,.62,.14);if(k<5.5)return vec3(.68,.45,.16);if(k<6.5)return vec3(.80,.33,.08);if(k<7.5)return vec3(.42,.27,.19);if(k<8.5)return vec3(.50,.22,.14);if(k<9.5)return vec3(.60,.055,.05);if(k<10.5)return vec3(.66,.10,.32);if(k<11.5)return vec3(.42,.61,.73);if(k<12.5)return vec3(.06,.15,.42);if(k<13.5)return vec3(.46,.66,.24);if(k<14.5)return vec3(.06,.28,.14);return vec3(.075,.078,.085);}
@@ -118,7 +118,7 @@ export function materiales(sueloTex,box){
     emi:`totalEmissiveRadiance+=gEc*gEmi;`});
   // En Mac no se usa: algunos controladores redondean distinto en cada pase y las fachadas parpadean.
   // Pase previo de profundidad (evita sombrear fachadas tapadas); las barandas caladas se excluyen
-  MAT.pre=new T.MeshBasicMaterial({colorWrite:false,side:T.DoubleSide,polygonOffset:true,polygonOffsetFactor:1,polygonOffsetUnits:24});MAT.pre.onBeforeCompile=s=>{s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nattribute vec4 aI;invariant gl_Position;').replace('#include <project_vertex>','#include <project_vertex>\nif(aI.y>3.5&&aI.y<4.5||aI.y>9.5&&aI.y<10.5)gl_Position=vec4(2.,2.,2.,1.);')};MAT.pre.customProgramCacheKey=()=>'pre';
+  MAT.pre=new T.MeshBasicMaterial({colorWrite:false,side:T.DoubleSide,polygonOffset:true,polygonOffsetFactor:1,polygonOffsetUnits:24});MAT.pre.onBeforeCompile=s=>{s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nattribute vec4 aI;').replace('#include <project_vertex>','#include <project_vertex>\nif(aI.y>3.5&&aI.y<4.5||aI.y>9.5&&aI.y<10.5)gl_Position=vec4(2.,2.,2.,1.);')};MAT.pre.customProgramCacheKey=()=>'pre';
   // Calzada: asfalto con parches, tierra, adoquín; mojado con reflejo planar
   const sueloV={cabV:`attribute vec4 aM,aI;varying vec4 vM;varying vec4 vI;`,v:`vM=aM;vI=aI;`};
   const MOJ=`{float mo=uMoj;if(mo>.01){vec4 rr=texture2D(uRuido,vPW.xz*.045);float ch=smoothstep(.66-.14*mo,.76-.12*mo,rr.r)*mo*gLiso;diffuseColor.rgb*=1.-.36*mo;roughnessFactor=mix(roughnessFactor,.30,mo*.6);roughnessFactor=mix(roughnessFactor,.04,ch);gCh=ch;}}`;

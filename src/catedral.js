@@ -96,7 +96,7 @@ export function catedral(I,d){const W=21,L=60,s=new Sala(W,L,YS,{pared:CL,piso:[
   s.c(-a+.45,0,6.25,.5,.95,1.9,NG,ME);for(let i=0;i<24;i++){const x=-a+.30+(i%3)*.16,z=5.45+(i/3|0)*.23;g.cil([x,.95,z],[x,1.03,z],.035,.035,7,[.45,.03,.03]);if(i%4)g.cil([x,1.03,z],[x,1.08,z],.012,.002,5,[1,.65,.2],LU)}
   // velones que guardan la espada
   s.vel=[[-3.3,-18.75,y],[3.75,-18.75,y],[-a+1.35,6.25,0]].map(([x,z,h])=>{s.cil(x,h,z,.10,.20,OR,ME,.12,12);s.cil(x,h+.1,z,.95,.045,OR,ME,.05,10,0);g.cil([x,h+1.02,z],[x,h+1.10,z],.13,.13,12,OR,ME);s.cil(x,h+1.10,z,.62,.075,[.80,.78,.70],LI,.07,12,0);return {x,z,y:h+1.80,on:0}});s.vel.forEach((v,i)=>s.punto(v.x+(i>1?.7:0),v.z+(i<2?.7:0),'Encender el velón',()=>I.vela(i),{r:1.3}));
-  s.punto(0,-19.6,'Mirar el altar',()=>I.altar(),{r:1.2,n:'altar'});s.cripta=[0,-14.9];s.punto(2.1,b-1.3,'Leer el horario de misas',()=>I.dice('Aviso','Misas: siete de la mañana, doce del día y seis de la tarde.',4),{r:1.1});g.caja(2.35,1.6,b-.08,.7,.95,.04,MD,MA);g.caja(2.35,1.6,b-.11,.58,.82,.02,[.80,.78,.70]);
+  s.punto(0,-19.6,'Mirar el altar',()=>I.altar(),{r:1.2,n:'altar'});s.cripta=[0,-13.2];s.punto(2.1,b-1.3,'Leer el horario de misas',()=>I.dice('Aviso','Misas: siete de la mañana, doce del día y seis de la tarde.',4),{r:1.1});g.caja(2.35,1.6,b-.08,.7,.95,.04,MD,MA);g.caja(2.35,1.6,b-.11,.58,.82,.02,[.80,.78,.70]);
   misa(I,s);return s}
 function ventanaAb(g,ab,t,y){const w=.07;for(const [q,r] of [[0,.05]]){sup(g,(u,v)=>ab(t+(u-.5)*2*w*1.6,y+v*1.9,4.95),4,1,[1,1,1],VT);tubo(g,[ab(t-w*1.6,y,4.9),ab(t-w*1.6,y+1.9,4.9),ab(t+w*1.6,y+1.9,4.9),ab(t+w*1.6,y,4.9),ab(t-w*1.6,y,4.9)],r,TR)}}
 // Templete de mármol del altar mayor, con la Virgen en el nicho
