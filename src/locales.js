@@ -41,7 +41,7 @@ export function disco(I,d){const g=I.g,J=g.J,K=!!d.karaoke,A=K?[.75,.10,.30]:[.0
   for(let i=0;i<6;i++)s.cil(-1+cos(i*PI/3)*3.6,4.68,.4+sin(i*PI/3)*3.6,.30,.13,NG,ME,.13,12,0);s.cil(-1,4.5,.4,.5,.015,GS,ME,.015,6,0);
   // tarima del DJ o del karaoke
   arco(s,-1,-9,0,3.4,-PI/2,PI/2,0,.34,[.06,.05,.07],LI,K?0:1);arco(s,-1,-9,3.36,3.42,-PI/2,PI/2,.10,.16,A,LU,0);s.pl.push?.([-3.6,1.6,-9,-6.2,.34]);
-  if(K){s.cil(-1,.34,-7.0,1.25,.015,GS,ME,.015,8,0);s.cil(-1,1.59,-7.0,.10,.035,NG,ME,.035,10,0);G_.caja(-1,2.6,-8.9,3.6,1.9,.08,NG,ME);s.letra('♪  Y en la villa de las palmas…',-1,2.9,-8.84,0,3.3,.42,'#1a0a24','#ffd76a');s.letra('amaneció otra vez',-1,2.35,-8.84,0,3.3,.36,'#1a0a24','#ffffff')}
+  if(K){s.p(-1,-7.30,0,'joven',{...(g.mis.cara['Wílmer']||{}),y:.34,ps:23});s.cil(-1,.34,-7.0,1.40,.015,GS,ME,.015,8,0);s.cil(-1,1.74,-7.0,.10,.035,NG,ME,.035,10,0);G_.caja(-1,2.6,-8.9,3.6,1.9,.08,NG,ME);s.letra('♪  Y en la villa de las palmas…',-1,2.9,-8.84,0,3.3,.42,'#1a0a24','#ffd76a');s.letra('amaneció otra vez',-1,2.35,-8.84,0,3.3,.36,'#1a0a24','#ffffff')}
   else{arco(s,-1,-9.3,1.5,2.1,-.9,.9,.34,1.38,[.05,.05,.06],LI);arco(s,-1,-9.3,2.10,2.13,-.9,.9,.5,1.25,B,LU,0);for(const k of [-.7,.7]){s.cil(-1+k,1.38,-7.55,.05,.22,NG,ME,.22,20,0);s.cil(-1+k,1.43,-7.55,.012,.17,AC,ME,.17,20,0)}G_.caja(-1,1.44,-7.5,.34,.10,.30,GS,ME);s.p(-1,-8.35,0,'gorra',{y:.34,c1:NG,pat:0,ps:7})}
   for(const k of [-1,1]){s.c(-1+k*4.2,0,-7.7,1.0,1.9,.8,NG,LI);for(const y of [.5,1.35])G_.cil([-1+k*4.2,y,-7.32],[-1+k*4.2,y,-7.27],.32,.32,22,[.09,.09,.10],LI)}
   // barra en curva con estantería iluminada

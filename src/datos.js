@@ -33,7 +33,7 @@ export async function cargar(prog){
   const pts=a=>{const r=[];for(let i=0;i<a.length;i+=2)r.push(a[i]/10,a[i+1]/10);return r};
   M.aceras=ca.aceras.map(a=>{const p=pts(a[1]);let L=0;const s=[0];for(let i=2;i<p.length;i+=2){L+=Math.hypot(p[i]-p[i-2],p[i+1]-p[i-1]);s.push(L)}return {w:Math.abs(a[0])/10,s:s,lado:Math.sign(a[0]),p,L}});
   M.cebras=ca.cebras;M.pares=ca.pares;
-  M.semaforos=ca.semaforos.map((s,id)=>{const ps=[];for(let i=0;i<s[3].length;i+=3)ps.push({x:s[3][i]/10,z:s[3][i+1]/10,brazo:s[3][i+2]});return {id,n:s[0],x:s[1]/10,z:s[2]/10,ps,des:(id*13.7)%44}});
+  M.semaforos=ca.semaforos.map((s,id)=>{const ps=[];for(let i=0;i<s[3].length;i+=3)ps.push({x:s[3][i]/10,z:s[3][i+1]/10,brazo:s[3][i+2],dx:s[4]?.[i/3*2]/100,dz:s[4]?.[i/3*2+1]/100});return {id,n:s[0],x:s[1]/10,z:s[2]/10,ps,des:(id*13.7)%44}});
   M.zonas=lu.zonas.map(z=>{const p=pts(z[2]);let x=0,y=0;for(let i=0;i<p.length;i+=2){x+=p[i];y+=p[i+1]}if(z[1]==='Parque Bolívar'){const n=p.length/2;for(let i=0;i<p.length;i+=2){p[i]+=(p[i]-x/n)*.10;p[i+1]+=(p[i+1]-y/n)*(p[i+1]<y/n?.24:.08)}}return {k:z[0],n:z[1],p,dep:z[3],x:x/(p.length/2),z:y/(p.length/2)}});
   M.lugares=lu.lugares.map(l=>({n:l[0],c:l[1],x:l[2]/10,z:l[3]/10,nx:l[4]===undefined?null:l[4]/100,nz:l[5]/100,w:l[6]/10,y:(l[7]||342)/100,h:(l[8]||0)/100,sa:(l[9]||7)/100}));
   M.arboles=[];for(let i=0;i<lu.arboles.length;i+=4)M.arboles.push({x:lu.arboles[i]/10,z:lu.arboles[i+1]/10,t:lu.arboles[i+2],s:lu.arboles[i+3]/20});
