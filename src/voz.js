@@ -1,6 +1,6 @@
 // Voces: lee en voz alta los diálogos con las voces en español del navegador. Cada personaje conserva su tono.
 const {min,max,random:az}=Math;
-const ELLA=/^(Abuela|Doña|Señora|Inspectora|La |Yuli|Marcela|Luz|Yuliana|Paola|Gloria|Daniela|Viviana|Leidy|Carolina|Esperanza|Tatiana|Nancy|Madre|Mamá|Funcionaria|Secretaria|Odontóloga|Enfermera|Doctora|Profesora|Cajera|Vecina|Central|Mujer|Clienta|Psicóloga|Recepcionista|Bibliotecaria|Monja|Rectora|Mesera)/;
+const ELLA=/^(Abuela|Doña|Señora|Inspectora|La |Yuli|Marcela|Luz|Yuliana|Paola|Gloria|Daniela|Viviana|Leidy|Carolina|Esperanza|Tatiana|Nancy|Madre|Mamá|Funcionaria|Secretaria|Odontóloga|Enfermera|Doctora|Profesora|Cajera|Vecina|Central|Mujer|Clienta|Psicóloga|Recepcionista|Una señora|Carmenza|Camila|Coordinadora|Directora|Bibliotecaria|Monja|Rectora|Mesera)/;
 export const FEM=['mujer','flaca','chica','senora'];
 // Tono y velocidad de los que más hablan
 const PER={'Abuela Rosa':[1.0,.84],'Doña Nubia':[.95,.92],Yuli:[1.18,1.04],'Inspectora Rentería':[.92,1.0],'La Flaca':[1.08,1.1],'Doña Gladys':[.96,.9],Andrés:[1.0,1.03],'El Mono':[1.14,1.12],'Don Hernán':[.78,.88],Kevin:[1.32,1.1],Chucho:[.88,1.0],'El Doctor':[.72,.86],Samir:[1.08,1.08],'Sargento Duque':[.80,.98],'Padre Emilio':[.84,.86],Central:[1.0,1.1]};
