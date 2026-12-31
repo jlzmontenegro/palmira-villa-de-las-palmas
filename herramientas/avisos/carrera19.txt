@@ -39,7 +39,7 @@
 // ── Carrera 19 occidental, calles 36 a 41 ──
 1075.7 -603.3|Tiendas D1||#f4f4f4 #c91f2b|1.4 1.2 3.0 -1|panel 4
 1075.3 -611.8|Pinturas JR||#f0a022 #2a3f97|3.8 .65 2.2 -1.7|panel 4 0 brocha
-1075.3 -611.8|Barber Shop||#eef1f4 #1b1d22|2.8 .65 2.2 2.2|panel 2 0 tijeras
+1075.3 -611.8|Jhon Black|Barber Shop|#eef1f4 #1b1d22 #d9dde2|2.8 .85 2.2 2.2|panel 4 1 tijeras
 1071.1 -699.8|Lenis|Ventas al por mayor y al detal|#e8eef5 #e0531f #2c5fb0|3.6 1.1 2.95 7.5|panel 1
 1070.8 -715.6|Fast System|Servicio técnico|#d5222b #ffffff|3 .7 2.2 0|panel 4 0 celular
 1070.7 -718.9|Papelería Lenis||#f2e82a #1b1b1b #f4f4f0|3.8 .95 2.95 0|panel 4 0 papel
@@ -166,3 +166,70 @@
 1082.7 -959.8|||#eef0f0 #1c1d20|2.6 .85 2.95 -2.3|panel 0 0 moto
 1082.5 -968.1|Taller y Vulcanizadora||#3a1414 #e9c23a|3.2 .9 2.95 2.7|panel 1 0 llanta
 1082.5 -968.1|Motos||#d9d83a #1c1d20 #4f9f6a|5 1.05 2.95 -1.9|panel 1 8 - esq=-1
+1077.9 -551.9|Piolín|Pollos y asados al carbón|#c9203a #ffffff #f0b52c|7 1.7 2.95 0|panel 3 1 pollo
+1077.7 -559|Forros Motos La 19|Forros · Cascos · Chalecos|#2b2c2e #d3e02b|5.6 1.1 2.95 0|panel 4 1 casco esq=1
+1076.9 -578.8|Drogas La Economía|Superbaratas · Droguería · Superbaratas|#f0d9a8 #b3201f #2f7d36|5.4 1.1 2.95 0|panel 4 1 - esq=-1
+1076.6 -586|ServiMovil||#1e2a24 #4fd08a|4.6 1.3 2.95 -1|panel 4 0 celular
+1074.8 -620|Extracciones y Tornillos La 19||#d3203f #f4e23a #f0c92e|3.2 1.5 2.95 -2|panel 0 1 llave
+1074.8 -620|DF Technology||#33253f #cfe08a|2.6 1.05 3.0 1.6|panel 2 0 celular
+1074 -636.2|Tinoco|Papelería · Cacharrería|#f4f4f2 #1f3f8f #f3d02a|6.6 1.5 2.95 0|panel 2 1 papel
+1073.5 -646.4|El Palacio del Cosmético|Angie · Belleza y salud|#2a2024 #e6cf9a #8a6d3a|5 1.15 2.95 -3|panel 2 1
+1073.5 -646.4|MiMoto||#1f1a22 #e8dc3a|3.6 1.2 2.95 4|valla 1 0 moto
+1073 -654.9|Coma Rico|Asadero|#cfe8b8 #c8323a #e8d84a|2.8 1.2 2.95 -.6|valla 0 2 pollo
+1073.9 -659.3|Gane Palmira||#3b2a7f #ffffff #2f6da8|3 1.2 2.95 0|panel 1 2
+1072.4 -667.2|Peluquería La 19|Unisex|#f3f3f1 #d8687c|4.2 .8 2.95 0|pintado 3 0 tijeras
+1072.1 -672.8|Xpertos Store House||#2a2129 #ffffff|4.6 1 2.95 0|panel 0 0
+1083.7 -269.9|||#cfe6ee #1c1d20|3 1 2.95 0|panel 0 0 ropa
+1083 -254.4|A.R. Isaza|Servicio técnico|#3a2a78 #f2e63a #5a48a8|2.7 1.1 2.95 0|panel 4 1 bici
+1082.8 -251.5|Bicicletas|Repuestos originales|#3a2a78 #ffffff #5a48a8|2.7 1.1 2.95 0|panel 1 1
+1082.1 -237.3|Humbert Gym||#1a1a1d #ffffff|7.4 1.4 2.95 0|panel 1 0
+1081.7 -224.7|||#2f8a4a #ffffff|2 .7 2.3 0|panel 0 0
+1081.2 -219.6|Ferretería Apolo||#e38a24 #b01f28 #1c1d20|5.2 1.1 2.95 0|panel 3 0 martillo
+1081.2 -219.6|FERRETERÍA||#eceade #17181a|3.4 .9 4.15 .6|valla 0 5
+1070.7 -215.9|MotoCorp||#e9e9e7 #26272a #c5242e|3 .95 2.95 0|panel 0 0 llanta
+1080.8 -211.4|Salsamentaria Éxito||#f2f0ec #c2264a #e6d83a|5 .9 2.95 0|panel 3 1
+1080.6 -206.5|||#1f3f6a #ffffff #c5243a|3.6 .8 2.95 0|panel 0 7
+1080.3 -201.6|ForroStars|Forros · Cascos · Lujos · Accesorios|#b81e38 #ffffff #1a1a1d|5 1.1 2.95 0|panel 1 1 casco
+1079.8 -191.4|Almacén Taller||#f0f1ee #c5262e|5.2 .95 2.95 0|panel 4 3 moto
+1082.9 -162.4|San Nicolás|Compra y venta de motos|#26262a #f0a8bc #ececec|6.6 1.2 2.95 0|panel 2 1 moto
+1081.8 -167.9|Consignataria||#26262a #f0a8bc|3.6 1.2 2.95 0|panel 2 0 -
+1087.1 -150.2|DistriQuímicos|de Occidente|#4fb4d8 #17305c #ffffff|3.6 1.2 2.95 -1.4|panel 4 1 gota
+1091.7 -136.3|MONTALLANTAS||#27408f #f2dc2a|.5 2.4 .6 -5|vertical 0
+1087.7 20.5|Sarangel||#2b2c2f #f0f0ee|3 1.1 2.95 0|panel 4 0 moto
+1087.2 38.8|||#2f7d56 #ffffff|4.4 .8 2.95 1|valla 0
+1086.1 48|Tecnicentro||#3f3a94 #ffffff #9a9ca4|5.2 1.3 3.05 -2|panel 4 1 moto
+1086.1 48|SOAT a crédito||#1a1a1c #e0343c #f2d42a|3.4 .8 2.95 3|panel 4 0 moto
+1084.3 63.8|Muebles Cristina|Innova tu estilo de vida|#efe6c0 #4a4a48 #6fbf5a|8 1.2 2.95 5.5|panel 2 7
+1092.3 -629.5|||#f1f1ec #77787a #e3cf3a|2.6 .9 2.95 -.6|panel 0 8
+1092.7 -623.2|Avisos Publicitarios||#f4f4f0 #1b1b1d|3.6 1 2.95 0|panel 3 0 fruta
+1092.9 -618.4|Droguería J&B|La 19 · Trabajamos por su salud|#2a63a8 #ffffff #c9252e|2.7 1.15 2.95 1|panel 2 7 cruz
+1093.2 -613.5|Motos JyC Adarve|Llantas y accesorios · Mecánica|#4aa83a #111214 #f0e232|4.6 1.5 2.95 0|panel 1 1 llanta
+1093.9 -600|Restaurante Amistad China||#27408f #f4f2ee #d3263a|6.8 1.5 2.95 0|panel 2 7 carne
+1094.2 -593.9|Donde el Paisa|Moto servicio|#c6d83a #1c1d20|3.6 1 2.95 0|panel 3 0 moto
+1094.5 -589.2|Llavería La 19|Un servicio rápido y preciso|#f0d22c #1a1a1c|2.5 1.1 2.95 0|panel 0 0 llave
+1094.6 -586|Repuestos Colombia||#c5202c #ffffff|3.4 .7 3.75 0|panel 4 0 moto
+1094.6 -586|Repuestos||#c5202c #ffffff|3.4 .7 2.95 0|panel 4 0 llanta
+1094.8 -581.8|Moto Crazy|Venta de repuestos|#19191b #e85a9a #2a2a2d|3.6 1.1 2.95 0|panel 3 1 casco
+1095.1 -577.5|La Bodega del Helado||#f4f4f2 #d8468c #3a7fc0|4.4 1 2.95 0|panel 4 1 - esq=1
+1095.5 -560.1|La Rebaja Plus|Droguería|#f3cf2a #c2217f|8.6 1.1 2.95 0|panel 4 6 - esq=-1
+1094.9 -551.3|||#c62a30 #ffffff|4.4 .5 2.62 0|toldo 0
+1095.2 -544.1|Taller Ciclo Gómez||#f2f2ef #17181a|2.8 .9 2.95 0|panel 0 0 bici
+1096.6 -540.8|Ciclo Isaza||#d8a92a #1b1b1b|3.6 .85 2.95 0|panel 0 0 bici
+1096.6 -540.8|Ciclo Isaza||#d8a92a #1b1b1b|2.8 1.4 4.3 0|valla 4
+1096.9 -536.5|Jerry Motos||#222126 #f2f2f2 #d8622a|4.6 1.5 2.95 0|panel 3 2 moto
+1096.9 -531.1|Casa Linda||#d8e23a #1c1d1b|2.6 1.1 2.95 -.6|panel 2 0 casa
+1097.5 -524.8|Placer Erótico||#efdfe6 #c21f5a #c9286a|3.6 .85 2.95 0|panel 3 1
+1097.6 -518.5|Fullmotos||#6a63a8 #ffffff|4.4 .75 3.8 0|panel 1 0 llanta
+1097.6 -518.5|Fullmotos||#c5232c #ffffff #ececec|4.6 .8 2.95 0|panel 4 2 moto
+1097.8 -513.7|Zona Motos||#f0f0f0 #17181a #77787a|4.2 1 2.95 0|panel 1 3 casco
+1098 -509.4|||#3a3d46 #ffffff|4 .7 2.65 -.4|toldo 0
+1118.4 -73|Ciclo García Palmira|Bicicletas · Accesorios y servicios|#25272a #b8d84a #1a1b1d|5.6 .9 2.95 0|panel 0 1 bici
+1118.1 -56.4|Accesorios para moto||#16171a #cfd6ee|4 .7 2.65 0|toldo 4
+1118.1 -50.7|Ciclo Taller El Paisa||#c9d8c0 #1f4a4a|5 .8 2.95 0|pintado 0 0 bici
+1117.6 -34.3|||#c81f2a #f2cf2a|1 1.9 3.0 5|vertical 0 5
+1116.2 -17.1|||#ecebe4 #26302c|5.4 .6 2.95 0|panel 0
+1114.6 -3.4|AlquiEquipos|Ferretería · Alquiler de equipos|#f3f2f0 #c8283a #d8742a|5.4 1.4 2.95 0|panel 4 1 martillo
+1113.7 3.7|Moto Express||#cf222e #ffffff|4.6 1 2.95 1|panel 2 3 moto
+1110.8 27.5|||#d84f9e #ffffff #8fd0b0|4.6 1 2.95 0|panel 0 8
+1108.1 50.2|Moto Sport||#c6202c #ffffff #2fa58a|4 1.1 2.95 1.6|panel 4 2 moto
+1108.1 50.2|||#1d1d1f #f0f0ee|2.4 .8 2.95 -2.2|panel 0 0 casco
