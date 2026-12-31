@@ -1,0 +1,168 @@
+// ── Carrera 19 occidental, calles 32 a 36 ──
+1083 -302|JM Isaza||#8b8f92 #1b1d20 #c79a2b|2.9 .7 2.95 -2.8|panel 4 8
+1083.3 -309.2|Conexiones|Corresponsal bancario|#4b2a7b #b8e04a #f2f2f2|4.5 .95 2.95 0|panel 1 1
+1083.4 -313.7|Vitrielectrorremates La 19||#d42027 #ffffff #f6d21f|5.4 .95 2.95 0|panel 1 1
+1082.2 -335.1|Almacén El Pintor|Pinturas|#d7e021 #2f6b2a #1d1d1f|3.6 .95 2.95 0|panel 5 0 brocha
+1082.2 -338|Pollos El Sabor||#d3212a #ffffff #f3c21b|3 .8 2.95 0|panel 0 0 pollo
+1083 -342.1|Moto Potencia Palmira|Repuestos y servicio técnico|#cf1f26 #ffffff #16181c|3.7 .95 2.95 0|panel 0 0 moto
+1077 -348|Yamazuki||#f4f4f4 #c01f26|1.7 .8 3.0 -.92|panel 1
+1077 -348|Tornillos, tuercas y algo más||#23262b #e5d52b|1.7 .8 3.0 .92|panel 4
+1083.2 -354|Repuestos y Llantas||#d3202b #ffffff #1d2a5e|3.8 1.45 2.95 -1.6|panel 4 1 llanta
+1083.2 -354|PELUQUERÍA||#f0562a #17181b|.45 1.9 .8 .6|vertical 0
+1083.1 -360.5|Multidrogas|Palmira|#ef6a63 #ffffff #f7b5ae|5.6 1.2 2.95 0|panel 6 0 cruz
+1083.5 -385.9|La Mancha Roja||#b5231c #f5d13a|1.9 .62 2.2 -3|panel 3
+1083.5 -385.9|Corresponsal bancario||#1f4f9c #ffffff|2.6 .55 2.2 -.4|panel 5
+1083.5 -385.9|Corresponsal bancario||#f3b61b #1b1b1d|3 .55 2.2 2.8|panel 5
+1083.2 -394.4|Moto Center||#e9e6e0 #23262b #c9252b|3.8 1.15 3.05 -.3|panel 1 3 llanta
+1083.2 -394.4|REPUESTOS||#d8431f #ffffff|.45 1.9 .8 2.4|vertical 0
+1083 -401|Paisa|Moto, auto|#1d1f22 #ffffff|2.6 1.3 1.0 1|pintado 1
+1082.9 -405.9|Comida criolla y algo más||#f4f4f2 #1b1d22 #5fb7c4|2.8 .55 2.95 0|panel 4
+1083.1 -410.6|Acqua|Experience|#4a2e86 #ffffff #8f6fd0|4 .8 3.0 0|panel 2 0 gota
+1082.5 -420.4|El Porvenir||#1f7a3d #f4d21f|5.6 1 2.72 0|toldo 0
+1082.3 -425.8|||#dfeef2 #3a7f95|2.7 1.1 3.0 0|panel 0 0 casa
+1082.1 -431.8|Gane Palmira||#3b2f8f #ffffff #2a8fd6|5.7 1.1 2.95 0|panel 1 2
+1081.7 -446.6|Remates Medellín||#f3f3f1 #a01f6b|5.5 .65 2.95 0|panel 4 0 - esq=1
+1080.7 -470.5|Buñuelos Pan|Panadería · Pastelería|#a8161d #ffffff #f4c531|4.6 2.1 2.95 0|valla 3 5 pan
+1080.5 -478.9|Chiqui Motos||#2f7a3a #e9efe2|4.2 1.1 3.0 0|panel 0
+1079.8 -493.9|Drogas La Economía|Superbaratas · Droguería · Superbaratas|#f0e3c2 #b3201f #2f7d36|6.6 .95 2.95 0|panel 4 1
+1078.3 -500.5|Champion's Motos||#17181b #f2f2f2 #c9255a|4.4 1.3 2.95 0|panel 0 1 casco
+1080.1 -505.5|Los Calvos||#233a8f #ffffff|4.2 .5 4.15 0|panel 4
+1080.1 -505.5|Repuestos · Multimarcas||#1f3f9e #ffffff #c9252e|6 1 2.95 0|panel 1 0 moto
+1079.4 -511|Mas 19|Almacén y compraventa|#1a1b1d #e6df2a|5.3 1.05 3.0 0|panel 4 0 caja
+1079.2 -515.3|Miscelánea Carbonell||#f4f2ee #c2201f|5.6 .6 3.0 0|panel 0
+1079.1 -519.3|Moto Accesorios Pipe|Repuestos para moto|#e2452f #ffffff #e9e9e7|2.8 2.2 3.0 0|valla 4 7
+1078.9 -524.9|Almacén Shark|Cascos · Lujos · Guantes|#17181a #d98a2b #d8c33a|5 1.15 3.0 0|panel 3 0 casco
+1078.6 -532.4|Efecty||#f5b51c #1b1b1b|3 .5 2.2 -2.4|panel 6
+1079.7 -538.8|||#f4f4f2 #27418f #b7212d|2.6 1 2.72 .4|toldo 0 6
+1079.7 -538.8|BARBERÍA||#f4f4f2 #1b1c1f|.4 1.9 .7 -1.6|vertical 0
+1078.2 -544.4|Barbería Identidad||#2a2d2e #e8e8e4|1.8 1.2 2.95 0|panel 3 0 bigote
+// ── Carrera 19 occidental, calles 36 a 41 ──
+1075.7 -603.3|Tiendas D1||#f4f4f4 #c91f2b|1.4 1.2 3.0 -1|panel 4
+1075.3 -611.8|Pinturas JR||#f0a022 #2a3f97|3.8 .65 2.2 -1.7|panel 4 0 brocha
+1075.3 -611.8|Barber Shop||#eef1f4 #1b1d22|2.8 .65 2.2 2.2|panel 2 0 tijeras
+1071.1 -699.8|Lenis|Ventas al por mayor y al detal|#e8eef5 #e0531f #2c5fb0|3.6 1.1 2.95 7.5|panel 1
+1070.8 -715.6|Fast System|Servicio técnico|#d5222b #ffffff|3 .7 2.2 0|panel 4 0 celular
+1070.7 -718.9|Papelería Lenis||#f2e82a #1b1b1b #f4f4f0|3.8 .95 2.95 0|panel 4 0 papel
+1070.7 -722.4|La Feria del Pañal||#e8f0ea #d7263d #7cc68d|3 .7 2.2 0|panel 4 0 bebe
+1070.5 -728.9|El Boom de la Belleza|Domicilios|#1a1b1d #f2f2f2|3.8 .85 3.0 0|panel 4
+1069.7 -733.8|Moto Juanes|Mecánica en general|#1d1d1f #e8a11c|2.9 .9 3.0 -1.3|panel 0 0 moto
+1070.3 -740.3|||#1a1b1c #d94b7f|3 1.1 3.0 0|panel 0 0 llanta
+1070 -756.5|Lenis Cascos y Calcomanías|Taller de motos|#a81c1f #ffffff #1a1a1c|6.6 1 2.95 0|panel 1 0 casco
+1070 -756.5|Multipagos||#f0e04a #1d1d1d|2.4 .8 4.05 -2|panel 4
+1069.8 -764.3|Maxi Papas||#f0e6c8 #c4221f #f0b51f|2.5 1.05 3.0 -2|panel 4 0 hamburguesa
+1069.8 -764.3|Bicisaza||#1b1c1f #ffffff #d6252b|3.3 1.05 3.0 1.3|panel 0 0 bici
+1069.7 -770.5|Darsalud|Droguería · Domicilios|#2f7cc0 #ffffff #c9252e|4.8 .95 2.95 0|panel 2 0 cruz esq=1
+1068.3 -815.5|Motopartes La 19|Toma el control de tu camino|#e9edf0 #c9252e #2b5ea8|3.7 2 3.0 0|valla 1 1 llanta
+1068.2 -820.5|Motopartes||#2b5fb8 #ffffff|2.7 .95 3.0 0|panel 0 0 moto
+1068.1 -824.8|Elías Club||#2b2a2a #d9d4c4|4.6 .8 2.95 0|panel 2
+1068 -830.4|Pintumotos|Almacén y taller|#b51f26 #f3e9d5 #17181a|5.6 .9 2.95 0|panel 0 0 brocha
+1067.6 -838.3|Llantas|Instalación gratis|#17181a #e9e9e9|3.8 .95 3.0 0|panel 0 0 llanta
+1067.5 -841.9|PVC y Acabados La 19||#23407c #f0f2f5|3.9 1.2 3.0 0|panel 5 0 casa
+1064.9 -848.3|Compraventa Mi Tío|Dinero inmediato|#f1e8c4 #1c1c1c #c4222b|5.4 2.4 3.4 0|panel 4 1 caja
+1064.9 -848.3|Compraventa||#c3212a #ffffff|5.4 .48 2.88 0|panel 4
+1065.4 -859.5|42°||#8f1d1c #f4f2ee|3.8 1.05 3.0 0|panel 4 0 botella
+1064.4 -872.6|Go Motos|Llantas y repuestos|#17181b #f4f4f4 #d3202a|4.6 1 2.95 -5|panel 1 0 llanta
+1064.4 -872.6|Servimotos La 19|Centro de diagnóstico|#f3f4f5 #2a4fa0 #cf2430|5 1.15 2.95 1.5|panel 4 5
+1066.1 -891.9|Cascos y Accesorios||#2a5a2e #e9f7d0|5.4 1.2 2.95 0|panel 3 3 casco
+1065.8 -899.5|Alumvidrios X Metros||#e5cf45 #2b7d4b|3 1 3.0 0|panel 4
+1065.7 -904|Taller D&D|Repuestos nuevos y usados|#1b1c1e #e8e8e8 #c9252e|3.4 1.05 3.0 0|panel 2 0 llave
+1066.3 -914.8|Pintugamas|La tienda del color|#e6d84a #d3302d|3 .95 3.0 0|panel 4 0 brocha
+1065.2 -918|Ander' Pollo||#2a2c2e #f2f2ee|3.8 1 3.0 0|panel 2 0 pollo
+1065.1 -921|Gane Palmira||#2f3b39 #d9d24a|3 .85 3.0 0|panel 1
+1064.9 -927.2|||#e9cf22 #1b1b1d|3 1.1 3.0 0|panel 0 0 rayo
+1064.8 -930.2|Tornitodo La Japonesa||#2a2c30 #f1f1ee|3 1.1 3.0 0|panel 4
+1065.4 -932.9|Punto Repuestos Hogar||#f3f3f1 #c9252e #e2571f|2.4 1.4 3.0 0|valla 3 1
+1064.5 -938.6|GM||#e4552f #ffffff|2.8 1.1 3.2 0|panel 4 0 casa
+1064.1 -951.3|Químicos del Valle||#3fa9d6 #ffffff|4.3 1 2.95 0|panel 5 0 gota
+1063.8 -958.1|Gama Motos|Calcomanías|#1c1d20 #f2f2f2 #d0222d|7.4 1.4 2.95 0|panel 1 0 casco
+1063.6 -965.8|Mundial de Repuestos||#d8c25a #23428f|5.4 .9 3.0 0|panel 4 0 llave esq=1
+// ── Carrera 19 oriental, calles 32 a 36 ──
+1098.6 -497.5|||#2f9b62 #ffffff|5.8 1 2.72 0|toldo 0
+1098.9 -490.9|Multimarcas||#1d1e20 #c3d92c #e0447f|5 .95 2.95 0|panel 3 0 llanta
+1099.2 -485.6|Ferresoluciones La 19|Materiales para construcción|#d2271f #f7d12a #f3efe4|4.3 1.25 3.0 0|panel 0 1 martillo
+1099.5 -478.2|Asumotos|Repuestos|#c81f2c #ffffff|4.4 2 3.0 0|valla 4 0 moto
+1099.8 -472.9|Pollo Rico||#f3ead0 #c5261f #f0b51f|3.6 .9 3.0 0|panel 3 0 pollo esq=1
+1100.9 -454.9|Moteros|Tienda motera|#1f5fb0 #f2f2f2 #c3202b|6 1.15 3.0 0|panel 1 0 casco
+1101.1 -446.6|Repuestos y Accesorios||#c9281f #ffffff|3 1.05 2.95 1.3|panel 4 0 llave
+1101.3 -440.3|La Casa de la Piñata|Punto de fábrica|#2aa7c9 #f7e23a #d9388e|5.2 1.5 2.95 0|panel 3 1 pinata
+1101.5 -434.5|Frescampo|Fruver La 19 · Domicilios|#e9f3dc #d4262f #4c9a3b|3.5 1.5 3.0 1.5|panel 4 1 fruta
+1101.5 -434.5|||#27489c #ffffff|3.8 1 2.6 1.5|toldo 0
+1101.7 -427.5|Tecnimotos||#232528 #f3d31e|3.7 .95 3.0 0|panel 4 0 moto
+1101.9 -422.6|Remates La Nacional|Esmaltes, gafas, balones y mucho más|#f3eef0 #e0408b|5 1.15 3.0 0|panel 0 0 ropa
+1102.5 -407.1|Motos Las Palmas||#2f9a45 #f4f4f0|5.6 .95 2.95 0|panel 4 0 moto
+1102.5 -407.1|Motos Las Palmas||#f1f0f4 #6a4fb0 #d9402f|5.2 1.2 9.6 0|valla 1 1
+1102.8 -399.7|Del Pacífico Ltda.|Distribuidor de aluminio|#1f6b3e #e9e6d2|5.4 .85 2.95 0|panel 2
+1103.2 -387|Pollos y Parrilla Mi Cali||#e0438a #ffffff|3.2 1 3.0 -8|panel 3 0 pollo
+1103.2 -387|||#b3182d #ffffff|8 1 2.72 4|toldo 0
+1104.1 -362.3|Venta de Repuestos|Para todas las motos|#1c1e22 #f2f2f0 #8fb3ae|6 1.1 3.0 0|panel 4 3 casco
+1104.3 -351.9|Celumanía||#141416 #f4f4f4 #e0559a|5 1.05 3.0 2|panel 1 0 celular
+1104.5 -332.3|Estanco La Cava La 19||#b3202a #f4f0e6|4.6 .9 2.95 0|panel 4 0 botella esq=1
+1104.6 -294.2|Celulares y accesorios||#d2421f #ffffff|3 1 2.72 -3|toldo 5
+1104.6 -294.2|Droguería Farmacenter||#1f86c9 #ffffff #f0642d|5 .85 2.95 2.5|panel 4 0 cruz
+1104.1 -269.9|||#1c1b1b #ffffff|3.4 1.2 2.95 0|panel 0 0 carne
+1103.5 -259.1|Salón de Eventos La Cascada||#bfe3d0 #1f6b52 #c22a3a|3.7 1.4 3.1 -.6|panel 4
+1103.5 -259.1|||#25459f #ffffff|5 1.2 2.95 4|panel 0 0 moto
+1103 -249.5|Patitas y Aletas||#f4f4f2 #1c1c1e #e0559a|3.1 1.15 2.95 1|panel 2 0 huella
+1102.7 -244.7|Para tu bebé||#8fd0ea #d83a80|3.2 1.15 2.95 0|panel 3 0 bebe
+1101.4 -222.8|||#d8481f #f6d23a|2.8 .8 3.0 -1.5|panel 0 0 pollo
+1100.7 -210|Gane Palmira||#3a2f86 #ffffff #2382bf|5.8 1.2 2.95 1|panel 1 2 - esq=1
+1100.2 -197.1|Hamburguesa|Salchipapa|#f3e6ea #d8285f|5.2 1.3 3.0 0|valla 3 0 hamburguesa
+1112.2 -142.7|Agro Buitrón||#f4f5f7 #2a4a9c|2.8 1.3 3.0 0|panel 4 0 - esq=1
+1118.3 -67.6|CicloLópez||#141517 #f4f4f4|4.4 .65 2.95 0|panel 1 0 bici
+// ── Carrera 19 junto a la calle 37, oriental ──
+1091.7 -640.9|Vidrio Alumi La 19||#2b3f9c #f3e020|3.1 .85 3.0 -1.3|panel 4
+1091.7 -640.9|Moto||#e8dc2a #17181b|2.5 .85 3.0 1.65|panel 1 0 moto
+1091.5 -645.7|||#e9ece9 #1c1d20 #3aa889|2.8 1.0 3.0 0|panel 0 5 casco
+// ── Carrera 19 oriental, calles 37 a 41 ──
+1091.1 -653.8|||#f1f1ef #c3222c|2.4 1.1 3.0 1.6|panel 0 0 llanta
+1091.1 -653.8|Droguería Zapharma|A tu servicio|#2f7fc0 #ffffff #1f5fa0|3.2 1.1 3.0 -1.35|panel 5 1
+1090.5 -664|PS Publistickers|Calcomanías|#1a1a1c #e5532a #d9c52a|2.1 1.1 3.0 1.75|panel 1
+1090.5 -664|Forros Racing|Cascos · Lujos · Accesorios|#17181a #f1f1f1 #55565a|2.9 1.15 3.0 -1.3|panel 1 1
+1090 -673|Pinturas La Perla||#f1f0ec #c9402f|3.6 .75 2.2 -1.6|pintado 5 0 brocha
+1090 -673|Poliéster · Lacas · Esmaltes · Vinilos||#f1f0ec #2a3f97|2.6 .5 2.2 2|pintado 3
+1091 -697.9|Lujos y Accesorios||#e9efe9 #2c5a4a|4.6 .85 2.95 5|panel 3 0 moto
+1091 -697.9|MG||#f0c92b #23408f|1.3 1.1 1.0 2.6|pintado 4
+1091 -697.9|Ferrieléctric Zamora|Materiales para construcción|#f2f2f2 #22509b #d9432b|3.2 .95 2.95 .6|panel 5 1
+1091 -697.9|Taller de motos||#1b1b1d #f0dc3a #f2f2f2|2.7 .85 2.95 -3|panel 0 5
+1091 -697.9|||#1f9a63 #ffffff|3.4 1 2.6 -6|toldo 0
+1090.4 -717.3|Ferremuelles||#ef9a24 #c4302a|4.4 .8 2.9 0|panel 4
+1090.2 -724|Imperial La 19||#1d1512 #e6b75a|3.4 1 3.0 2|panel 2 0 botella
+1090.2 -724|Pintu Center||#f1f3f5 #22508f #e5a227|3.5 1.1 3.0 -1.95|panel 3 1
+1089.8 -735.6|Celumanía|Celulares y accesorios|#17181a #f2f2f2|4 1 3.0 4.9|panel 1 0 celular
+1089.8 -735.6|||#3f9fd8 #ffffff|2.8 1.1 3.35 .6|panel 0 0 huella
+1089.8 -735.6|||#1f9a63 #ffffff|4.2 1 2.62 .4|toldo 0
+1089.8 -735.6|||#eef0ee #2f6b3a|3.4 .8 3.35 -4.8|panel 0 0 ropa
+1089.8 -735.6|||#1f9a63 #ffffff|3 1 2.62 -5.4|toldo 0
+1089.6 -745.5|El Chuzo D' Toño||#f0dc2a #1b1b1b|3.7 1.15 3.1 0|valla 0
+1089.3 -754.1|Miscelánea|Chapas · Llaves · Papelería|#3f3f97 #f3f0c8 #2f8fc0|3.5 1.3 2.9 0|panel 3 1
+1088.9 -766|Panadería · Pastelería||#d86a2a #7a1f14 #c22a22|5.6 .95 2.95 0|panel 4 7
+1088.8 -771.3|La Rosa||#c22a22 #ffffff #e9a03a|4.8 .95 2.95 0|panel 2 1 - esq=-1
+1088.7 -790|Lujos y Accesorios||#1b1c1c #d9e0dc|5.4 .8 2.95 0|panel 1 0 casco esq=1
+1088.3 -794.8|||#e9ece6 #c9303a|2.4 1 3.0 0|panel 0 0 moto
+1088 -799.3|Moto Repuestos Concha||#1c1d20 #ece23a|2.6 1.05 3.0 0|panel 4 0 moto
+1087.7 -804|Ferro Andamios Unión|Venta de materiales para construcción|#ecdf2f #23408f|4.6 1.05 2.95 .4|panel 0
+1087.3 -809.9|Gama Calcomanías|Personalización · Diseño|#c9213a #ffffff|2.55 1.3 3.0 -1.35|valla 5
+1087.3 -809.9|Gama Publicidad|Impresión gran formato|#2a2b30 #e9e9ec|2.55 1.3 3.0 1.35|valla 5
+1087.3 -809.9|Calcomanías personalizadas||#17181a #f0f0f0|2.55 .55 2.4 -1.35|panel 1
+1086.7 -824.9|Gama Motos|Cascos, accesorios y repuestos|#eef0f2 #d0222d|5.2 1.15 2.95 6|panel 1 0
+1086.7 -824.9|Bicicletas|Para todos|#1d2025 #e88ab4|3.4 1.2 2.95 -1.6|panel 3 0 bici
+1086.7 -824.9|||#2c9c8c #1d6f64|4.6 1.3 2.8 -6.3|pintado 0
+1086.3 -838.8|Clínica de Golpes y Rayones||#1c1d1f #f2f2f2 #b9d43a|4.3 1.2 2.95 2.4|panel 1 5
+1086.2 -848.4|Moto Imperio||#2a4fa3 #ffffff|3.6 .8 2.9 2.1|panel 4
+1086.2 -848.4|La Ricura Paisa|Restaurante|#3a2f86 #f3df3a #c9262f|3.9 1.1 3.0 -2.1|panel 2 1
+1084.7 -866.8|Siete Motos||#4fc82f #17181a|2.6 1.05 3.0 0|panel 4
+1085.7 -870.9|Mega Motos|Repuestos y accesorios para moto|#1f6bb0 #f0913a|4.8 1.9 3.0 0|panel 1
+1084.5 -875.4|Taiper|Impresión digital|#e8df2a #17181a|4 1.1 2.95 0|panel 1 0 - esq=-1
+1085 -892.4|||#eceeec #3a3a3a|5.6 1.05 3.0 0|panel 0
+1084.8 -898.1|Moto Shop||#c9d84a #1c1d20 #17181a|3.7 1 3.0 0|panel 1 5 llanta
+1083.6 -901.7|Licores y Abarrotes La 40||#eceeee #1c1d20 #c4232f|2.9 .8 3.0 0|panel 5
+1084.5 -907.4|Tienda Cardio||#2fa9c0 #17181a|2.4 1 3.0 .3|panel 4
+1084.5 -907.4|Asadero Brasas||#cf2a30 #ffffff|3 1 3.0 -2.5|panel 3
+1084.5 -907.4|||#d8402f #ffffff|2.2 .7 2.35 2.75|panel 0 0 moto
+1084.3 -914.1|||#1d2a22 #a9c99a|2.8 .6 2.6 1|panel 0
+1082.9 -952.8|Tapilujos||#1a1516 #e84a5a|2.8 1.2 3.0 1.45|valla 1
+1082.9 -952.8|Calcomanías||#35b8b0 #f2e23a #e0408b|2.85 1.2 3.0 -1.45|panel 3 5
+1082.7 -959.8|Tienda Sanglo||#e02f86 #ffffff|3 .8 2.95 1.9|panel 4
+1082.7 -959.8|||#eef0f0 #1c1d20|2.6 .85 2.95 -2.3|panel 0 0 moto
+1082.5 -968.1|Taller y Vulcanizadora||#3a1414 #e9c23a|3.2 .9 2.95 2.7|panel 1 0 llanta
+1082.5 -968.1|Motos||#d9d83a #1c1d20 #4f9f6a|5 1.05 2.95 -1.9|panel 1 8 - esq=-1

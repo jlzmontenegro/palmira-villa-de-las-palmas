@@ -1,0 +1,6 @@
+import z from 'node:zlib';import fs from 'node:fs';
+const b=z.gunzipSync(fs.readFileSync('datos/edificios.bin.gz')),d=new DataView(b.buffer,b.byteOffset,b.length);let o=4;const N=d.getUint32(0,true);export const B=[];const G=new Map();
+for(let q=0;q<N;q++){const i=d.getInt16(o,true),e=d.getInt16(o+2,true),n=d.getUint16(o+4,true);o+=6;for(let k=0;k<n;k++){const s=d.getUint8(o),pi=d.getUint8(o+1),P=[];for(let t=0;t<s;t++)P.push([i*250+d.getInt16(o+6+t*4,true)/20,e*250+d.getInt16(o+8+t*4,true)/20]);o+=6+s*4;const X=P.map(p=>p[0]),Y=P.map(p=>p[1]);const c={id:B.length,pi,P,x0:Math.min(...X),x1:Math.max(...X),y0:Math.min(...Y),y1:Math.max(...Y)};B.push(c);for(let u=Math.floor((c.x0-1)/40);u<=Math.floor((c.x1+1)/40);u++)for(let v=Math.floor((c.y0-1)/40);v<=Math.floor((c.y1+1)/40);v++){const w=u+','+v;(G.get(w)||G.set(w,[]).get(w)).push(c)}}}
+export const dist=(P,f)=>{let m=9e9;for(let t=0;t<P.length;t++){const A=P[t],C=P[(t+1)%P.length],x=C[0]-A[0],y=C[1]-A[1],u=Math.max(0,Math.min(1,((f[0]-A[0])*x+(f[1]-A[1])*y)/(x*x+y*y||1)));m=Math.min(m,Math.hypot(A[0]+x*u-f[0],A[1]+y*u-f[1]))}return m};
+export const toca=f=>(G.get(Math.floor(f[0]/40)+','+Math.floor(f[1]/40))||[]).filter(c=>dist(c.P,f)<.12);
+export const gana=(c,F)=>F.find(f=>f[0]>c.x0-1&&f[0]<c.x1+1&&f[1]>c.y0-1&&f[1]<c.y1+1&&dist(c.P,f)<.12);
