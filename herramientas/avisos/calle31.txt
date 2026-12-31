@@ -1,0 +1,103 @@
+// Calle 31, carreras 29 a 25 (fotos del 23 de septiembre de 2021)
+80.2 -61.9|El Castillo|Casino|#c9bfae #c0202c #3a2a22|6 1 3 1|panel 4 0
+90.8 -59.8|Solo Barberos||#141414 #ffffff #d8c23a|4.6 1 2.95 -1.5|panel 0 0 tijeras
+90.8 -59.8|Audifarma||#f6f6f4 #3a4148|2.6 1 2.95 2.4|panel 6 0
+98.7 -58.7|ELA||#f4f5f7 #8f959b|5 1.2 3 0|panel 5 0
+105.3 -58.4|Nutrición & Vida|Deportivos y nutrición|#e8622a #ffffff #5a9a30|2.4 .9 2.95 -1.1|panel 3 1
+105.3 -58.4|Fu Hao China|Restaurante|#e9ecd8 #c0282c #2c6a3a|2.2 .9 3.1 1.3|panel 2 7
+111.4 -57.8|Los Amigos|Café Bar|#1c1414 #e8b84a #ffffff|3.4 .9 3.3 -.6|panel 2 0 copa
+111.4 -57.8|||#1f3f9c #ffffff|6 .9 2.6 -.2|toldo 0
+118.6 -56.2|Bancamía||#7a1530 #ffffff|7 .7 3 .3|panel 6 0
+125.6 -55|TeleMeliz|Sala de internet|#b02a86 #ffffff #ffe14a|2.3 .75 2.95 -1.8|panel 5 7
+125.6 -55|Solución Inmediata|Créditos|#f2d62a #c0282c #2a7a34|3.3 .9 2.95 1.2|panel 4 1
+131.57 -54.17|Credi-Pensiones||#e4e4e2 #c0202c #1a1a1a|3.8 1 2.95 -.8|panel 1 8
+137.2 -54.7|Tenedores & Sabores|Asadero y restaurante|#d8a02a #ffffff #7a1a18|4.4 1 2.95 0|panel 3 1 pollo
+142.32 -52.7|Super Kumis|Desde 1960|#f4f4ee #3a8a2c #6ab42c|2.2 1 3 0|panel 3 5
+121.63 -43.22|Óptica Clinigafas|Nuestra misión, tu visión|#f2f5f7 #24508c #24508c|4 1.1 3.3 0|panel 6 0
+125.7 -40.4|Parqueadero|Antojitos & Café|#f2c21a #141414 #141414|2.4 .8 3.1 0|panel 0 6 moto
+135.2 -39.6|Café Bar Macallan||#141414 #ffffff|6.2 .9 2.98 0|panel 2 0
+147.9 -38.3|Balcón del Café||#d9cba6 #7a4a2a #7a4a2a|4.8 .9 3.4 0|panel 2 5
+107.5 -44.8|Servicios Postales|El servicio de envíos|#2a2f7c #ffffff #f2b01a|5 1.4 3 -.5|panel 5 0 papel
+172.6 -33.9|Calzatodo||#d01a34 #ffffff|4.4 .9 2.95 0|panel 6 0
+178.6 -34.2|Movistar||#2a9ad8 #ffffff|3.6 .95 2.95 1|panel 6 0 celular
+186.2 -33.3|Sin Fronteras|Viajes a todo destino|#1f3f8c #ffffff #ffe14a|3.4 1.1 3 0|panel 3 1
+176.03 -47.63|Mundo Bolsos||#b9ad98 #2a2a2a|5 1 2.95 0|panel 3 0
+176.03 -47.63|PerfumeX||#1c1a1e #d8c8e0|2.4 .7 2.95 6|panel 3 0
+189.32 -45.97|Tu Kasa||#3a3b3e #f4f4f4 #5aa43a|4.4 1 2.95 -1.5|panel 3 1 casa
+215.15 -42.75|Cheng|Fotocopias|#2a9ab8 #ffffff #e8482a|3.2 1.1 2.95 0|panel 0 2
+222.5 -41.85|||#1c2f6a #ffffff|4.4 .9 2.6 0|toldo 0
+228.88 -41.05|Juguetería||#ffffff #d8303a #2a7ad8|5 1 2.95 0|panel 0 5 pinata
+246.25 -38.9|Route 66||#2a2b2e #f2d62a|5 1 2.95 4|panel 0 0 esq=1
+267.73 -24.95|Tennis & Tennis||#8d8578 #f6f6f4|6 1 2.95 -2|panel 1 0
+275.4 -23.8|Gepcol|Agente comercial|#d0202c #ffffff|2.7 .9 2.95 0|panel 6 0 celular
+282.1 -22.8|Compraventa Palmira|Dinero inmediato en joyas y motos|#e8485a #1a1a1a #ffffff|6 1.2 2.95 0|panel 4 7
+289.7 -18.7|Parqueadero||#f2d21a #141414 #141414|3.4 .9 3 0|panel 4 7 moto
+299.1 -17|Gane|Servicios Palmira|#22348c #ffffff #ffffff|6.6 1 2.95 0|panel 1 2
+305.3 -16.2|Summer Store||#1a1a1a #38b0a8 #e8622a|2.7 .9 2.95 0|panel 0 0 ropa
+308.3 -15.7|Cristian's|Joyería|#141414 #f4f4f4 #d8c23a|2 .8 2.95 0|panel 3 0
+311.1 -15.2|Fox Sport||#1a1a1a #f4f4f4|2.8 .85 2.95 0|panel 1 0 ropa
+311.1 -15.2|Barber Shop Fox||#4a4c50 #ffffff|2.8 .7 5.6 0|panel 6 0 tijeras
+324.1 -13.2|Servicio Técnico|Celulares|#9ac0cc #1f3a5c #1f3a5c|2.6 .8 2.95 0|panel 4 0 celular
+329.9 -16.33|Bocorocco|Shoes|#f4f4f4 #6a6a6c #d0204a|6 1.4 4 0|panel 5 1
+339.13 -15.05|Papatoes||#c8202c #ffffff|2.2 .9 2.95 4.6|panel 6 0
+339.13 -15.05|Tienda Sprinfiel||#34363a #d8d8d6|3.4 1.1 2.95 1.2|panel 4 5
+339.13 -15.05|Quest||#5a3a2e #d8d8d8|3.8 .8 2.95 -3.4|panel 5 0
+274.57 -34.8|Kan Can|Jeans|#2c2a30 #d83a5c #ffffff|4.6 1.2 2.95 -7|panel 2 0 esq=-1
+274.57 -34.8|Galax||#3a2a3e #ffffff|5 .8 2.95 2|panel 5 0 ropa
+291.95 -32.4|Electronics||#e88a2a #2a2a6a|3 .8 2.95 3|panel 0 0 celular
+302.88 -30.88|Casino||#f4f4f2 #6a6a6c #d0202c|6.6 1.5 3.4 0|panel 5 8
+322 -31.8|Novacentro|¡Aquí brillas tú!|#b8503a #2a2a2a #ffffff|2.8 .8 4.2 0|panel 5 0
+337.15 -26.1|Locomotora||#3a2428 #ffffff #d0204a|4.6 .9 2.95 -7|panel 4 5
+337.15 -26.1|Azúcar||#2c3040 #d8d8de|3.6 1 2.95 7|panel 6 0 ropa esq=1
+365.1 -24.3|Medical House||#24308a #ffffff|8 .8 2.95 0|panel 5 0 cruz esq=-1
+373.2 -23.2|Tecno Elite||#e4e6e8 #1f4a6a #1f8a8a|4.4 1.1 3 0|panel 6 0 celular
+379.15 -20.27|Salud Visual|Médica|#4a3a6a #ffffff #f0a0b0|2.4 1.1 2.95 -1.6|panel 6 5
+379.15 -20.27|San Antonio|Floristería|#f6f6f4 #2a2a2a #2a2a2a|2.7 1 2.95 1.5|panel 2 0
+393.6 -18.28|Fandango|Fashion & Style|#33333c #ffffff #ffffff|6 1.3 2.95 0|panel 4 0
+404.85 -16.7|PC Mobile||#7a6a62 #ffffff|3.6 .8 2.95 -3|panel 6 0 celular
+404.85 -16.7|Ultracell|Un mundo de celulares|#2a2c30 #7ad42a #ffffff|4.4 .9 2.95 1.6|panel 1 0 celular
+404.85 -16.7|Makawe|Barbershop Pub|#5a6a9a #ffffff #ffffff|4.4 1.3 4.2 1.6|panel 0 0 tijeras
+424.6 -13.97|Parqueadero||#f2d21a #141c4a #141c4a|2 .8 2.95 -1.4|panel 0 0 moto
+424.6 -13.97|Desk|La calidad|#2a2022 #e03040 #ffffff|2.2 1 2.95 1.8|panel 3 0 ropa
+433.3 -12.75|Génesis|Juguetería y piñatería|#bfe4ec #d83a8c #2a7a4a|3.4 1.2 2.95 -3.2|panel 3 1 pinata
+433.3 -12.75|J&H|Ropa exclusiva|#38b0d0 #e02848 #ffffff|4.2 1.1 3 2|panel 3 0 ropa
+360.65 -13.45|Domicilios||#2a5fa8 #ffffff|3.4 .8 2.95 2|panel 5 0 cruz
+383.8 -10.3|Pupila|Lentes y relojería|#2f9a4a #ffffff #ffffff|4.6 1 2.95 0|panel 0 0
+392.4 -9|Tienda K Sport||#d8421a #ffffff|5.4 .9 2.6 0|toldo 5
+397.4 -3.2|Parqueadero San Andrés||#e8c81a #141414 #141414|3 .9 2.95 0|panel 0 8 moto
+404.4 -2.9|Monturas|Gafas y lentes|#3a4a8c #ffffff #ffffff|4 .9 2.95 0|panel 0 0
+412.4 -6.3|Linda Fashion|Te viste a la moda|#34343a #e8e4dc #e8e4dc|4 1.1 2.95 2.6|panel 3 0 ropa
+412.4 -6.3|Oral Fresh|Clínica odontológica|#6a3a8c #ffffff #ffffff|4.2 1 2.95 -2.6|panel 5 1
+422.7 -4.9|Golden Heart|Jeans|#2a2024 #d8b04a #ffffff|3.8 .9 2.95 0|panel 3 5 ropa
+432.7 -3.5|Muminita|Diseño infantil|#f0dc3a #d8308c #d8308c|2.9 1 3.7 1.6|panel 3 1 bebe
+432.7 -3.5|Andi Cueros|Reparación de calzado|#d8b84a #5a2a1a #5a2a1a|2.9 .9 2.95 -2|panel 2 1
+432.7 -3.5|||#8a6cc8 #ffffff|3 .9 2.6 1.6|toldo 0
+// Calle 31, carreras 25 a 23
+452.7 1|Sonomarcas||#d8321f #ffffff|7 1.3 2.95 0|panel 4 5
+465.8 2.9|X2|Ropa deportiva|#2a2a2e #ffffff #ffffff|3.8 1 2.95 0|panel 4 1 ropa
+474.7 5.9|Bebé Landia|Moda infantil|#e85aa8 #ffffff #ffe14a|4 1.2 2.95 -2|panel 4 1 bebe
+474.7 5.9|Parqueadero||#f2d21a #141414 #141414|3 .8 2.95 4|panel 0 6 moto
+487.4 7.6|Caprichos||#e4e2de #8f959b|3 .8 2.95 4.6|panel 3 0 ropa
+487.4 7.6|KC Colección||#f088b8 #6a5a2a|3.4 .8 2.95 1.2|panel 6 0
+487.4 7.6|Kreativa Diseños||#ececea #2a2a2a|3 .8 2.95 -2.1|panel 2 0 casa
+487.4 7.6|Restaurante||#d8d8d6 #3a3a3a|2 .7 2.95 -4.8|panel 6 0
+487.4 7.6|Astro Plaza|Sala de negocios|#2a6a9a #ffffff #ffe14a|7 1.4 4.3 0|panel 5 2
+501.6 10.8|Inte|Construimos futuro|#f2e01a #1f8ab8 #1f8ab8|7.5 1.7 3.3 0|panel 1 1
+513.9 11.9|Soluciones Printer|Servicio técnico|#26282c #d8d8d8 #ffe14a|4.4 1.1 3 0|panel 0 1 papel
+511.1 -2.5|Super Inter||#f2f3f5 #5a7a90|7 1.6 3.2 0|panel 4 0
+527.38 -5.22|Parqueadero El Edén||#f2f2f0 #2a2a2a|2.7 .9 2.95 0|pintado 4 0
+543.92 -1.4|Soundbarrier||#f0f0ee #2a2550|5.6 .85 2.0 0|panel 5 0
+551.2 0|Spain|Audio & Lighting|#141414 #ffffff #ffffff|3 1 2.6 -2|panel 2 5
+551.2 0|Clínica de Calzado|Andrea|#e8b02a #3a2a1a #3a2a1a|3.4 1 2.7 2|panel 2 0
+558.3 -2.9|Electrónica||#8ad0dc #c0282c|3 .8 2.95 0|panel 4 0 rayo
+577 -0.5|Cenal|Técnicos laborales|#b8d030 #2a2a5a #2a2a5a|8 1.1 3.1 0|panel 4 1
+597.3 6.9|Surti Mascotas||#e8622a #ffffff|3.2 .9 2.9 2|panel 4 0 huella
+605.2 8.1|Servicio Técnico|Computadores y sonido|#3a3a7a #ffffff #5ad0c8|4 1.1 2.95 1.4|panel 5 1
+616.4 6.3|Celsia||#e8482a #ffffff|5.4 .9 2.95 -3.2|panel 5 0
+616.4 6.3|Casa Blanca|Panadería y pastelería|#7a3a2a #ffffff #f2c21a|5.8 1.1 2.95 3.2|panel 3 1 pan
+640.4 11.6|Sagrada Familia|Institución Educativa|#f0f0ee #2a3a7a #2a3a7a|3 .8 3 0|panel 2 0
+545.03 12.72|Clínica de Calzado||#f2f2ee #2a2a3a|3.4 1 2.6 0|pintado 2 0
+573.88 16.63|Astro|Plaza comercial|#2a2a55 #ffffff #c8d82a|5 1.3 .9 0|pintado 5 1
+585.78 18.25|Liceo Moderno||#c8204a #ffffff|6 1 2.9 0|panel 0 0
+597.45 19.83|Hogar Geriátrico|Mejor Vivir|#e4e8f4 #3a3a9a #3a3a9a|5 1.2 2.75 0|panel 5 1 casa
+642.78 26|Odontología||#dfe8ee #b83a6a|2.8 .8 2.7 0|panel 3 0 cruz
