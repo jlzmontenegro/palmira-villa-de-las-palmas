@@ -5,7 +5,7 @@ const V=`varying vec2 vUv;void main(){vUv=uv;gl_Position=vec4(position.xy,0.,1.)
 export class Post{
   constructor(r,U){this.r=r;this.U=U;this.q=new T.Mesh(new T.PlaneGeometry(2,2));this.q.frustumCulled=false;this.e=new T.Scene();this.e.add(this.q);this.c=new T.OrthographicCamera(-1,1,1,-1,0,1);
     const m=(f,u,o={})=>new T.ShaderMaterial(Object.assign({uniforms:u,vertexShader:V,fragmentShader:'varying vec2 vUv;\n'+f,depthTest:false,depthWrite:false,toneMapped:false},o));
-    this.uM={uInv:{value:new T.Matrix4()},uPrev:{value:new T.Matrix4()},uCam:{value:new T.Vector3()},tDep:{value:null},tCol:{value:null},tVol:{value:null},uSM:{value:new T.Matrix4()},tSom:{value:null},uPx:{value:new T.Vector2()},uMB:{value:0},uVol:{value:1},uPV:{value:18},uAO:{value:1},uSolC2:{value:new T.Vector3()},...U};
+    this.uM={uInv:{value:new T.Matrix4()},uPrev:{value:new T.Matrix4()},uCam:{value:new T.Vector3()},tDep:{value:null},tCol:{value:null},tVol:{value:null},uSM:{value:new T.Matrix4()},tSom:{value:null},uPx:{value:new T.Vector2()},uMB:{value:0},uVol:{value:1},uPV:{value:18},uAO:{value:1},uSV:{value:0},uSolC2:{value:new T.Vector3()},...U};
     const pos=`uniform mat4 uInv;uniform vec3 uCam;uniform sampler2D tDep;uniform vec2 uPx;vec3 mundo(vec2 u,float z){vec4 p=uInv*vec4(vec3(u,z)*2.-1.,1.);return p.xyz/p.w;}float ign(vec2 p){return fract(52.9829189*fract(dot(p,vec2(.06711056,.00583715))));}`;
     // luz volumétrica (marcha por el mapa de sombras) + oclusión ambiental
     this.mV=m(`precision highp sampler2DShadow;uniform sampler2DShadow tSom;uniform mat4 uSM;uniform float uVol,uAO;uniform int uPV;`+pos+`
@@ -13,10 +13,10 @@ export class Post{
         if(uVol>.5){float M=min(D,130.);int N=uPV;for(int i=0;i<N;i++){float t=M*(float(i)+j)/float(N);vec4 q=uSM*vec4(uCam+v*t,1.);vec3 c=q.xyz/q.w;float l=1.;if(c.x>0.&&c.x<1.&&c.y>0.&&c.y<1.&&c.z<1.)l=texture(tSom,vec3(c.xy,c.z-.0006));s+=l;}s=s/float(N)*M/130.;}
         float ao=1.;if(uAO>.5&&z<.99999&&D<160.){vec2 e=1./uPx;vec3 px=mundo(vUv+vec2(e.x,0.),texture2D(tDep,vUv+vec2(e.x,0.)).r)-P,py=mundo(vUv+vec2(0.,e.y),texture2D(tDep,vUv+vec2(0.,e.y)).r)-P;vec3 qx=P-mundo(vUv-vec2(e.x,0.),texture2D(tDep,vUv-vec2(e.x,0.)).r),qy=P-mundo(vUv-vec2(0.,e.y),texture2D(tDep,vUv-vec2(0.,e.y)).r);if(dot(qx,qx)<dot(px,px))px=qx;if(dot(qy,qy)<dot(py,py))py=qy;vec3 n=cross(px,py);n/=max(length(n),1e-9);float R=clamp(uPx.y*.9/D,3.,uPx.y*.11),o=0.;for(int i=0;i<12;i++){float a=(float(i)+j)*2.39996,r=R*sqrt((float(i)+.5)/12.);vec2 u=vUv+vec2(cos(a),sin(a))*r*e;vec3 q=mundo(u,texture2D(tDep,u).r)-P;float l=max(length(q),1e-4);o+=max(dot(q/l,n)-.08,0.)*smoothstep(2.2,.4,l);}ao=1.-min(o/12.*1.9,.8);}
         gl_FragColor=vec4(s,ao,0.,1.);}`,this.uM);
-    this.mC=m(`uniform sampler2D tCol,tVol;uniform mat4 uPrev;uniform float uMB,uVol;uniform vec3 uSolC2;`+pos+CIELO+`
+    this.mC=m(`uniform sampler2D tCol,tVol;uniform mat4 uPrev;uniform float uMB,uVol,uSV;uniform vec3 uSolC2;`+pos+CIELO+`
       void main(){float z=texture2D(tDep,vUv).r;vec3 P=mundo(vUv,z);vec4 c0=clamp(texture2D(tCol,vUv),0.,6e4);if(isnan(c0.r+c0.g+c0.b))c0.rgb=vec3(.05);vec3 c=c0.rgb;
         if(uMB>.01&&c0.a>.5){vec4 q=uPrev*vec4(z>=1.?uCam+normalize(P-uCam)*5000.:P,1.);vec2 pu=q.xy/q.w*.5+.5;vec2 ve=(vUv-pu)*uMB;float l=length(ve*uPx);if(l>.8){ve*=min(1.,46./l);float w=1.,j=ign(gl_FragCoord.xy)-.5;for(int i=0;i<9;i++){vec4 s=texture2D(tCol,vUv+ve*((float(i)+.5+j)/9.-.5));float k=step(.5,s.a);c+=s.rgb*k;w+=k;}c/=w;}}
-        vec4 vo=vec4(0.);{vec2 e=2./uPx;for(int i=0;i<4;i++)vo+=texture2D(tVol,vUv+(vec2(float(i&1),float(i>>1))-.5)*e)*.25;}
+        vec4 vo=vec4(0.,1.,0.,1.);if(uSV<1.5){vec2 e=2./uPx,b=vUv;/* luz del cuadro anterior: se busca donde estaba ese punto */if(uSV>.5){vec4 q=uPrev*vec4(z>=1.?uCam+normalize(P-uCam)*5000.:P,1.);b=q.xy/q.w*.5+.5;}vo=vec4(0.);for(int i=0;i<4;i++)vo+=texture2D(tVol,b+(vec2(float(i&1),float(i>>1))-.5)*e)*.25;}
         vec3 v=P-uCam;float D=length(v);v/=D;if(z<1.){c*=vo.g;vec3 ex;vec3 in_=dispersa(normalize(vec3(v.x,max(v.y,.02),v.z)),D,ex);c=c*ex+in_;}
         if(uVol>.5){float co=dot(v,uSol);float ph=.0796*(1.-.5)/pow(1.5-1.414*co,1.5);c+=uSolC2*ph*vo.r*(.020+.022*uBruma+uLlu*.02);}
         gl_FragColor=vec4(min(c,vec3(400.)),1.);}`,this.uM);
@@ -43,7 +43,7 @@ export class Post{
   p(m,t){this.q.material=m;this.r.setRenderTarget(t);this.r.render(this.e,this.c)}
   aplica(cam,sol,dt,mb){const r=this.r,u=this.uM,vp=new T.Matrix4().multiplyMatrices(cam.projectionMatrix,cam.matrixWorldInverse);u.uInv.value.copy(vp).invert();u.uPrev.value.copy(this.pri?vp:this.prevVP);this.prevVP.copy(vp);u.uCam.value.copy(cam.position);u.tDep.value=this.rt.depthTexture;u.tCol.value=this.rt.texture;u.tVol.value=this.rv.texture;u.uMB.value=mb;
     const sm=sol.shadow.map?.depthTexture;u.uVol.value=sm&&this.cfg.vol?1:0;u.uPV.value=this.cfg.pv||18;u.tSom.value=sm||null;u.uSM.value.copy(sol.shadow.matrix);u.uAO.value=this.cfg.ao?1:0;
-    const ac=r.autoClear;r.autoClear=true;if(sm)this.p(this.mV,this.rv);this.p(this.mC,this.rc);
+    const ac=r.autoClear;r.autoClear=true;/* sin luz volumétrica ni oclusión la pasada sobra; en media va cada dos cuadros */const nada=!u.uVol.value&&!u.uAO.value,sal=!nada&&this.sv&&!this.cfg.ao&&!this.pri;u.uSV.value=nada||!sm?2:sal?1:0;if(sm&&!nada&&!sal)this.p(this.mV,this.rv);this.p(this.mC,this.rc);
     let s=this.rc;this.uB.p.value=1;for(const b of this.bl){this.uB.t.value=s.texture;this.uB.e.value.set(1/s.width,1/s.height);this.p(this.mD,b);this.uB.p.value=0;s=b}
     this.uE.t.value=this.bl.at(-1).texture;this.uE.a.value=this.ex[0].texture;this.uE.k.value=this.pri?1:1-Math.exp(-dt*1.6);this.p(this.mE,this.ex[1]);this.ex.reverse();
     r.autoClear=false;for(let i=this.bl.length-1;i>0;i--){this.uB.t.value=this.bl[i].texture;this.uB.e.value.set(1/this.bl[i].width,1/this.bl[i].height);this.p(this.mU,this.bl[i-1])}
