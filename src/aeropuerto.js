@@ -78,7 +78,7 @@ export class Aeropuerto{
       if(!this.R){this.R=R;this.s=0}let s=this.s,i=1;const cer=J&&!J.lejos&&hypot(J.x-a.position.x-sin(a.rotation.y)*24,J.z-a.position.z-cos(a.rotation.y)*24)<13;if(!cer)this.s=s+=dt*12;else this.t-=dt;for(;i<R.length;i++){const l=hypot(R[i][0]-R[i-1][0],R[i][1]-R[i-1][1]);if(s<l){x=R[i-1][0]+(R[i][0]-R[i-1][0])*s/l;z=R[i-1][1]+(R[i][1]-R[i-1][1])*s/l;h=Math.atan2(R[i][0]-R[i-1][0],R[i][1]-R[i-1][1]);break}s-=l}if(i>=R.length){this.R=null;this.t=0;x=X;z=z0}v=12;const dh=Math.atan2(sin(h-a.rotation.y),cos(h-a.rotation.y));h=a.rotation.y+max(-dt*.45,min(dt*.45,dh))}
     a.visible=true;a.position.set(x,Y+y,z);a.rotation.order='YXZ';a.rotation.set(-c,h,0);a.updateMatrix();
     if(J){const d=hypot(x-J.x,z-J.z,y);this.son(d,v,x-J.x,z-J.z);if(y<3&&v>25&&d<9&&!this.go){this.go=1;setTimeout(()=>this.go=0,4000);const g=this.g;g.J.salud=min(g.J.salud,1);g.hud.aviso('¡Pista activa!','Casi te lleva un avión',3,'mal')}}}
-  son(d,v=0,dx=0,dz=0){const g=this.g;g.son.turbina?.(d>2600?null:d,v>14?1:.35,d?max(-.8,min(.8,-(dx*cos(g.cy)-dz*sin(g.cy))/(d+20))):0)}
+  son(d,v=0,dx=0,dz=0){const g=this.g;g.son.turbina?.(d>2600?null:d,v>14?1:.35,{x:g.J.x+dx,y:g.J.y+Math.sqrt(max(4,d*d-dx*dx-dz*dz)),z:g.J.z+dz})}
 }
 
 // ── Interior ──

@@ -20,8 +20,8 @@ export class Helicoptero{
     // reflector
     const no=g.sol?Math.max(0,1-g.sol.intensity/4):0,k=min(1,dt*2.2);this.lx+=(tx-this.lx)*k;this.lz_+=(tz-this.lz_)*k;const on=no>.25&&!fuga;this.lz.visible=this.mc.visible=on;if(on){const gy=alt(this.lx,this.lz_),A=new T.Vector3(this.x,this.y+.6,this.z),B=new T.Vector3(this.lx,gy,this.lz_),L=A.distanceTo(B);this.lz.position.copy(A).add(B).multiplyScalar(.5);this.lz.scale.set(5,L,5);this.lz.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),A.clone().sub(B).normalize());this.lz.material.uniforms.k.value=.035*no;this.mc.position.set(this.lx,gy+.12,this.lz_);this.mc.scale.setScalar(5);this.mc.material.uniforms.k.value=5*no}
     if(this.ve&&J.est>=5&&!g.cine){this.tS-=dt;if(this.tS<=0){this.n=(this.n??5)-1;if(this.n<=0){this.n=4+az()*4|0;this.tS=2+az()*2}else this.tS=.12;g.com.fuegoDe({x:this.x,y:this.y-1,z:this.z,h:atan2(J.x-this.x,J.z-this.z),alY:1,arm:'fusil',pun:.42,bando:'poli'},J,ARMAS.fusil,J.y+(J.veh?.95:1.2),D*.8)}}
-    const cy=g.cy;g.son.helice(hypot(D,this.y-J.y),max(-.8,min(.8,(-(this.x-J.x)*cos(cy)+(this.z-J.z)*sin(cy))/(D+6))))}
+    g.son.helice(hypot(D,this.y-J.y),this)}
   // ¿Le pega este rayo? Con suficiente daño se retira echando humo
   toca(ox,oy,oz,dx,dy,dz,R){if(!this.on)return null;const a=(this.x-ox)*dx+(this.y+1.5-oy)*dy+(this.z-oz)*dz;if(a<0||a>R)return null;return hypot(ox+dx*a-this.x,oy+dy*a-this.y-1.5,oz+dz*a-this.z)<1.9?a:null}
-  hiere(n){const g=this.g;this.sal-=n;g.hud.marca(0);g.son.metal(20);if(this.sal<=0&&this.fu===0){this.fu=.1;this.sal=420;g.sim.ev.explota({x:this.x,y:this.y,z:this.z,vx:0,vz:0});this.on=false;this.ve=false;this.m.visible=this.lz.visible=this.mc.visible=false;g.son.helice(null);g.delito(2);g.hud.marca(1)}}
+  hiere(n){const g=this.g;this.sal-=n;g.hud.marca(0);g.son.en(this,q=>q.metal(0),{y:this.y,ref:12,max:200,dur:1});if(this.sal<=0&&this.fu===0){this.fu=.1;this.sal=420;g.sim.ev.explota({x:this.x,y:this.y,z:this.z,vx:0,vz:0});this.on=false;this.ve=false;this.m.visible=this.lz.visible=this.mc.visible=false;g.son.helice(null);g.delito(2);g.hud.marca(1)}}
 }

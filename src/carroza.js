@@ -44,14 +44,14 @@ export class Carrozas{
     // popó: bolitas que quedan un rato en la calle
     const b=new T.IcosahedronGeometry(1,1);this.bo=new T.InstancedMesh(b,new T.MeshStandardMaterial({color:0x4a3616,roughness:.95}),160);this.bo.count=0;this.bo.frustumCulled=false;this.bo.castShadow=this.bo.receiveShadow=true;gr.add(this.bo);this.B=[];this.A=new T.Matrix4();this.q=new T.Quaternion();this.a=new T.Vector3();this.s=new T.Vector3()}
   de(v){return this.L.find(c=>c.v===v)}
-  relincha(c,g=1){if(c.k.re>0)return;c.k.relincha();const J=this.g.J,d=hypot(c.k.o.position.x-J.x,c.k.o.position.z-J.z);if(d<70)this.g.son.relincho?.(g/(1+d*.07))}
+  relincha(c,g=1){if(c.k.re>0)return;c.k.relincha();const J=this.g.J,d=hypot(c.k.o.position.x-J.x,c.k.o.position.z-J.z);this.g.son.en(c.k.o.position,s=>s.relincho(g),{y:c.k.o.position.y+1.7,ref:14,max:80,dur:3})}
   // Carrozas como vehículos: aparecen en su puesto y se quedan donde uno las deje mientras siga cerca
   paso(dt){const g=this.g,J=g.J,s=g.sim;for(const c of this.L){const p=c.p;if(c.v&&(!s.V.includes(c.v)||c.v.roto)){c.v=null;c.k.pq=0}if(!c.v&&hypot(J.x-p.x,J.z-p.z)<150&&!s.V.some(v=>v!==J.veh&&hypot(v.x-p.x,v.z-p.z)<4)){const v=c.v=s.nuevo('carroza',p.x,p.z,p.h,'libre');v.cond=null;v.vf=0;v.fijo=1;s.postura(v,0,0,1)}const v=c.v;if(v){v.dano=min(v.dano,45);v.gp=null;if(c.im&&v.dano>c.im+3&&v===J.veh)this.relincha(c,1.2);c.im=v.dano}}}
   dibuja(dt,som){const g=this.g,J=g.J,cam=g.cam.position;let cerca=false;for(const c of this.L){const v=c.v,x=v?v.x:c.p.x,z=v?v.z:c.p.z,D=hypot(x-cam.x,z-cam.z),ve=D<190;c.o.visible=c.k.o.visible=ve;if(!ve)continue;cerca=true;if(!v)prepara(x,z,8);const h=v?v.h:c.p.h,y=v?v.y:piso(x,z),V=v?v.vf||0:0;c.o.position.set(x,y,z);c.o.rotation.set(v?v.cab||0:0,h,0);const mov=J.veh===v&&v;
       c.gi+=((mov?max(-.5,min(.5,(v.dirR||0)*.9)):0)-c.gi)*min(1,dt*4);c.ti.rotation.y=c.gi;c.av+=V*dt;for(const [w,R,d] of c.R)w.rotation.set(c.av/R%(2*PI),d?c.gi:0,0);
       const s=sin(h),k=cos(h),px=x+s*ZD,pz=z+k*ZD,H=h+c.gi,sx=sin(H),cx=cos(H),hx=px+sx*1.55,hz=pz+cx*1.55,ya=piso(hx+sx*.5,hz+cx*.5),yb=piso(hx-sx*.55,hz-cx*.55),K=c.k,O=K.o;O.rotation.order='YXZ';const yo=(ya+yb)/2;K.yy=K.yy===undefined||abs(K.yy-yo)>.8?yo:K.yy+(yo-K.yy)*min(1,dt*12);O.position.set(hx,K.yy,hz);O.rotation.set(-atan2(ya-yb,1.05)*.85,H,0);K.anima(dt,V,c.gi*2);
       if(som){som(x-s*.85,y,z-k*.85,h,.62,1.05);som(hx,K.yy,hz,H,.26,.80)}
-      const dJ=hypot(hx-J.x,hz-J.z);if(K.pisa&&dJ<45)for(let i=0;i<K.pisa;i++)g.son.casco?.(1/(1+dJ*.10),abs(V));
+      const dJ=hypot(hx-J.x,hz-J.z);if(K.pisa&&dJ<45)g.son.en({x:hx,z:hz},s=>{for(let i=0;i<K.pisa;i++)s.casco(1,abs(V))},{ref:10,max:48,dur:.6});
       if((c.re-=dt)<0){c.re=28+az()*50;if(dJ<60)this.relincha(c)}
       // levanta la cola y va dejando caer bolitas
       if((c.po-=dt)<0){c.po=95+az()*130;if(dJ<60){K.po=4.2;c.ca=9+(az()*5|0);c.tc=.9}}

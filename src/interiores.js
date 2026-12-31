@@ -35,7 +35,7 @@ export class Interiores{
   get dentro(){return !!this.s}
   // d: definición del local (x, z, n, sala)
   entra(d,o={}){const g=this.g,J=g.J;if(this.s)return;const clave=d.sala||d.id,s=SALAS[clave](this,d);masCosas(this,s,d,clave);const X=J.x,Z=J.z,y=alt(J.x,J.z);this.vuelve={x:J.x,z:J.z,def:d};this.fu={V:g.sim.V,P:g.sim.P,sue:g.com.sue,ch:g.com.ch};
-    entraInt({X,Z,y,pl:s.pl,abierto:s.abierto,h:s.h,n:d.n,piso:(s.piso||[0,1])[1]});for(const m of s.mu)muroExtra(X+m[0],Z+m[1],X+m[2],Z+m[3],y+m[4]);for(const c of s.ci)fijo(X+c[0],Z+c[1],c[2],c[3]);
+    entraInt({X,Z,y,w:s.w,l:s.l,pl:s.pl,abierto:s.abierto,h:s.h,n:d.n,piso:(s.piso||[0,1])[1]});for(const m of s.mu)muroExtra(X+m[0],Z+m[1],X+m[2],Z+m[3],y+m[4]);for(const c of s.ci)fijo(X+c[0],Z+c[1],c[2],c[3]);
     const gr=this.gr=new T.Group();gr.position.set(X,y,Z);const m=new T.Mesh(s.g.geo(),material());m.receiveShadow=true;m.castShadow=false;gr.add(m);for(const l of s.le)gr.add(letrero(l));if(s.gente)gr.add(this.publico(s));s.arma?.(gr);g.esc.add(gr);this.ocu=new Set();this.s=s;this.d=d;s.clave=clave;s.X=X;s.Z=Z;s.y=y;this.oculta();
     g.sim.V=[];g.sim.P=[];g.com.sue=[];g.com.ch=[];g.com.gr=[];g.com.lt=[];
     for(const q of s.per)this.mete(q);
