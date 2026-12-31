@@ -100,4 +100,34 @@
 573.88 16.63|Astro|Plaza comercial|#2a2a55 #ffffff #c8d82a|5 1.3 .9 0|pintado 5 1
 585.78 18.25|Liceo Moderno||#c8204a #ffffff|6 1 2.9 0|panel 0 0
 597.45 19.83|Hogar Geriátrico|Mejor Vivir|#e4e8f4 #3a3a9a #3a3a9a|5 1.2 2.75 0|panel 5 1 casa
-642.78 26|Odontología||#dfe8ee #b83a6a|2.8 .8 2.7 0|panel 3 0 cruz
+// Calle 31, carreras 23 a 19
+642.78 26|La Esquinita|Restaurante|#f4f0e0 #b02a4a #b02a4a|1.6 .9 2.4 0|panel 3 1
+647.73 26.7|Servicio Técnico|Celulares|#26282c #e6ea3a #ffffff|3.6 .9 2.95 0|panel 0 1 celular
+660.1 28.5|Peletería|y Talabartería|#c8b04a #ffffff #4a3a1a|2.8 .9 2.8 1|panel 4 1
+660.1 28.5|Fotocopias||#7ae03a #141414|.7 1.9 1.3 -2|vertical 4 0
+697.92 33.7|||#2aa8a0 #ffffff|4.6 .9 2.95 0|panel 4 1
+708.2 37.9|D&L|Tallas Grandes|#17171a #f0b82a #f0b82a|4.6 1.2 2.95 -2.4|panel 4 1 ropa esq=-1
+708.2 37.9|Affeição|Ropa|#a8a83a #2a3a7a #7a2a3a|3.8 .8 2.95 2.6|panel 4 0
+729.8 37.9|||#eef0e4 #7ab83a|3 .8 2.8 0|panel 3 2
+757.9 41.83|P&A|Asesorías jurídicas|#f0f0ee #8a2a3a #3a3a3a|1.8 .9 1.7 0|panel 2 1
+762.8 42.5|Los Jugos|de Doña Fanny|#ececea #d86a7a #d86a7a|2.4 .8 2.8 0|panel 4 0
+782.23 45.23|Conceptos|Odontológicos|#f2f4f6 #2a5a8a #2a5a8a|2.8 .9 2.95 1.6|panel 5 0
+827.83 51.25|MyVet|Centro Veterinario|#eef4ee #2a8a5a #2a8a5a|2.8 1 2.75 0|panel 5 0 huella esq=-1
+852.7 55|Parqueadero MyC|5 am a 11 pm|#e8e82a #141414 #2a9a5a|4 1.5 .9 0|panel 0 1 moto
+882.4 58.6|Tienda||#f0502a #141414|.7 1.9 1.1 0|vertical 4 0
+921.7 63.92|||#5ab86a #ffffff|3.4 .8 2.8 0|panel 4 1
+970.2 70.65|Hogar Gerontológico|Santa Isabel|#f0f0ee #b02a5a #3a3a6a|3 .8 2.75 0|panel 5 1 casa
+1050.85 80.83|||#d83a3a #ffffff|1.6 1.1 2.9 1.4|panel 4 0
+681.7 17.3|Palmidrogas|Droguería|#2a2a5a #ffffff #ffffff|2.2 1.2 1.5 0|panel 5 0 cruz
+712.4 24.1|Consultorio|Odontológico|#2a3a7a #ffffff #f2e04a|1.9 1.2 1.5 -.4|panel 4 1 cruz
+744.95 30.42|||#26282c #8a9aa8|3.4 1 2.75 0|panel 3 0
+825.5 42.9|Televisión|y Estereofonía|#2a7a9a #ffffff #ffffff|2.8 .9 2.75 0|panel 6 0 rayo
+999.5 60.5|Iglesia Adventista|Del Séptimo Día|#f0f0ee #6a6a6a #6a6a6a|3.4 1 3.4 0|pintado 2 0
+1013.5 67.3|||#8ac84a #ffffff|2.8 .9 2.6 0|toldo 0
+1017.83 67.78|Sastrería|Arreglos de ropa|#f0f0ee #26282c #26282c|2 1 1.8 1.4|panel 5 0 tijeras
+// Calle 31, carreras 35 a 33
+-518.5 -159|Llantas|Alineación y balanceo|#f0f0ee #c8202a #c8202a|7 1.5 3 -3|panel 0 1 llanta
+-505.1 -156.1|Humbert Gym|Station|#1c1d20 #e8e030 #ffffff|7 1.4 3.1 0|panel 0 0
+-440.4 -141.1|Distrimotos|Palmira|#f0f0f2 #c8202a #2a2a5a|7 1 3 0|panel 4 0 moto
+-410.23 -134.82|Residencias Geovanny||#f0ece8 #3a3a3a|3 .9 2.95 0|pintado 3 0
+-382.75 -119.2|Vivero|Palmas y abonos|#f2f0e6 #2a3a8a #c8202a|2.6 1 1.6 0|pintado 4 0

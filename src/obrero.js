@@ -39,7 +39,7 @@ function cuerpo(E,p,pisos,uso,conv,fr,sem,Q){
             const g0=L*(.25+.4*azar(sem+i)),H_=.95+azar(sem+3)*.75;caja(.04,g0,0,H_,D-.05,D,4);caja(g0+1.05,L-.04,0,H_,D-.05,D,4);caja(0,.04,0,H_,0,D,4);caja(L-.04,L,0,H_,0,D,4);for(const u of [0,g0-.12,g0+1.05,L-.14])caja(u,u+.14,-.1,H_+.12,D-.12,D+.02,9)}}
       // local o institución retirada de la vía: el frente es bahía de parqueo o andén ancho, no pasto
       if((uso===1||uso===3)&&L>2.8){const d=libre_((ax+bx)/2,(az+bz)/2,nnx,nnz),D=d<8.9?antejardin(ax,az,bx,bz,nnx,nnz,Math.min(8,d-.03)):0;if(D>.5){const Q=(u,o)=>{const x=ax+(bx-ax)*u/L+nnx*o,z=az+(bz-az)*u/L+nnz*o;return [x,alt(x,z)+.07,z]},e=[Q(0,D),Q(L,D),Q(L,0),Q(0,0)].map((P,k)=>E.vert(...P,0,1,0,k===1||k===2?L:0,k>1?D:0,L,D,s,15,I,pisos));E.quad(e[0],e[3],e[2],e[1])}}
-      if(colo&&!av){const n=Math.max(1,Math.floor(L/3.1)),cw=L/n;for(let k=0;k<n;k++)if(azar(sem+k*7+i)<.75){const c=cw*(k+.5);caja(c-.85,c+.85,PISO-.10,PISO+.04,0,.62,9);caja(c-.82,c+.82,PISO+.04,PISO+1.0,.03,.60,10)}}
+      if(colo&&!av&&pisos>1){const n=Math.max(1,Math.floor(L/3.1)),cw=L/n;for(let k=0;k<n;k++)if(azar(sem+k*7+i)<.75){const c=cw*(k+.5);caja(c-.85,c+.85,PISO-.10,PISO+.04,0,.62,9);caja(c-.82,c+.82,PISO+.04,PISO+1.0,.03,.60,10)}}
       else if(mod&&pisos>1){const mp=Math.min(pisos,9),es=azar(sem+77);
         // casa: marco que sobresale en el piso alto. Torre: balcones de vidrio y una franja vertical
         if(pisos<4){if(!av){const m=.18,z1=pisos*PISO+.12,z0=PISO-.12,o=.42;if(uso!==1||es<.6){caja(m,L-m,z0,z0+.20,0,o,13);caja(m,L-m,z1,z1+.20,0,o,13);caja(m,m+.18,z0+.20,z1,0,o,13);if(es<.7)caja(L-m-.18,L-m,z0+.20,z1,0,o,13)}if(uso===0&&es>.35&&L>3.4)for(let k=1;k<mp;k++)caja(L*.5,L-m-.2,k*PISO+.08,k*PISO+1.02,.34,.39,12)}}
