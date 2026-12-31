@@ -15,7 +15,7 @@ export class Cobertura{
       const la=t.moto||dl>=df,nx=la?-c*sign(l):s*sign(f),nz=la?s*sign(l):c*sign(f),p=d-.45*-(nx*sin(J.h)+nz*cos(J.h));if(p<m){m=p;V={v,la,sg:sign(la?l:f)||1,u:la?f:l,baja:t.L<5.6||!!t.moto}}}
     return V||W}
   alterna(){const g=this.g,J=g.J;if(this.c)return this.sal();if(!J.vivo||J.veh||J.cai||J.sen||g.cine||!J.suelo)return;const c=this.busca();if(!c)return g.hud.sub('No hay dónde cubrirse aquí. Acércate a un muro, un carro o una moto.',3);
-    this.c=c;this.o=0;this.as=0;this.tS=0;J.v=0;g.son.ruido(.09,340,.16,.9);if(!this.vio){this.vio=1;g.hud.sub(g.tactil?'A cubierto. Dispara para asomarte; «Cubrirse» para salir.':'A cubierto. Apunta para asomarte y V para salir.',4)}}
+    this.c=c;this.o=0;this.as=0;this.tS=0;J.v=0;g.son.ruido(.09,340,.16,.9);if(!this.vio){this.vio=1;g.hud.sub(g.tactil?'A cubierto. Dispara para asomarte; en ⋯, «Cubrirse» para salir.':'A cubierto. Apunta para asomarte y V para salir.',4)}}
   sal(){if(!this.c)return;this.c=null;this.as=0;this.g.J.agaM=false}
   // Marco del parapeto: punto, normal hacia afuera y dirección a lo largo
   marco(c){if(!c.v)return c;const v=c.v,t=TIPOS[v.tipo],s=sin(v.h),k=cos(v.h),lim=(c.la?t.L:t.W)/2;const nx=c.la?-k*c.sg:s*c.sg,nz=c.la?s*c.sg:k*c.sg,D=(c.la?t.W:t.L)/2+DM,ax=c.la?s:-k,az=c.la?k:s;c.nx=nx;c.nz=nz;c.ax=ax;c.az=az;c.lim=lim;c.x=v.x+nx*D+ax*c.u;c.z=v.z+nz*D+az*c.u;return c}

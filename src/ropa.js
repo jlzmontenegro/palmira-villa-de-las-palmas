@@ -11,7 +11,7 @@ export const CAT={
 const TIT={cam:'Camisa',pan:'Pantalón',som:'Cabeza',gaf:'Gafas',zap:'Zapatos'};
 const CORTE=[['Corte siete',18000,6],['Corte urbano',16000,5],['Corte clásico',10000,0],['Rapado',8000,1],['Degradado',14000,4],['Cresta',18000,3],['Afro',22000,2]],TINTE=[['Pelo negro natural',12000,null],['Tinte rubio',28000,[.52,.33,.10]],['Tinte rojo',28000,[.42,.035,.02]],['Tinte azul',32000,[.03,.12,.50]]];
 export class Rop{
-  constructor(g){this.g=g;const p=g.vida.pro;this.l=p.look=Object.assign({cam:0,pan:0,som:0,gaf:0,zap:0,corte:6,tin:null,barba:1},p.look);this.l.mio=this.l.mio||{};this.aplica()}
+  constructor(g){this.g=g;const p=g.vida.pro;this.l=p.look=Object.assign({cam:0,pan:0,som:0,gaf:0,zap:0,corte:6,tin:null,barba:1},p.look);this.l.mio=this.l.mio||{};/* los cortes que se pidieron cuando la peluquería aún no los mostraba volvían de golpe: todos arrancan otra vez con el siete */if(!this.l.siete){this.l.siete=1;this.l.corte=6}this.aplica()}
   aplica(){const l=this.l,H=this.g.her,r=H.ropa,c=CAT.cam[l.cam];r.c1=c.c1;r.pat=c.pat;{const q=CAT.pan[l.pan]||CAT.pan[0];r.c2=q.c2;if(q.c4)r.c4=q.c4;H.largo(q.l)}if(c.c4)r.c4=c.c4;r.zap=CAT.zap[l.zap].zap;r.corte=l.som&&(l.corte===2||l.corte===3||l.corte>=5)?0:l.corte;r.co=l.corte;r.tin=l.tin;r.barba=l.barba;r.tat=1;TEX.dq=[l.dis||1,l.tb??7];TEX.dis?.();H.som=CAT.som[l.som].k;H.gaf=CAT.gaf[l.gaf].k}
   tiene(k,i){return i===0||!!this.l.mio[k+i]}
   // Tienda: se compra y queda puesto
