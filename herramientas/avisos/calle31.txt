@@ -131,3 +131,38 @@
 -440.4 -141.1|Distrimotos|Palmira|#f0f0f2 #c8202a #2a2a5a|7 1 3 0|panel 4 0 moto
 -410.23 -134.82|Residencias Geovanny||#f0ece8 #3a3a3a|3 .9 2.95 0|pintado 3 0
 -382.75 -119.2|Vivero|Palmas y abonos|#f2f0e6 #2a3a8a #c8202a|2.6 1 1.6 0|pintado 4 0
+// Calle 31, carreras 33 a 29
+-303.7 -106.8|Liceo Creativo|Mis Grandes Sueños|#c8dc3a #5a2a7a #5a2a7a|1.6 1.9 .95 1.2|panel 5 0
+-293.2 -105.1|Señorial|Palmira|#e4e0d8 #8a2a3a #3a3a3a|3.6 1 2.6 -3.3|panel 2 5
+-293.2 -105.1|Central de Servicios|Refrigeración|#2a3a9a #ffffff #f2e04a|3.4 1.5 2.4 2.2|panel 4 0
+-284.1 -103.5|||#e8c832 #26282c|4 .8 1.3 0|pintado 4 0
+-205.8 -86.6|Clínica|Nuestra Señora del Palmar|#f4f4f4 #3a3a3e #3a3a3e|3.8 1.9 3.6 0|panel 4 0
+-180.5 -91.8|Óptica Láser||#1f6a8a #ffffff|3 .9 2.9 0|panel 4 1
+-173.5 -90.8|Cutis|Droguería dermatológica|#ffffff #1f5fa8 #3a3a3e|2.7 .95 2.8 0|panel 6 0
+-165.8 -89.8|Educación|y Cultura|#5ab88a #ffffff #ffffff|2.8 .95 2.75 0|panel 1 0
+-149.38 -87.1|DE MOTOS||#d8e020 #1a1a1a|.5 1.9 .7 7.2|vertical 0
+-149.38 -87.1|PARQUEADERO||#d8e020 #1a1a1a|.5 1.9 .7 4.8|vertical 0
+-117.35 -82.1|Heladería Jenny|Jugos, ensaladas y helados|#d8dc30 #6a2a9a #2a2a6a|4 1.05 2.8 -1.6|panel 1 0 fruta
+-106.7 -80.02|Stylos Palmira||#1f7a8a #ffffff|4 .85 2.8 0|panel 6 0 tijeras
+-95.78 -77.9|La Danesa|Hojaldre y café|#5a2a2a #f0b040 #f0b040|5 .8 2.85 0|panel 3 0 pan
+-95.78 -77.9|PARQUEADERO||#f2c81a #141414|.6 2.3 .5 4.7|vertical 0
+-78.6 -74.6|Parqueadero||#f0f0ee #26282c|3.6 .7 2.3 -5|pintado 5 0
+-306.2 -119.73|Alta Mar|Alta calidad en mariscos|#f0d8a0 #c82a3a #c82a3a|3.6 1.1 2.8 1.9|panel 3 0
+-290.7 -117.58|Sonrisa Sana|Odontología|#e4ecf0 #b83a7a #7ab0c8|3.6 1.5 .9 -1|panel 5 8
+-285.02 -116.77|Salpicón|Jugos, avena y milo|#f0f0ee #1a1a1a #2a9a6a|2.6 .9 2.6 0|pintado 0 0
+-245.1 -113.5|El Almacén del Gas||#1f3a7a #ffffff|8 1.2 2.95 0|panel 6 0 gota esq=1
+-209 -106.13|GOprint|Media, creative, digital|#e8d81a #1a1a1a #1a1a1a|3.4 1 2.8 0|panel 4 0
+-201.75 -105.15|Parqueadero|Vallecauca|#f2f2ee #1a1a1a #8a3a9a|2.9 1 2.6 0|panel 2 5 moto
+-188.85 -103.35|||#e8c83a #c83a2a|1.8 .6 2.6 -1|panel 2 0
+-178.18 -101.6|Audifarma||#e4e4e2 #3a4a4a|5.4 1.05 2.85 -2.6|panel 6 0
+-156.2 -98|Parqueadero|Motos, ciclas y autos|#f2c81a #141414 #141414|5.4 1.05 2.8 -12|panel 0 1
+-128.68 -93.5|Quiquiriquí||#3a2a30 #f0c030|2.8 1.2 2.75 0|panel 3 0 pollo esq=-1
+-125.4 -92.88|La Óptica|Simplemente lo mejor|#f2f4f4 #2a3a5a #2a3a5a|3 1 2.8 0|panel 2 0
+-116.7 -96.3|Óptica|Eyes and Glasses|#f2f4f2 #1f7a5a #1f7a5a|2.8 .9 2.9 0|panel 2 7
+-71.6 -82.4|Óptica|Farallones|#6ab83a #ffffff #ffffff|4 1 2.6 -1.8|toldo 6
+-49.4 -78.1|Notaría 3ª||#f2efe8 #8a3a3a|3 .8 2.4 -3|panel 6 0
+-22.77 -74.22|Tienda Larga|Asadero y panadería|#1f5a3a #ffffff #ffffff|8.5 1.2 2.8 -2.5|panel 4 5 pollo esq=-1
+3.1 -73.2|Tamara Studio||#f6f6f6 #5a5a60|3.8 1 2.8 -5.6|panel 5 0
+3.1 -73.2|Servicio de|Empleo|#f4f4f4 #c8202a #2a3a8a|1.8 1.5 1.5 6|panel 5 0
+25.38 -70.35|Gane|Servicios Palmira|#1f3a9a #f2c81a #ffffff|3.8 1 2.6 0|panel 1 0
+40.2 -68.4|Foto Extremo||#26282a #ffffff|4 .9 2.7 0|panel 3 0
