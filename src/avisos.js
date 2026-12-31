@@ -56,7 +56,7 @@ const claro=h=>{const n=parseInt(h.slice(1),16);return (n>>16)*.3+(n>>8&255)*.59
 const PL={};for(const a of AVISOS){const k=Math.floor(a[0]/100)+','+Math.floor(a[1]/100);(PL[k]=PL[k]||[]).push(a)}
 // ¿Ese local ya tiene su aviso propio? Entonces no se le pone el genérico
 // Nombres del mapa que en la foto están en otro local, donde ya tienen su aviso
-export const SOBRAN=/^(Ciclo Garcia Palmira|Bicicletas CR ISAZA|Forro Motos)$/i;
+export const SOBRAN=/^(Ciclo Garcia Palmira|Bicicletas CR ISAZA|Forro Motos|Par[ií]s Frag\w*)$/i;
 export function conAviso(x,z,nx,nz){for(let i=-1;i<=1;i++)for(let j=-1;j<=1;j++)for(const a of PL[(Math.floor(x/100)+i)+','+(Math.floor(z/100)+j)]||[])if(a[2]*nx+a[3]*nz>.8&&Math.hypot(a[0]-x,a[1]-z)<a[5]/2+2.5)return true;return false}
 class Atlas{constructor(W,H,cw,ch){Object.assign(this,{cw,ch,nx:W/cw,n:W/cw*H/ch});this.sl=Array(this.n).fill(null);this.pos=new Map();const t=this.t=new T.DataTexture(new Uint8Array(W*H*4),W,H,T.RGBAFormat);t.colorSpace=T.SRGBColorSpace;t.generateMipmaps=true;t.minFilter=T.LinearMipmapLinearFilter;t.magFilter=T.LinearFilter;t.anisotropy=8;t.needsUpdate=true}
   pide(L){const q=new Set(L.slice(0,this.n));this.sl.forEach((o,i)=>{if(o&&!q.has(o)){this.sl[i]=null;this.pos.delete(o)}});this.cola=[...q].filter(o=>!this.pos.has(o))}
