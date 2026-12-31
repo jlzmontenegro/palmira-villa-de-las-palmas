@@ -119,8 +119,8 @@ export function consulta(I,d){const g=I.g,J=g.J,P=g.vida.pro,E=d.esp,c=d.c||[.06
 export function sitiosLocales(ba){const r=[],pon=(sala,ic,L,o={})=>{for(const [n,p,dx=0,dz=0,x={}] of L){const q=Array.isArray(p)?p:ba(p,dx,dz);if(q)r.push({id:'sala',sala,ic,l:'·',n,p:q,a:'Entrar',lado:1,fac:1,...o,...x})}};
   pon('disco','disco',[['Los Viveros','Zamorano',40,-20,{musica:6,neon:'#5fc8ff'}],['Azafatas',[642,-1108],0,0,{karaoke:1,musica:4,neon:'#ff7aa8'}]]);
   pon('pub','bar',[['Alkimia Pub Bar',[259.6,-631.8],0,0,{alto:1,propia:1,a:'Subir al segundo piso',neon:'#ff3a26'}]]);
-  pon('repuestos','moto',[['Motopiña',[262,-800],0,0,{neon:'#ffb21a'}]]);
-  pon('comida','comida',[['Billos',[212,-430],0,0,{carta:'billos',c:[.58,.04,.03],c2:[.80,.55,.06],fr:'«Bienvenido a Billos. ¿Con todo?»',neon:'#ffd45a'}],
+  pon('repuestos','moto',[['Motopiña',[233.5,-530.5],0,0,{neon:'#ffb21a'}]]);
+  pon('comida','comida',[['Billos',[268,-684],0,0,{carta:'billos',c:[.58,.04,.03],c2:[.80,.55,.06],fr:'«Bienvenido a Billos. ¿Con todo?»',neon:'#ffd45a'}],
     ['Salchipapas Las Américas',[119,1392],0,0,{neon:'#ffd45a'}],['La Papa Loca de la 16',[140,1420],0,0,{c:[.04,.26,.14],neon:'#9be37a'}],['Rápidas El Paisano',[96,1425],0,0,{carta:'billos',c:[.05,.14,.34],neon:'#8fc4ff'}],
     ['Salchipapas de la Italia',[93,2817],0,0,{neon:'#ffd45a'}],['El Rincón de la Salchipapa',[137,2640],0,0,{c:[.34,.05,.20],neon:'#ff9ac8'}],['Rápidas Parques de la Italia',[144,2532],0,0,{carta:'billos',c:[.05,.24,.30],neon:'#7fe0e6'}],
     ['Salchipapas La 47',[640,-1665],0,0,{neon:'#ffd45a'}],['Rápidas Altamira',[700,-1668],0,0,{carta:'billos',c:[.40,.16,.02],neon:'#ffa85a'}],['La Mazorcada de la 47',[580,-1662],0,0,{c:[.10,.24,.08],neon:'#b6e67a'}]]);

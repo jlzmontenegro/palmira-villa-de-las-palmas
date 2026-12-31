@@ -21,7 +21,9 @@ function libre_(x,z,nx,nz){let m=9;for(const a of ACE){const p=a.p;for(let i=2;i
 // El color del zócalo sale de la semilla: se busca una que dé el de la foto. Estilo 4 = tapia (muro sin puertas ni ventanas)
 const ZOC=[0,0,4,4,5,5,5,2,0,0,0,3,3,1,1,4],zocDe=s=>{const r=s/255*23.1%1;return r<.32?0:r<.46?1:r<.60?2:r<.72?3:r<.87?4:5};
 function semilla(sem,Q){if(!Q||!(Q[7]>1||Q[4]===4))return sem;for(let k=0;k<256;k++){const s=(sem+k)&255;if((Q[7]<2||zocDe(s)===ZOC[Q[7]])&&(Q[4]!==4||(s/255*7.31+.13)%1>.77))return sem-(sem&255)+s}return sem}
-function edificio(E,p,pisos,uso,conv,fr,sem,Q){sem=semilla(sem,Q);if(Q&&Q[4]===4)fr=0;const v0=E.v;cuerpo(E,p,pisos,uso,conv,fr,sem,Q);if(Q)for(let k=v0*4;k<E.i.length;k+=4){E.i[k+1]+=Q[5]*16;E.i[k+3]=Math.min(15,E.i[k+3])+Q[6]*16;if(Q[7]&&E.i[k+1]%16===0)E.i[k+2]+=64}}
+// El muro de donde se tomó la foto siempre es frente, aunque el mapa no lo marque
+function frenteFoto(p,fr,Q){for(let n=p.length/2,i=0;i<n&&i<16;i++){const j=(i+1)%n;if(Math.hypot((p[i*2]+p[j*2])/2-Q[0],(p[i*2+1]+p[j*2+1])/2-Q[1])<.6)return fr|1<<i}return fr}
+function edificio(E,p,pisos,uso,conv,fr,sem,Q){sem=semilla(sem,Q);if(Q)fr=frenteFoto(p,fr,Q);if(Q&&Q[4]===4)fr=0;const v0=E.v;cuerpo(E,p,pisos,uso,conv,fr,sem,Q);if(Q)for(let k=v0*4;k<E.i.length;k+=4){E.i[k+1]+=Q[5]*16;E.i[k+3]=Math.min(15,E.i[k+3])+Q[6]*16;if(Q[7]&&E.i[k+1]%16===0)E.i[k+2]+=64}}
 function cuerpo(E,p,pisos,uso,conv,fr,sem,Q){
   const n=p.length/2;let A=0,cx=0,cz=0,mi=1e9;for(let i=0,j=n-1;i<n;j=i++){A+=p[j*2]*p[i*2+1]-p[i*2]*p[j*2+1];cx+=p[i*2];cz+=p[i*2+1];mi=Math.min(mi,alt(p[i*2],p[i*2+1]))}A=Math.abs(A/2);cx/=n;cz/=n;const y0=alt(cx,cz)+.12,av=!!Q&&CON.has(Q[0]+','+Q[1]),s=sem&255,r1=azar(sem),r2=azar(sem+7),r3=azar(sem+13);
   if(!conv){if(A>260)return;}
