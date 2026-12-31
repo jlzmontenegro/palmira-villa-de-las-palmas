@@ -86,6 +86,8 @@ La partida se guarda en el navegador (`localStorage`). La historia, las bandas, 
 
 `src/sonido.js` ubica cada sonido en el mundo: dirección para cada oído, distancia, muros de por medio y eco según la calle o el salón. Las voces mandan sobre la acción, la radio y el ambiente. En Configuración se elige si se escucha con audífonos o con parlantes.
 
+Detrás de vitrinas y ventanas hay cuartos simulados en el shader de fachadas (`src/materiales.js`): paredes, piso, techo, mostradores, mesas, cortinas y gente que se mueve, sin sumar geometría. Son interiores inventados; solo la fachada y el aviso salen de fotos.
+
 Los datos derivados de `datos/` conservan la licencia de su fuente (ODbL para OpenStreetMap, CC BY-SA 4.0 para el catastro). Personajes e historias son ficción. Los sonidos se sintetizan en el navegador, salvo las grabaciones de `datos/sonidos.bin`, recortadas y normalizadas para el juego:
 
 - Disparos: [Gunshot sounds](https://opengameart.org/content/gunshot-sounds), de Vincent Sevedge. La página los publica como CC0 y la nota del archivo como [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/); se da el crédito.
