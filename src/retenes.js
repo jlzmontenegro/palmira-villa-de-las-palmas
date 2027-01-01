@@ -3,10 +3,10 @@ import * as T from 'three';
 import {M,alt,piso,calleEn,enLinea,prepara,libre,INT} from './datos.js';
 import {TIPOS,MOTOS} from './vehiculos.js';
 import {motoAz} from './motos.js';
-import {ropa} from './gente.js';
+import {ropa,ropaGuarda} from './gente.js';
 import {pesos} from './hud.js';
 const {sin,cos,atan2,hypot,min,max,PI,random:az}=Math,de=l=>l[az()*l.length|0];
-const guarda=()=>({...ropa('poli'),c1:[.13,.27,.46],c2:[.018,.028,.07],c4:[.018,.028,.07],pat:5,barba:false,tat:0,alt:.96+az()*.08,gor:1,zap:.7,f:0,t:0,v:0,pose:0,id:az()});
+const guarda=()=>({...ropaGuarda(),f:0,t:0,v:0,pose:0,id:az()});
 const LIC=40000,SOAT=50000;
 export class Retenes{
   constructor(g){this.g=g;this.r=null;this.t=55;this.G=null;const f=g.vida.def.find(d=>d.id==='patio');if(f)f.f=()=>this.patio()}
@@ -40,7 +40,7 @@ export class Retenes{
   sube(dt){const g=this.g,r=this.r,v=r.car,G=r.gr;r.t+=dt;const s=sin(G.h),c=cos(G.h),k=(a,b)=>{const t=max(0,min(1,(r.t-a)/(b-a)));return t*t*(3-2*t)},a=k(.4,2.6),b=k(2.6,5.2),L=-(3.6+TIPOS[v.tipo].L/2+.3),zz=L+b*(-1.15-L),X=G.x+s*zz,Z=G.z+c*zz,sub=k(2.8,4.6),yB=G.y+.96;let dh=G.h-r.de.h;dh=atan2(sin(dh),cos(dh));v.x=r.de.x+(X-r.de.x)*a;v.z=r.de.z+(Z-r.de.z)*a;v.h=r.de.h+dh*a;v.y=(r.de.y+(piso(v.x,v.z)-r.de.y)*a)*(1-sub)+yB*sub;v.cab=-sin(sub*PI)*.22;v.ala=0;v.vx=v.vz=0;v.vf=0;v.bs=v.bc=v.ba=0;
     if(r.t>5.8&&r.est==='grua'){r.est='lleva';r.t=6;const q=calleEn(G.x,G.z,4,14);G.vf=0;if(q){const o=enLinea(q.e,q.s,{});G.e=q.e;G.sen=o.dx*s+o.dz*c>=0?1:-1;G.s=G.sen>0?q.s:q.e.L-q.s;G.car=.5;G.pr=.9;G.para=0;G.sig=null;G.est='trafico'}g.hud.sub('Los patios quedan junto a la Oficina de Tránsito. Están en el mapa con una P.',6)}}
   paso(dt){const g=this.g,J=g.J;if(INT.d)return;const v=J.veh,r=this.r;
-    if(!r){const sirve=v&&!TIPOS[v.tipo].bici&&!['policia','bus','expreso','camion','taxi'].includes(v.tipo)&&!g.mis.act&&!J.est&&!g.bar.gue&&!g.bar.s&&hypot(v.vx,v.vz)>4;if(!sirve)return;this.t-=dt;if(this.t>0)return;const b=this.busca();if(b)this.monta(b);else this.t=3;return}
+    if(!r){const sirve=v&&!TIPOS[v.tipo].bici&&!['policia','polimoto','bus','expreso','camion','taxi'].includes(v.tipo)&&!g.mis.act&&!J.est&&!g.bar.gue&&!g.bar.s&&hypot(v.vx,v.vz)>4;if(!sirve)return;this.t-=dt;if(this.t>0)return;const b=this.busca();if(b)this.monta(b);else this.t=3;return}
     const X=J.x-r.x,Z=J.z-r.z,D=hypot(X,Z),lo=X*r.dx+Z*r.dz,V=v?hypot(v.vx,v.vz):0;
     for(const p of r.gu){if(!p.caido)p.y=piso(p.x,p.z);if(p.caido)continue;for(const o of g.sim.V)if(o!==r.gr&&hypot(o.vx||0,o.vz||0)>3&&hypot(o.x-p.x,o.z-p.z)<TIPOS[o.tipo].W/2+.4){p.caido=1;p.pose=4;p.cab=-1.45;p.y+=.13;g.son.en(p,q=>q.golpe(),{ref:9,max:50});if(o===v){r.est='huye';g.delito(2.1);g.hud.dice('Guarda','¡Hombre herido! ¡Central!',4)}}if(p.caido){continue}if(p.civ)continue;const h=D<26?atan2(J.x-p.x,J.z-p.z):p.h0;p.h+=atan2(sin(h-p.h),cos(h-p.h))*min(1,dt*4);if(p.pose!==7)p.pose=r.est==='espera'||r.est==='para'?(v&&D<48&&lo<4?11:0):0}
     for(const c of r.co){if(!c.k)for(const o of g.sim.V)if(Math.abs(o.vx||0)+Math.abs(o.vz||0)>1.5&&hypot(o.x-c.x,o.z-c.z)<TIPOS[o.tipo].W/2+.55){c.k=1;c.vx=o.vx*.7+(az()-.5)*2;c.vz=o.vz*.7+(az()-.5)*2;c.vy=2;break}if(c.k===1){c.vy-=9.8*dt;c.x+=c.vx*dt;c.z+=c.vz*dt;c.y+=c.vy*dt;c.a=min(1.45,c.a+dt*6);const y=piso(c.x,c.z)+.1;if(c.y<y){c.y=y;c.vy=0;c.vx*=.9;c.vz*=.9;if(hypot(c.vx,c.vz)<.1)c.k=2}}}

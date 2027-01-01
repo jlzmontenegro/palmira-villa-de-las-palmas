@@ -1,3 +1,4 @@
+import {barras} from './uniforme.js';
 // Las motos que más ruedan por aquí, según los modelos más vendidos del país. Siluetas propias, sin marcas ni logos.
 const {sin,cos,PI,hypot}=Math;
 const B=[1,1,1],NG=[.025,.025,.028],GR=[.16,.16,.17],CR=[.62,.63,.65],PL=[.85,.62,.05],FA=[1,1,.95],RJ=[.8,.02,.02],AM=[.75,.28,.02];
@@ -9,6 +10,8 @@ export const MOTOS={
   maxi:{...b,n:'Maxi 155',L:1.95,vm:44,ac:10.8,masa:.4,r:.27,pr:820000,d:'Automática y cómoda'},
   pulso:{...b,n:'Pulso 200',L:2.0,vm:55,ac:12.5,pr:930000,d:'La más rápida del concesionario'},
   clas:{...b,n:'Clásica 125',L:1.95,vm:42,ac:8.6,pr:400000,d:'Tanque de gota y mucho cromo'}};
+// Moto de la Policía: doble propósito verde limón con maletero y luces
+export const OFICIAL={...MOTOS.doble,n:'Moto de policía',vm:54,ac:12};
 const PESO=[['moto',.29],['ct',.24],['doble',.20],['maxi',.13],['pulso',.09],['clas',.05]];
 export const motoAz=(r=Math.random())=>{for(const [k,p] of PESO)if((r-=p)<0)return k;return 'moto'};
 export const COLM=[[.018,.018,.02],[.018,.018,.02],[.42,.015,.018],[.42,.015,.018],[.02,.06,.32],[.30,.31,.33],[.62,.62,.60],[.10,.11,.12]];
@@ -19,7 +22,7 @@ const lado=(g,dx,f)=>{const n=g.p.length;f(g);for(let i=n;i<g.p.length;i+=3)g.p[
 const arco=(g,z,r,R,a0,a1,w,c,n=7)=>{const Q=(t,x,k=0)=>[x,r+sin(t)*(R-k),z+cos(t)*(R-k)];for(let i=0;i<n;i++){const a=a0+(a1-a0)*i/n,e=a0+(a1-a0)*(i+1)/n;for(const [p,q] of [[-w,w]]){g.cuad(Q(a,p),Q(a,q),Q(e,q),Q(e,p),c);g.cuad(Q(a,q),Q(a,p),Q(e,p),Q(e,q),c)}for(const s of [-1,1]){g.cuad(Q(a,s*w),Q(e,s*w),Q(e,s*w,.05),Q(a,s*w,.05),c);g.cuad(Q(e,s*w),Q(a,s*w),Q(a,s*w,.05),Q(e,s*w,.05),c)}}};
 // Marca qué piezas giran con la dirección: las que quedan sobre el eje inclinado o pegadas a la llanta de adelante
 export function moto(k,G0){class G extends G0{constructor(){super();this.fr=[];this.ni=0}de(f){if(this.ni)return f();const a=this.p.length;this.ni=1;const r=f();this.ni=0;let m=1,c=1;for(let i=a;i<this.p.length;i+=3){const y=this.p[i+1],z=this.p[i+2];if(z-(.65-(y-.29)*.3766)<-.165)m=0;if(hypot(y-.30,z-.65)>.375)c=0}for(let i=a;i<this.p.length;i+=3)this.fr.push(m||c);return r}cuad(...a){return this.de(()=>super.cuad(...a))}caja(...a){return this.de(()=>super.caja(...a))}cil(...a){return this.de(()=>super.cil(...a))}loft(...a){return this.de(()=>super.loft(...a))}}
-  const P=new G(),D=new G(),V=new G(),L=new G(),t=MOTOS[k],r=t.r,ej=t.ej,sc=k==='maxi',do_=k==='doble',cl=k==='clas',ct=k==='ct',pu=k==='pulso';
+  const P=new G(),D=new G(),V=new G(),L=new G(),t=MOTOS[k]||OFICIAL,pol=k==='polimoto',r=t.r,ej=t.ej,sc=k==='maxi',do_=k==='doble'||pol,cl=k==='clas',ct=k==='ct',pu=k==='pulso';
   // horquilla, manubrio, espejos y tablero
   const hy=do_?1.10:1.06;for(const s of [-1,1]){D.cil([s*.085,r,ej],[s*.085,r+.28,ej-.10],.030,.030,8,do_?NG:GR);D.cil([s*.085,r+.26,ej-.09],[s*.075,hy-.06,.36],.020,.020,8,CR);D.cil([0,hy,.36],[s*.20,hy+.03,.33],.013,.013,7,NG);D.cil([s*.20,hy+.03,.33],[s*.35,1.09,.24],.013,.013,7,NG);D.cil([s*.24,1.075,.31],[s*.36,1.09,.235],.021,.021,8,[.05,.05,.052]);D.cil([s*.22,1.08,.35],[s*.35,1.075,.31],.006,.006,5,CR);const e=cl||ct?1.30:1.28;D.cil([s*.26,1.08,.31],[s*.31,e-.04,.29],.006,.006,5,cl?CR:NG);cl||ct?D.cil([s*.32,e,.275],[s*.32,e,.30],.056,.050,12,NG):lado(D,s*.33,g=>g.loft([[.262,.052,e-.032,e+.036,.8,.004],[.29,.058,e-.036,e+.04,.8,.004],[.312,.034,e-.02,e+.024,.8,0]],NG))}
   D.cil([0,.60,.44],[0,hy-.02,.36],.040,.036,8,GR);
@@ -46,6 +49,9 @@ export function moto(k,G0){class G extends G0{constructor(){super();this.fr=[];t
   else{P.loft([[-.16,.075,.77,.88,.9,.02],[0,.120,.74,.95,.86,.04],[.16,.158,.74,.99,.84,.05],[.30,.135,.78,.98,.86,.04],[.40,.050,.84,.94,.9,0]],B);D.cil([0,1.02,.16],[0,1.045,.155],.045,.045,14,CR);for(const s of [-1,1])D.caja(s*.150,.87,.18,.012,.045,.16,CR);P.loft([[-.46,.10,.58,.74,.8,.01],[-.26,.125,.55,.76,.8,.01],[-.08,.105,.58,.74,.8,0]],B);D.loft([[-.80,.115,.88,.98,.8,.03],[-.52,.130,.85,.96,.8,.03],[-.44,.130,.82,.89,.8,.03],[-.05,.095,.81,.90,.85,.02]],NG);D.cil([-.12,.98,-.80],[.12,.98,-.80],.012,.012,6,CR);for(const s of [-1,1]){D.cil([s*.12,.80,-.62],[s*.12,1.16,-.86],.011,.011,6,CR)}D.cil([-.12,1.16,-.86],[.12,1.16,-.86],.011,.011,6,CR);
     faro(.96,.58,.098);L.cil([0,.80,-.90],[0,.80,-.93],.05,.045,12,RJ,2);dirs(.90,.52,.74,-.89);placa(.64,-.92);arco(D,ej,r,.345,.25,2.75,.060,CR,9);arco(D,-ej,r,.352,.20,2.45,.072,CR,9)}
   if(!sc)D.caja(0,.60,-.30,.13,.12,.30,NG);
+  if(pol){const VE=[.005,.17,.035],BL=[.72,.74,.70];P.caja(0,1.075,-.86,.40,.24,.34,B);P.loft([[-1.03,.19,1.19,1.24,.9,.02],[-.86,.20,1.19,1.27,.85,.02],[-.69,.19,1.19,1.24,.9,.02]],B);for(const s of [-1,1]){D.caja(s*.2015,.995,-.86,.004,.045,.335,VE);D.caja(s*.198,.745,.33,.018,.045,.20,VE);for(const [x,w,f] of barras('POLICIA',5)){const e=.0068,y=1.135-f*e;D.caja(s*.2025,y,-.86-s*(x+w/2)*e,.004,e*1.02,w*e,VE)}}
+    D.caja(0,.995,-1.0315,.39,.045,.004,VE);for(const [x,w,f] of barras('POLICIA',5)){const e=.0076,y=1.14-f*e;D.caja(-(x+w/2)*e,y,-1.0325,w*e,e*1.02,.004,VE)}
+    V.cuad([-.13,1.10,.50],[.13,1.10,.50],[.10,1.36,.38],[-.10,1.36,.38],[.05,.06,.07]);V.cuad([.13,1.10,.50],[-.13,1.10,.50],[-.10,1.36,.38],[.10,1.36,.38],[.05,.06,.07]);D.cil([-.15,1.24,-.99],[-.15,1.46,-.99],.010,.010,6,GR);L.caja(-.15,1.49,-.99,.07,.07,.07,[.1,.2,1],3);for(const [s,c,l] of [[-1,[.1,.2,1],3],[1,[1,.05,.05],4]])L.caja(s*.15,1.0,.50,.05,.05,.05,c,l)}
   return {P,D,V,L,fr:{P:P.fr,D:D.fr,V:V.fr,L:L.fr}}}
 // ── Carros: siluetas de los que más se venden nuevos y usados en el país, con nombres propios ──
 export const AUTOS={

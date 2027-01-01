@@ -2,9 +2,11 @@
 // 1 traje con solapa (y corbata, o placa colgada), 2 delantal, 3 overol engrasado, 4 cuello de sacerdote, 5 correa cruzada.
 // Además, dos accesorios con volumen: sombrero de ala y bolso de herramientas.
 import * as T from 'three';
+import {UNIF,gorra} from './uniforme.js';
 export const ROCV='varying vec3 vB;uniform float uRol,uMu;',ROCF='varying vec3 vB;uniform float uRol,uMu;uniform vec3 uS1,uS2,uS3;float en_(float d){return smoothstep(0.,max(fwidth(d),.0006),d);}';
 // el saco lleva volumen propio: manga y faldón separados del cuerpo
-export const ROV=`vB=position;if(uRol>.5&&uRol<1.5){float X_=abs(position.x),s_=(X_-.17)*.72+(1.38-position.y)*.69;if(X_>.19&&position.y>.80)transformed+=normal*.013*(1.-smoothstep(uMu-.004,uMu+.004,s_));else if(X_<.27)transformed+=normal*(.012+.012*smoothstep(1.0,.80,position.y))*smoothstep(.775,.785,position.y)*(1.-smoothstep(1.36,1.42,position.y));}`;
+export const ROV=`vB=position;if(uRol>.5&&uRol<1.5){float X_=abs(position.x),s_=(X_-.17)*.72+(1.38-position.y)*.69;if(X_>.19&&position.y>.80)transformed+=normal*.013*(1.-smoothstep(uMu-.004,uMu+.004,s_));else if(X_<.27)transformed+=normal*(.012+.012*smoothstep(1.0,.80,position.y))*smoothstep(.775,.785,position.y)*(1.-smoothstep(1.36,1.42,position.y));}
+  if(uRol>5.5){float X_=abs(position.x);if(X_>.19&&position.y>.80)transformed+=normal*.008;else if(position.y>.99&&position.y<1.44)transformed+=normal*.014*(1.-smoothstep(.135,.175,X_));}`;
 export const ROF=`if(uRol>.5){vec3 a=diffuseColor.rgb;float X=abs(vB.x),y=vB.y,s=(X-.17)*.72+(1.38-y)*.69,te=.90+.20*texture2D(uRuido,vB.xy*7.+vB.zz*5.).b;bool fr=vB.z>.0&&X<.20,ar=X>.19&&y>.80;
   if(uRol<1.5){
     #ifdef TELA
@@ -27,6 +29,7 @@ export const ROF=`if(uRol>.5){vec3 a=diffuseColor.rgb;float X=abs(vB.x),y=vB.y,s
     else if(!ar&&y>1.26&&y<1.45&&abs(X-.080)<.009)a=uS2*te;else if(!ar&&abs(y-1.02)<.011&&X<.24)a=uS2*te;}
   else if(uRol<3.5){if(y>.09&&y<1.44&&!(X>.30)){float m=texture2D(uRuido,vB.xy*1.7+.2).r,n=texture2D(uRuido,vB.zy*2.3+.6).g;a*=mix(1.,.38,smoothstep(.56,.78,m)*.8)*mix(1.,.6,smoothstep(.6,.8,n));if(fr&&y>.92)a=mix(a,vec3(.35,.35,.36),en_(.0035-X)*.8);if(fr&&abs(vB.x-.085)<.034&&abs(y-1.255)<.014)a=abs(vB.x-.085)<.030&&abs(y-1.255)<.010?vec3(.62,.60,.55):vec3(.40,.03,.02);if(abs(y-.955)<.016)a=vec3(.045,.030,.018);}}
   else if(uRol<4.5){if(vB.z>-.02&&X<.030&&y>1.447&&y<1.476)a=vec3(.80,.79,.76);}
+`+UNIF+`
   else{float d=abs((vB.x*.80-(y-1.17)*.60));if(!ar&&y>.92&&y<1.46&&d<.021&&X<.20)a=vec3(.055,.048,.035)*te*(1.-.4*en_(.004-abs(d-.016)));}
   diffuseColor.rgb=max(a,vec3(.002));}`;
 export const uRol=mu=>({uRol:{value:0},uMu:{value:mu},uS1:{value:new T.Vector3()},uS2:{value:new T.Vector3()},uS3:{value:new T.Vector3()}});
@@ -40,4 +43,5 @@ function cuelga(q,hu,o,x,y,z){let sk=null;q.m.traverse(m=>{if(m.isSkinnedMesh&&!
 function copa(q){if(q.b.copa)return q.b.copa;let t=0,z0=9,z1=-9;q.m.traverse(m=>{if(!m.isSkinnedMesh)return;const p=m.geometry.attributes.position;for(let i=0;i<p.count;i++)t=Math.max(t,p.getY(i))});q.m.traverse(m=>{if(!m.isSkinnedMesh)return;const p=m.geometry.attributes.position;for(let i=0;i<p.count;i++)if(p.getY(i)>t-.10){z0=Math.min(z0,p.getZ(i));z1=Math.max(z1,p.getZ(i))}});return q.b.copa=[t,(z0+z1)/2]}
 export function prendas(q,p){const u=q.u;u.uRol.value=p.rol||0;if(p.rol){u.uS1.value.set(...(p.s1||p.c1));u.uS2.value.set(...(p.s2||[.78,.77,.74]));u.uS3.value.set(...(p.s3||[-1,0,0]))}
   if(p.som&&!q.som_){const [t,z]=copa(q);q.som_=cuelga(q,'Bip01_Head',sombrero(),0,t-.098,z)}if(q.som_)q.som_.visible=!!p.som;
+  {const k=p.rol>5?p.rol:0;if(k&&!q.go_)q.go_={};if(k&&!q.go_[k]){const [t,z]=copa(q);q.go_[k]=cuelga(q,'Bip01_Head',gorra(k),0,t-.067,z)}if(q.go_){for(const i in q.go_)q.go_[i].visible=+i===k;q.m.traverse(m=>{if(m.isMesh&&m.material.name==='pelo')m.visible=!k})}}
   if(p.bol&&!q.bol_)q.bol_=cuelga(q,'Bip01_Spine',bolso(),-.165,.90,-.09);if(q.bol_)q.bol_.visible=!!p.bol}

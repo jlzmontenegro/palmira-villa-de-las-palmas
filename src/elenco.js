@@ -30,5 +30,7 @@ export function reparte(o){const et=o.et??etnia(),mo=random()<(MOCHO[o.tp]||0)?1
   else if(d.sexo==='f'){o.cam_=el(CAM);o.c1=(o.cam_||d.c1).slice();o.pan_=el(PANM);o.c2=o.pan_;o.pat=0;o.tat=0}
   else{o.cam_=el(CAM);o.c1=(o.cam_||d.c1).slice();o.c2=d.c2;o.tin=undefined;o.pat=0;o.tat=0}
   o.tp=d.malla;o.mc=o.c1;return o}
+// Cara y cuerpo para la gente de uniforme: uno de los modelos de manga corta, según el tono de piel; el 1 no, que el pelo no le cabe en la gorra
+export function oficial(){const et=etnia(),L=[];ELENCO.forEach((d,i)=>{if(d.cu&&i!==1&&(d.osc===2?et===2:!(d.osc&&et===1)))L.push(i)});const i=el(L),d=ELENCO[i],tz=el(TEZ[et]),pie=tz.map((v,k)=>v/d.c3[k]);return {et,mod:i,pie_:pie,c3:d.c3.map((v,k)=>v*pie[k]),pelo:d.pelo,corte:d.corte}}
 // Un personaje fijo de la historia: siempre la misma cara, el mismo tono y la misma ropa
 export function fijo(mod,o){const d=ELENCO[mod],pie=o.pie||[1,1,1];return {c1:d.c1,c2:d.c2,...o,mod,fij:1,tp:d.malla,pie_:pie,c3:d.c3.map((v,k)=>v*pie[k]),cam_:d.cu||d.propia?undefined:o.c1,pan_:d.sexo==='f'&&!d.propia?o.c2:undefined,mo:o.mo||0,pelo:o.pelo??d.pelo,corte:d.corte,barba:false,tat:o.tat||0}}
