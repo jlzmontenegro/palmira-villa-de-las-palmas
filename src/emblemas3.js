@@ -6,7 +6,7 @@ import {Cara} from './monumentos.js';
 import {G} from './vehiculos.js';
 import {prisma,ancha} from './llanogrande.js';
 import {PI,hypot,round,max,min,abs,cos,sin,LA,PD,TE,VI,LU,BL,HU,CO,GR,VD,VV,MT,BQ,AZ,lee,mueve,caras,losa,pone,dado} from './emblemas2.js';
-const CA=[.68,.56,.41],CM=[.75,.63,.46],PI_=[.36,.27,.18],LI=[.72,.62,.44],LD=[.47,.20,.095],MO=[.30,.085,.07],AC=[.74,.60,.33],RJ=[.30,.075,.04];
+const CA=[.72,.71,.68],CM=[.66,.65,.62],PI_=[.36,.27,.18],LI=[.72,.62,.44],LD=[.47,.20,.095],MO=[.30,.085,.07],AC=[.74,.60,.33],RJ=[.30,.075,.04];
 const AA=lee('-96.4,17.9 -95.8,13.9 -92.9,14.4 -88.6,-14.8 -74,-12.3 -74.3,-9.7 -55.4,-7.8 -60.3,22.7');
 const TM=lee('61.9,3.8 64.7,-17.1 74.8,-15.8 101,-12.4 98.6,7.8'),EX=lee('346.7,202.1 364.1,204.4 360.1,221.7 355.6,240.8 340.9,238.9'),PJ=lee('-58.6,714.5 -63.3,749.4 -69.3,785.2 -73.2,788.1 -95.8,785.1 -82.4,710.1');
 // Marcos girados: Alcaldía y Coliseo

@@ -43,8 +43,6 @@ export async function cargar(prog){
   EXT.vias?.(M);
   // índices por celda
   const idx=(arr,f)=>{const m=new Map();for(const o of arr){const [x,z]=f(o),k=clave(Math.floor(x/C),Math.floor(z/C));let a=m.get(k);if(!a)m.set(k,a=[]);a.push(o)}return m};
-  // luminarias del Parque Bolívar
-  for(const [x,z] of [[-30,-30],[-8,-36],[16,-32],[38,-28],[-32,-4],[-5.5,10],[20,-8],[38,4],[-30,18],[8,24],[28,24]]){if(M.arboles.some(t=>Math.hypot(t.x-x,t.z-z)<2.2))continue;const h=Math.atan2(2-x,-5-z);M.postes.push({x,z,a:h,prev:-1,av:1})}
   M.arbC=idx(M.arboles,o=>[o.x,o.z]);M.posC=idx(M.postes,o=>[o.x,o.z]);M.lugC=idx(M.lugares.filter(l=>l.nx!==null),o=>[o.x,o.z]);
   M.aceC=idx(M.aceras,a=>{const k=(a.p.length>>2)*2;return [a.p[k],a.p[k+1]]});M.zonC=idx(M.zonas,z=>[z.x,z.z]);
   M.cebC=idx(M.cebras,c=>[c[0]/10,c[1]/10]);M.parC=idx(M.pares,c=>[c[0]/10,c[1]/10]);
@@ -111,6 +109,8 @@ export function choca(x,z,r,y=0,ve=0){let hit=false;res.nx=res.nz=res.p=0;res.o=
   res.x=x;res.z=z;if(!hit)return null;const l=Math.hypot(res.nx,res.nz)||1;res.nx/=l;res.nz/=l;return res}
 // ¿El punto está dentro de un edificio? Los polígonos se guardan en casillas de 25 m
 const pol=new Map();const metePol=p=>{let a=1e9,b=-1e9,c=1e9,d=-1e9;for(let i=0;i<p.length;i+=2){a=Math.min(a,p[i]);b=Math.max(b,p[i]);c=Math.min(c,p[i+1]);d=Math.max(d,p[i+1])}for(let i=Math.floor(a/25);i<=Math.floor(b/25);i++)for(let j=Math.floor(c/25);j<=Math.floor(d/25);j++){const k=km(i,j);let l=pol.get(k);if(!l)pol.set(k,l=[]);l.push(p)}};
+// Jardineras y otros macizos que la gente debe rodear
+export const rellena=metePol;
 export function adentro(x,z){if(INT.d)return false;prepara(x,z,60);const l=pol.get(km(Math.floor(x/25),Math.floor(z/25)));if(l)for(const p of l){let d=false;for(let i=0,j=p.length-2;i<p.length;j=i,i+=2)if((p[i+1]>z)!==(p[j+1]>z)&&x<(p[j]-p[i])*(z-p[i+1])/(p[j+1]-p[i+1])+p[i])d=!d;if(d)return true}return false}
 // Punto de acera libre junto a una vía: prueba ambos lados y se acerca a la calzada si hay un edificio encima
 export function acera(q,o,k){for(const f of [1,-1,.86,-.86,.7,-.7,.5,0]){const x=q.x-o.dz*k*f,z=q.z+o.dx*k*f;if(!adentro(x,z)&&!adentro(x-o.dz*.6*Math.sign(f),z+o.dx*.6*Math.sign(f)))return {x,z,s:Math.sign(f)||1}}return {x:q.x,z:q.z,s:1}}

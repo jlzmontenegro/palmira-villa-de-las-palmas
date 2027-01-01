@@ -7,7 +7,7 @@ import {ropa} from './gente.js';
 import {pesos} from './hud.js';
 const {sin,cos,PI,min,max,abs,hypot,atan2,round,random:az}=Math,de=l=>l[az()*l.length|0];
 // Dónde esperan, hacia dónde miran y de qué pelaje es cada caballo
-const PU=[{x:-14,z:-41,h:2.8,capa:'tordillo',c:[.80,.79,.75]},{x:24,z:-35.5,h:2.75,capa:'castano',c:[.80,.79,.75]}];
+const PU=[{x:0,z:-56.6,h:1.414,capa:'tordillo',c:[.80,.79,.75]},{x:24.8,z:-53.1,h:1.414,capa:'castano',c:[.80,.79,.75]}];
 const NE=[.03,.03,.035],RO=[.36,.05,.05],OR=[.52,.40,.15],MD=[.16,.075,.035];
 const ZA=-1.60,ZD=-.05,RA=.54,RD=.43;
 // Carruaje blanco, como manda la tradición del parque
