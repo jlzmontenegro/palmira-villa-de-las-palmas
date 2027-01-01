@@ -90,6 +90,8 @@ Detrás de vitrinas y ventanas hay cuartos simulados en el shader de fachadas (`
 
 La casa de la abuela (fachada en `src/casabuela.js`, interior en `src/abuela.js`, cuadros en `src/laminas.js`) tiene sala, comedor, cocina, patio de ropas, baño y dos alcobas, con paredes divisorias. La distribución y los cuadros son inventados.
 
+Llanogrande (`src/llanogrande.js`), Unicentro y el Hospital Raúl Orejuela (`src/emblemas.js`) están modelados a mano mirando fotos con fecha de 2020 en adelante. Lo que no se ve en esas fotos, como las fachadas traseras y la mercancía de las vitrinas, es aproximado.
+
 Los datos derivados de `datos/` conservan la licencia de su fuente (ODbL para OpenStreetMap, CC BY-SA 4.0 para el catastro). Personajes e historias son ficción. Los sonidos se sintetizan en el navegador, salvo las grabaciones de `datos/sonidos.bin`, recortadas y normalizadas para el juego:
 
 - Disparos: [Gunshot sounds](https://opengameart.org/content/gunshot-sounds), de Vincent Sevedge. La página los publica como CC0 y la nota del archivo como [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/); se da el crédito.
