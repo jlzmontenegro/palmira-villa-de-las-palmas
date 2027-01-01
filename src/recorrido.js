@@ -5,10 +5,11 @@ const {sin,cos,min,max}=Math,DU=15;
 // f: foto · n: lugar · h: hora · ll: lluvia · c: centro de la carga · a,b: cámara al empezar y al terminar · m,k: hacia dónde mira · fo: campo de visión
 export const TOMAS=[
   {f:'bolivar',n:'Parque Bolívar y la Catedral',h:9.2,ll:0,c:[4,10],a:[-41,4.4,-45],b:[-43.5,3.7,-33],m:[-26,11,38],k:[-29,12,40],fo:60},
-  {f:'llanogrande',n:'Centro comercial Llanogrande',h:10.2,ll:0,c:[-1845,-70],a:[-1862,4,-70],b:[-1852,3.3,-67],m:[-1822,6,-60],k:[-1815,7,-62],fo:60},
+  {f:'llanogrande',n:'Centro comercial Llanogrande',h:10.2,ll:0,c:[-1845,-70],a:[-1968,52,34],b:[-1936,46,38],m:[-1858,0,-72],k:[-1850,0,-76],fo:56},
   {f:'carmen',n:'Iglesia del Carmen',h:7.6,ll:0,c:[240,-15],a:[279,4.4,-28.5],b:[268,3.8,-28.5],m:[222,13,-26],k:[216,15,-25],fo:66},
   {f:'unicentro',n:'Unicentro, carrera 39',h:8.7,ll:0,c:[-1090,-1430],a:[-1086,4.2,-1463],b:[-1083.5,3.4,-1453],m:[-1103,5.5,-1428],k:[-1104,6,-1428],fo:64},
   {f:'trinidad',n:'La Trinidad y la Casa de la Cultura',h:10.4,ll:0,c:[548,126],a:[518.6,4.6,106.6],b:[524,3.8,112],m:[546,11,146],k:[549,12,146],fo:66},
+  {f:'bosque',n:'Bosque Municipal',h:9.3,ll:0,c:[1468,125],a:[1460.8,3.7,132.4],b:[1465.5,3.1,130.9],m:[1467,3.6,117],k:[1471,3.6,117],fo:66},
   {f:'veintiocho',n:'Carrera 28',h:17.2,ll:.9,c:[136,110],a:[137.6,3,92],b:[130,3.2,128],m:[127,4.4,165],k:[119,4.4,218],fo:60},
   {f:'hospital',n:'Hospital Raúl Orejuela Bueno',h:8.3,ll:0,c:[212,-950],a:[213.4,4.3,-915],b:[211,3.7,-931],m:[199,8,-962],k:[197,9,-966],fo:64},
   {f:'cardenas',n:'Colegio Cárdenas',h:8.1,ll:0,c:[244,-605],a:[247.5,3,-571],b:[249,4,-590],m:[232,4,-606],k:[233,5,-618],fo:62},

@@ -195,7 +195,7 @@ export function materiales(sueloTex,box){
       float s=max(m.r+m.g+m.b+m.a,.001);diffuseColor.rgb=(urb*m.r+ca*m.g+pas*m.b+bos*m.a)/s;gNt=pn(t,.8);}`,
     rug:`roughnessFactor=.97;diffuseColor.rgb*=1.-.3*uMoj;`,nor:`{vec3 nw=normalize(vec3(gNt.x,gNt.z*2.,gNt.y));normal=normalize((viewMatrix*vec4(nw,0.)).xyz);}`});
   // Agua: cáusticas, ondas y reflejo planar
-  MAT.agua=parche(std({roughness:.08}),{id:'agua',cabV:`attribute vec4 aM;varying vec4 vM;`,v:`vM=aM;`,cabF:`varying vec4 vM;`+REFL+`
+  MAT.agua=parche(std({roughness:.08,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-4}),{id:'agua',cabV:`attribute vec4 aM;varying vec4 vM;`,v:`vM=aM;`,cabF:`varying vec4 vM;`+REFL+`
       float caus(vec2 p){float t=uT*.55+23.;vec2 i=p;float c=1.;for(int n=0;n<4;n++){float k=t*(1.-3.5/float(n+1));i=p+vec2(cos(k-i.x)+sin(k+i.y),sin(k-i.y)+cos(k+i.x));c+=1./length(vec2(p.x/(sin(i.x+k)/.005),p.y/(cos(i.y+k)/.005)));}c=1.17-pow(c/4.,1.4);return pow(abs(c),8.);}
       vec3 onda(vec2 p){vec2 a=texture2D(uRuido,p*.06+uT*vec2(.012,.008)).rg-.5,b=texture2D(uRuido,p*.17-uT*vec2(.02,.013)).gr-.5;return normalize(vec3((a.x+b.x*.6)*.28,1.,(a.y+b.y*.6)*.28));}`,
     color:`{float pi=vM.x;vec3 V=normalize(cameraPosition-vPW);vec3 n=onda(vPW.xz);float pr=pi>.5?1.4:1.1;vec2 fo=vPW.xz-V.xz/max(V.y,.25)*pr*.6+n.xz*1.2;vec3 fon=pi>.5?mix(vec3(.10,.42,.50),vec3(.30,.66,.70),step(.06,fract(fo.x*1.6))*step(.06,fract(fo.y*1.6))):vec3(.075,.10,.055)*(.6+texture2D(uRuido,fo*.08).r);
