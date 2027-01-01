@@ -3,6 +3,7 @@
 // Coliseo 2025. Lo que esas fotos no dejan ver es aproximado. Los nombres van en letra corriente. No se copian imágenes.
 import {M,alt,muroExtra,enCalzada} from './datos.js';
 import {Cara} from './monumentos.js';
+import {banderas,COL,VALLE,PALMIRA} from './banderas.js';
 import {G} from './vehiculos.js';
 import {prisma,ancha} from './llanogrande.js';
 import {PI,hypot,round,max,min,abs,cos,sin,LA,PD,TE,VI,LU,BL,HU,CO,GR,VD,VV,MT,BQ,AZ,lee,mueve,caras,losa,pone,dado} from './emblemas2.js';
@@ -31,7 +32,7 @@ function alcaldia(){const g=new G(),W=25,D=15,y0=5.2,f=3.3,n=9,T=y0+8*f,H=T+5;
   g.caja(0,H+.15,0,W-1,.35,D-1,[.5,.47,.42],0);g.caja(3,H+1.5,1,8,2.6,6,CA,0);g.cil([5,H+2.6,1],[5,H+10,1],.07,.03,5,GR,0);
   // espejo de agua azul y astas con banderas al frente
   g.caja(-3,.25,-D/2-6.5,10,.9,3.4,[.055,.17,.36],0);g.caja(-3,.72,-D/2-6.5,9.4,.04,2.8,[.10,.28,.36],VI);
-  for(const [i,B] of [[[.06,.30,.10],[.74,.73,.70],[.70,.56,.05]],[[.72,.52,.02],[.03,.08,.34],[.50,.03,.04]],[[.15,.38,.58],[.74,.73,.70],[.15,.38,.58]]].entries()){const x=-6+i*3,z=-D/2-4.2;g.cil([x,0,z],[x,9.5,z],.06,.04,7,BL,0);for(let k=0;k<3;k++)for(const s of [0,1]){const a=[x+.07+k*.34,9.2-k*.28,z+.12*(k%2)],b=[x+.41+k*.34,8.92-k*.28,z+.12*((k+1)%2)],u=[a[0],a[1]-2.7,a[2]],v=[b[0],b[1]-2.6,b[2]];s?g.cuad(u,v,b,a,B[k],0):g.cuad(v,u,a,b,B[k],0)}}
+  for(let i=0;i<3;i++){const x=-6+i*3,z=-D/2-4.2;g.cil([x,0,z],[x,9.5,z],.06,.04,7,BL,0);g.cil([x,9.5,z],[x,9.64,z],.07,.05,7,[.50,.38,.10],0)}
   // Concejo: cuerpo bajo sobre la carrera 29, con alero corrido y relieve hacia la plazoleta
   g.caja(16.4,4.5,21.9,12.8,10,26.4,CM,0);g.caja(16.4,9.6,21.9,13.2,.3,26.8,[.55,.47,.36],0);for(let i=0;i<9;i++)g.caja(16.4,9.95,11+i*2.8,8,.5,.9,HU,0);g.caja(18.2,2.1,2.1,11.2,6.4,13.9,PI_,PD);g.caja(18.2,5.4,2.1,11.5,.3,14.2,CM,0);
   {const c=new Cara(g,[10,0,21.9],-PI/2);c.placa(-12.6,12.6,.1,2.7,.03,VV,VI);c.placa(-12.6,12.6,3.9,5.1,.03,VD,VI);c.bl(-13.2,13.2,2.75,3.95,0,1.9,CM,0);for(let i=0;i<=12;i++)c.bl(-12.6+i*2.1-.06,-12.6+i*2.1+.06,.1,2.7,.03,.12,MT,0);for(const u of [-8.4,0,8.4])c.bl(u-.2,u+.2,-.3,2.75,1.3,1.7,CM,0);
@@ -110,7 +111,7 @@ function coliseo(){const g=new G(),W=[.66,.67,.65],T=[.25,.26,.27],r=(a,c,h,t)=>
   return g}
 export function emblemas3(g){const mon=g.mun.mon,muro=(P,y)=>P.forEach((p,i)=>muroExtra(...p,...P[(i+1)%P.length],y)),c=(P,h)=>P.forEach((p,i)=>muroExtra(...p,...P[(i+1)%P.length],alt(...p)+h)),caja=(F,a0,a1,b0,b1,y)=>muro([F(a0,b0),F(a1,b0),F(a1,b1),F(a0,b1)],y);
   const po=(P,i,ox,oz)=>{const p=P[i],q=P[(i+1)%P.length],l=hypot(q[0]-p[0],q[1]-p[1]),s=P.reduce((a,p,i)=>{const q=P[(i+1)%P.length];return a+p[0]*q[1]-q[0]*p[1]},0)>0?1:-1,n=[(q[1]-p[1])*s/l,-(q[0]-p[0])*s/l],u=[n[1],-n[0]],m=[(p[0]+q[0])/2,(p[1]+q[1])/2];return {n,at:(a,d)=>[m[0]+u[0]*a+n[0]*d,m[1]+u[1]*a+n[1]*d]}};
-  {const y=alt(12,62)+.05;mon.pon(alcaldia(),AL.x,AL.z,AL.h,y);for(const q of [[-12,-6.6,-5.9,6.9],[7.2,12,-5.9,6.9],[-6.6,7.2,-1.6,6.9],[10,22.8,8.7,35.1],[12.5,23.8,-4.9,8.7],[-8,2,-15.7,-12.3],[-17.5,-10.5,21.5,26.5]])caja(AL,...q,y+(q[2]<-10||q[3]===26.5?1:9));for(const s of [-1,1])muroExtra(...AL(s*13.7-3,-9.1),...AL(s*13.7+3,-9.1),y+1.3)}
+  {const y=alt(12,62)+.05;mon.pon(alcaldia(),AL.x,AL.z,AL.h,y);banderas(g,[PALMIRA,COL,VALLE].map((C,i)=>{const [a,b]=AL(-6+i*3,-11.7);return [a,y+9.4,b,C]}));for(const q of [[-12,-6.6,-5.9,6.9],[7.2,12,-5.9,6.9],[-6.6,7.2,-1.6,6.9],[10,22.8,8.7,35.1],[12.5,23.8,-4.9,8.7],[-8,2,-15.7,-12.3],[-17.5,-10.5,21.5,26.5]])caja(AL,...q,y+(q[2]<-10||q[3]===26.5?1:9));for(const s of [-1,1])muroExtra(...AL(s*13.7-3,-9.1),...AL(s*13.7+3,-9.1),y+1.3)}
   {const ox=-76,oz=4,y=alt(-56,8);mon.pon(antigua(ox,oz),ox,oz,0,y+.03);c(AA,14)}
   {const ox=80,oz=-5,y=alt(61,-6);mon.pon(teatro(ox,oz),ox,oz,0,y+.05);c(TM,14);const f=po(TM,0);let p=f.at(0,.36);pone(g,'TEATRO MATERÓN',8.2,1.15,'#2b2b2e',p[0],y+6.05,p[1],...f.n);p=f.at(6.6,.36);pone(g,['GUILLERMO BARNEY MATERÓN','CENTRO CULTURAL'],2.9,.6,'#2b2b2e',p[0],y+1.1,p[1],...f.n)}
   {const ox=352,oz=220,y=alt(355,201);mon.pon(exito(ox,oz),ox,oz,0,y+.03);c(EX,8);const f=po(EX,0);let p=f.at(.2,.3);pone(g,'éxito',7.4,2.2,'#26262a',p[0],y+7.45,p[1],...f.n);p=f.at(1.6,.3);pone(g,'vecino',3.4,1,'#c2332c',p[0],y+6.25,p[1],...f.n)}

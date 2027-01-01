@@ -5,6 +5,7 @@ import * as T from 'three';
 import {M,alt,piso,muroExtra,fijo,dentro,enCalzada,solidifica,rellena} from './datos.js';
 import {G} from './vehiculos.js';
 import {MAT} from './materiales.js';
+import {banderas,COL,VALLE,PALMIRA} from './banderas.js';
 const {hypot,sin,cos,PI,abs,max,min,round,floor}=Math,X0=2.7,Z0=-9.6,A=.157,c_=cos(A),s_=sin(A);
 // Del plano del parque (u hacia la carrera 29, v hacia la calle 30) al mundo
 export const W=(u,v)=>[X0+u*c_-v*s_,Z0+u*s_+v*c_];
@@ -92,8 +93,8 @@ export function parque(g){const mat=g.mun.mon.mat,g3=[],malla=(o,u,v,y,so=1,h=0)
     for(const s of [-1,1])for(let i=0;i<3;i++){const y=H-.15*(i+1),a=s>0?v1+i*.42:v0-i*.42,b=a+s*.42;const E=s>0?[[u0,u1]]:[[u0,u1]];for(const [x0,x1] of E){if(i<2)q(x0,min(a,b),x1,max(a,b),y,[.47,.46,.43]);const p=[x0-cu,y-(i>1?.2:0),a-cv],r=[x1-cu,y-(i>1?.2:0),a-cv],t=[x1-cu,y+.15,a-cv],w=[x0-cu,y+.15,a-cv];s>0?o.cuad(p,r,t,w,[.36,.35,.33],2):o.cuad(r,p,w,t,[.36,.35,.33],2)}}
     // jardinera con astas sobre la tarima
     const C=[[2,24.6],[10.5,24.6],[10.5,28.9],[2,28.9]].map(p=>[p[0]-cu,p[1]-cv]);C.forEach((a,i)=>muro(o,a,C[(i+1)%4],.42,H,H+.52,AZ,TP));q(2.4,25,10.1,28.5,H+.42,[.07,.14,.03]);for(let i=0;i<16;i++)mata(o,2.9+i*.45-cu,H+.4,25.5+(i%3)*1.25-cv,.42,.35+hz(i)*.25,VE[i%4],i+700);
-    const BA=[[[.72,.52,.02],[.03,.08,.34],[.50,.03,.04]],[[.15,.38,.58],[.74,.73,.70],[.15,.38,.58]],[[.06,.30,.10],[.74,.73,.70],[.70,.56,.05]]];for(let i=0;i<3;i++){const x=3.9+i*2.3-cu,z=26.7-cv;o.cil([x,H,z],[x,10.2,z],.055,.035,7,BL,0);for(let k=0;k<3;k++)for(const s of [0,1]){const a=[x+.05+k*.3,9.9-k*.34,z+.1*(k%2)],b=[x+.35+k*.3,9.56-k*.34,z+.1*((k+1)%2)];for(let f=0;f<3;f++){const h=[0,1.05,1.58,2.1],P=(p,j)=>[p[0]-j*.06,p[1]-j,p[2]],e=[P(a,h[f+1]),P(b,h[f+1]),P(b,h[f]),P(a,h[f])];s?o.cuad(...e,BA[i][f],0):o.cuad(e[1],e[0],e[3],e[2],BA[i][f],0)}}}
-    const m=malla(o,cu,cv);solidifica(m.geometry,m.position.x,m.position.y,m.position.z,-A);
+    for(let i=0;i<3;i++){const x=3.9+i*2.3-cu,z=26.7-cv;o.cil([x,H,z],[x,12.2,z],.06,.035,7,BL,0);o.cil([x,12.2,z],[x,12.34,z],.07,.05,7,[.50,.38,.10],0)}
+    const m=malla(o,cu,cv);banderas(g,[VALLE,COL,PALMIRA].map((C,i)=>{const [x,z]=W(3.9+i*2.3,26.7);return [x,m.position.y+12.1,z,C]}));solidifica(m.geometry,m.position.x,m.position.y,m.position.z,-A);
     const e=malla(bolivar(),14.6,21.4,m.position.y+H);solidifica(e.geometry,e.position.x,e.position.y,e.position.z,-A);fijo(e.position.x,e.position.z,1,4)}
   // materas bajas de las palmas, cuñas de la carrera 29, bancas de concreto, bolardos y alcorque con banca redonda
   {const o=new G(),b=(u,v,y,w,h,l,c,t=2)=>{const [x,z]=W(u,v);o.caja(u,alt(x,z)+y,v,w,h,l,c,t)};
