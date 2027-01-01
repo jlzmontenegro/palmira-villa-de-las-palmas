@@ -6,17 +6,17 @@ import {Cara} from './monumentos.js';
 import {G} from './vehiculos.js';
 import {letra} from './colegios.js';
 import {prisma,ancha} from './llanogrande.js';
-const {PI,hypot,round,max,min,abs,atan2,cos,sin}=Math,LA=1,PD=2,TE=3,VI=4,LU=5;
-const BL=[.80,.79,.76],HU=[.66,.66,.64],CO=[.56,.55,.52],GR=[.46,.47,.48],VD=[.03,.036,.045],VV=[.025,.075,.055],MT=[.10,.10,.105],BQ=[.34,.335,.325],RO=[.55,.055,.05],AM=[.72,.47,.13],NA=[.55,.19,.055],VT=[.20,.035,.035],AZ=[.03,.07,.26],CR=[.74,.66,.47],OC=[.60,.36,.10];
-const lee=s=>s.split(' ').map(p=>p.split(',').map(Number)),mueve=(P,x,z)=>P.map(p=>[p[0]-x,p[1]-z]);
-const area=P=>P.reduce((a,p,i)=>{const q=P[(i+1)%P.length];return a+p[0]*q[1]-q[0]*p[1]},0);
-function caras(g,P,f){const s=area(P)>0?1:-1;P.forEach((p,i)=>{const q=P[(i+1)%P.length],X=q[0]-p[0],Z=q[1]-p[1];f(new Cara(g,[(p[0]+q[0])/2,0,(p[1]+q[1])/2],atan2(Z*s,-X*s)),hypot(X,Z),i)})}
+export const {PI,hypot,round,max,min,abs,atan2,cos,sin}=Math,LA=1,PD=2,TE=3,VI=4,LU=5;
+export const BL=[.80,.79,.76],HU=[.66,.66,.64],CO=[.56,.55,.52],GR=[.46,.47,.48],VD=[.03,.036,.045],VV=[.025,.075,.055],MT=[.10,.10,.105],BQ=[.34,.335,.325],RO=[.55,.055,.05],AM=[.72,.47,.13],NA=[.55,.19,.055],VT=[.20,.035,.035],AZ=[.03,.07,.26],CR=[.74,.66,.47],OC=[.60,.36,.10];
+export const lee=s=>s.split(' ').map(p=>p.split(',').map(Number)),mueve=(P,x,z)=>P.map(p=>[p[0]-x,p[1]-z]);
+export const area=P=>P.reduce((a,p,i)=>{const q=P[(i+1)%P.length];return a+p[0]*q[1]-q[0]*p[1]},0);
+export function caras(g,P,f){const s=area(P)>0?1:-1;P.forEach((p,i)=>{const q=P[(i+1)%P.length],X=q[0]-p[0],Z=q[1]-p[1];f(new Cara(g,[(p[0]+q[0])/2,0,(p[1]+q[1])/2],atan2(Z*s,-X*s)),hypot(X,Z),i)})}
 // Losa de cuatro puntas con espesor; sirve para cubiertas inclinadas
-function losa(g,P,e,col,k=0,bajo=col){if((P[1][2]-P[0][2])*(P[2][0]-P[0][0])-(P[1][0]-P[0][0])*(P[2][2]-P[0][2])<0)P=[...P].reverse();const B=P.map(p=>[p[0],p[1]-e,p[2]]);g.cuad(...P,col,k);g.cuad(B[3],B[2],B[1],B[0],bajo,0);P.forEach((p,i)=>{const j=(i+1)%4;g.cuad(B[i],B[j],P[j],p,col,0)})}
+export function losa(g,P,e,col,k=0,bajo=col){if((P[1][2]-P[0][2])*(P[2][0]-P[0][0])-(P[1][0]-P[0][0])*(P[2][2]-P[0][2])<0)P=[...P].reverse();const B=P.map(p=>[p[0],p[1]-e,p[2]]);g.cuad(...P,col,k);g.cuad(B[3],B[2],B[1],B[0],bajo,0);P.forEach((p,i)=>{const j=(i+1)%4;g.cuad(B[i],B[j],P[j],p,col,0)})}
 // Galpón de cubierta blanca a dos aguas con el caballete a lo largo de x
 function nave(g,x0,x1,z0,z1,h,f,mu,cu){const m=(z0+z1)/2;g.caja((x0+x1)/2,h/2-.5,m,x1-x0,h+1,z1-z0,mu,0);losa(g,[[x0-.5,h-.1,z0-.7],[x1+.5,h-.1,z0-.7],[x1+.5,h+f,m],[x0-.5,h+f,m]],.16,cu);losa(g,[[x0-.5,h-.1,z1+.7],[x1+.5,h-.1,z1+.7],[x1+.5,h+f,m],[x0-.5,h+f,m]],.16,cu);g.tri([x1,h,z1],[x1,h,z0],[x1,h+f-.1,m],mu,0);g.tri([x0,h,z0],[x0,h,z1],[x0,h+f-.1,m],mu,0)}
-const pone=(g,t,w,h,c,x,y,z,nx,nz,alza)=>{const m=letra(t,w,h,c);m.position.set(x,y,z);m.rotation.set(0,atan2(nx,nz),alza?PI/2:0,'YXZ');g.esc.add(m);return m};
-const dado=s=>()=>(s=(s*16807)%2147483647)/2147483647;
+export const pone=(g,t,w,h,c,x,y,z,nx,nz,alza)=>{const m=letra(t,w,h,c);m.position.set(x,y,z);m.rotation.set(0,atan2(nx,nz),alza?PI/2:0,'YXZ');g.esc.add(m);return m};
+export const dado=s=>()=>(s=(s*16807)%2147483647)/2147483647;
 const TC=lee('266.7,-1437.5 275.6,-1498.5 303,-1494 294.5,-1432.8'),BC=lee('352.2,-1485.4 331.9,-1362.1 300.5,-1367.2 311.3,-1432 294.5,-1432.8 303,-1494');
 const SU=lee('1079.6,-1167 1079.3,-1175.6 1080.2,-1179.7 1082.8,-1182.8 1085,-1184 1107.3,-1188.2 1107.2,-1171.5 1119.2,-1171.2 1118.5,-1119.2 1084,-1118.5'),FI=lee('1084,-1118.5 1118.5,-1119.2 1117,-1105.5 1101.5,-1092.3 1096,-1096 1091,-1102 1087,-1109.5'),DE=lee('1111.4,-1082.4 1127.5,-1096.6 1123.3,-1101.4 1107.2,-1087.2');
 const GA=lee('290.9,360.9 302.5,286.6 381.6,298.5 370.2,372.6'),EX=lee('-418.4,6.5 -402.9,7.5 -406.1,43.5 -413,42.9 -411.5,27.9 -420.5,27.1');

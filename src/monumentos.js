@@ -55,9 +55,6 @@ function catedral(){const g=new G();
     const X=s*9.1,Z=2.7;let y=15.4,r=1.25;for(let k=0;k<4;k++){const h=2.5-k*.2;torno(g,X,Z,[[r*.55,y],[r*.55,y+h]],10,cNE,0);for(let i=0;i<8;i++){const a=i/8*2*PI;g.cil([X+sin(a)*r*.86,y,Z+cos(a)*r*.86],[X+sin(a)*r*.86,y+h-.2,Z+cos(a)*r*.86],.12,.11,6,cPD,PD,false)}torno(g,X,Z,[[r*.8,y+h-.25],[r*1.12,y+h-.15],[r*1.12,y+h+.12],[r*.9,y+h+.15]],14,cPD,PD);y+=h+.15;r*=.88}domo(g,X,y,Z,r*.95,1.1,12,cPD,PD,5);cruz(g,X,y+1,Z,.9)}
   return g}
 // Torre de la Alcaldía: volumen crema con cuadrícula de ventanas hundidas
-function alcaldia(){const g=new G(),c=[.60,.53,.42],c2=[.52,.455,.355];const W=23,D=17,H=37;g.caja(0,H/2+3,0,W-1.0,H-6,D-1.0,cVI,VI);
-  for(const [a,x,z,w] of [[PI,0,-D/2,W],[0,0,D/2,W],[PI/2,W/2,0,D],[-PI/2,-W/2,0,D]]){const C=new Cara(g,[x,0,z],a),n=Math.round(w/2.55),q=w/n,h=w/2;for(let i=0;i<=n;i++){const e=i===0||i===n?.62:.34;C.bl(-h+i*q-e,-h+i*q+e,6.2,H,-.75,.0,c,PD)}for(let k=0;k<=10;k++){const y=6.2+k*3.02;C.bl(-h,h,y,y+(k===10?2.0:.95),-.75,.02,k%2?c:c2,PD)}}
-  g.caja(0,H+.1,0,W,.4,D,c2,PD);g.caja(2,H+1.8,1,8,3,6,c,PD);g.cil([4,H+3,1],[4,H+10,1],.06,.03,5,cNE,0);return g}
 // Estación del ferrocarril: alas de un piso con arcos y cuerpo central con frontón. Fachada hacia +x
 function estacion(){const g=new G(),m=[.23,.12,.07];const Lx=7;
   for(const s of [-1,1]){const L=s<0?56:44,z0=s*(8.6+L/2);g.caja(-1.5,3.1,z0,13,6.2,L,cBL,PD);const n=Math.round(L/5);for(const [x,a] of [[5,PI/2],[-8,-PI/2]]){const C=new Cara(g,[x,0,z0],a);for(let i=0;i<n;i++){const q=(i+.5)*L/n-L/2;C.arco(q,1.0,1.7,3.5,.04,m,0);C.marco(q,1.0,1.7,3.5,.24,0,.16,cBL,PD);C.bl(q-.03,q+.03,1.0,4.3,0,.08,cBL,PD);C.bl(q-.8,q+.8,2.6,2.68,0,.08,cBL,PD);C.bl(q+L/n/2-.25,q+L/n/2+.25,.0,6.2,0,.14,cBL,PD)}C.bl(-L/2,L/2,0,.8,0,.16,cPD,PD);C.moldura(-L/2,L/2,5.9,.5,.4,cBL)}
@@ -83,7 +80,6 @@ export function monumentos(esc){const mat=parche(new T.MeshStandardMaterial({ver
     rug:`roughnessFactor=mix(gR,min(gR,.55),uMoj*.5);`,emi:`totalEmissiveRadiance+=diffuseColor.rgb*gE*uNoche*3.;`});
   const pon=(g,x,z,h,y=alt(x,z))=>{const m=new T.Mesh(g.geo(),mat);m.position.set(x,y,z);m.rotation.y=h;m.castShadow=m.receiveShadow=true;esc.add(m);solidifica(m.geometry,x,y,z,h);return m};const mundo=(x,z,h)=>{const c=cos(h),s=sin(h);return (a,b)=>[x+a*c+b*s,z-a*s+b*c]};const muros=(W,P,y)=>P.forEach((q,i)=>muroExtra(...W(...q),...W(...P[(i+1)%P.length]),y));
   {const X=-42,Z=41.5,h=Math.atan2(-9,60),y=alt(X,Z+25)+.05;pon(catedral(),X,Z,h,y);muros(mundo(X,Z,h),[[-10.3,1],[10.3,1],[10.3,35.5],[13,35.5],[13,46.5],[10.3,46.5],[10.3,58],[-10.3,58],[-10.3,46.5],[-13,46.5],[-13,35.5],[-10.3,35.5]],y+16)}
-  pon(alcaldia(),15,72,-.165,alt(12,75)+.1);
   {const X=-428,Z=67.5,h=-.07,y=alt(X,Z)+.1;pon(estacion(),X,Z,h,y);muros(mundo(X,Z,h),[[5,-64.6],[-8,-64.6],[-8,-8.6],[-9,-8.6],[-9,8.6],[-8,8.6],[-8,52.6],[5,52.6],[5,8.6],[7,8.6],[7,-8.6],[5,-8.6]],y+7);for(const u of [-7.6,-4.6,-1.6,1.6,4.6,7.6]){const [x,z]=mundo(X,Z,h)(10.3,u);fijo(x,z,.35,4)}}
   {const h=Math.atan2(-.985,-.17),X=-718.6,Z=-391.5;pon(bomberos(),X,Z,h);muros(mundo(X,Z,h),[[-11,0],[11,0],[11,-13],[-11,-13]],alt(X,Z)+10)}
   {const X=-704.7,Z=108,h=Math.atan2(-.974,-.229),W=mundo(X,Z,h);const [x,z]=W(0,-38.5);pon(tribuna(72),x,z,h);muros(mundo(x,z,h),[[-36,-1],[36,-1],[36,-9.4],[-36,-9.4]],alt(x,z)+9);for(const [a,b] of [[-56,-40],[56,-40],[-56,40],[56,40]]){const [tx,tz]=W(a,b);pon(torreLuz(),tx,tz,Math.atan2(X-tx,Z-tz));fijo(tx,tz,.5,20)}}
