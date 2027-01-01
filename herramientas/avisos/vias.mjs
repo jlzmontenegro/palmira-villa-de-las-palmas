@@ -1,0 +1,5 @@
+// Puntos cada D metros sobre una vía: node vias.mjs "Carrera 28" D x0 x1 z0 z1
+import z from 'node:zlib';import fs from 'node:fs';
+const c=JSON.parse(z.gunzipSync(fs.readFileSync('datos/calles.json.gz')));const [n,D,x0,x1,z0,z1]=process.argv.slice(2).map((v,i)=>i?+v:v);const id=new Set(c.nombres.map((q,i)=>q===n?i:-1).filter(i=>i>=0));let P=[];for(const t of c.tramos)if(id.has(t[3])){const p=t[7];for(let i=2;i<p.length;i+=2){const a=[p[i-2]/10,p[i-1]/10],b=[p[i]/10,p[i+1]/10],L=Math.hypot(b[0]-a[0],b[1]-a[1]);for(let s=0;s<=L;s+=4)P.push([a[0]+(b[0]-a[0])*s/(L||1),a[1]+(b[1]-a[1])*s/(L||1)])}}
+P=P.filter(p=>!x0&&!x1||p[0]>=x0&&p[0]<=x1&&p[1]>=z0&&p[1]<=z1);const B=[1e9,-1e9,1e9,-1e9];for(const p of P){B[0]=Math.min(B[0],p[0]);B[1]=Math.max(B[1],p[0]);B[2]=Math.min(B[2],p[1]);B[3]=Math.max(B[3],p[1])}console.log(n,'n',P.length,'x',B[0]|0,B[1]|0,'z',B[2]|0,B[3]|0);
+if(D){const k=B[1]-B[0]>B[3]-B[2]?0:1;P.sort((a,b)=>a[k]-b[k]);let u=null;for(const p of P)if(!u||Math.hypot(p[0]-u[0],p[1]-u[1])>=D){u=p;console.log(p.map(v=>v.toFixed(0)).join(','),'lat='+(3.5276-p[1]/110600).toFixed(6)+'&lng='+(p[0]/111000-76.30026).toFixed(6))}}

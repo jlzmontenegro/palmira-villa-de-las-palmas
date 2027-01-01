@@ -1,7 +1,7 @@
 :root{--oro:#f2c230;--cana:#8fbf4d;--noche:#0d1512;--papel:#f4efe0;--fuente:"Barlow Semi Condensed","Bahnschrift","Roboto Condensed","Arial Narrow",system-ui,sans-serif;--afiche:"Anton","Impact","Haettenschweiler",var(--fuente);--muro:"Sedgwick Ave Display","Anton","Impact",var(--fuente)}
-*{box-sizing:border-box;-webkit-user-select:none;user-select:none}
+*{box-sizing:border-box;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
 [hidden]{display:none!important}
-html,body{margin:0;height:100%;overflow:hidden;background:var(--noche);color:var(--papel);font:500 16px/1.4 var(--fuente);touch-action:none;font-synthesis:none}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--noche);color:var(--papel);font:500 16px/1.4 var(--fuente);touch-action:none;overscroll-behavior:none;font-synthesis:none}
 #lienzo{position:fixed;inset:0;width:100%;height:100%;display:block}
 #hud{position:fixed;inset:0;pointer-events:none;text-shadow:0 1px 3px #000b,0 0 1px #000}
 .barra{height:7px;background:#0009;border-radius:4px;overflow:hidden}.barra i{display:block;height:100%;background:var(--cana);transform-origin:left;transition:transform .2s}.barra.d i{background:var(--oro)}
@@ -72,3 +72,4 @@ body.fono #mira{visibility:hidden}
 @media(max-width:1000px),(max-height:520px){#donde{bottom:auto;top:clamp(14px,3vh,30px);font-size:16px}}
 #ajustes label{min-width:0}#ajustes input,#ajustes select{max-width:100%;box-sizing:border-box}#ajustes #vco{grid-column:1/-1;margin:0}
 body.mando .foc{outline:3px solid #fff;outline-offset:2px}body.mando #capaMapa::after{content:'';position:absolute;left:50%;top:50%;width:30px;height:30px;margin:-15px;pointer-events:none;background:linear-gradient(#fff,#fff) 50%/2px 100% no-repeat,linear-gradient(#fff,#fff) 50%/100% 2px no-repeat;filter:drop-shadow(0 0 2px #000)}
+@media(pointer:coarse){#avc::after,#abreMas::after{content:'';position:absolute;inset:-9px}#avc::after{inset:-8px -14px}}
