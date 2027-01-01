@@ -163,3 +163,47 @@
 3.1 -73.2|Servicio de|Empleo|#f4f4f4 #c8202a #2a3a8a|1.8 1.5 1.5 6|panel 5 0
 25.38 -70.35|Gane|Servicios Palmira|#1f3a9a #f2c81a #ffffff|3.8 1 2.6 0|panel 1 0
 40.2 -68.4|Foto Extremo||#26282a #ffffff|4 .9 2.7 0|panel 3 0
+// Calle 31, de la carrera 18 a la 1, costado norte, fotos del 23 de septiembre de 2021
+1107.82 73.75|Las Originales|Colas y colitas cubanas|#e0207e #ffffff #f6d431|2.2 2 3.4 0|panel 6 0
+1113.78 77.55|Atendemos|todo tipo de eventos|#a81820 #ffffff #1a1a1a|1.6 1.1 2.5 2|panel 3 5
+1154.6 83.2|Restaurante||#3a3438 #e68ab4|3 .5 2.55 0|panel 2 0
+1183.3 87.3|Ferretería|Aperturas de casa y carro|#1f6fa8 #ffffff #f2d23a|2.6 .9 2.5 0|panel 5 0 llave
+1188.7 87.8|DROGUERÍA||#f4f4f2 #1a1a1a|.5 2 .7 -1.6|vertical 5
+1188.7 87.8|Inyectología||#f4f4f2 #1a1a1a|2.4 .4 2.55 .6|pintado 5
+1208.83 91.13|Tienda Grano de Oro||#2a3a94 #ffffff|4 .9 3 0|panel 6 0
+1208.83 91.13|||#c8202a #ffffff|5 .7 2.35 0|toldo 0
+1218.3 88.8|BARBERÍA||#c82030 #ffffff #2346a0|.4 1.7 .9 -2|vertical 5
+1385.8 114.1|Guadualito|Asadero restaurante|#7a1f1a #f4e6c8 #c83a2a|5 1.1 2.7 0|panel 3 2 carne esq=1
+// Carreras 12 a 8
+1654.5 146.6|Liceo Educativo Betfagé|Educación personalizada|#e8552f #ffffff #f4f4f2|4 1.9 3.3 0|panel 6 0
+1674.5 152.2|Pits|Repuestos|#1c1c1f #ffffff #c8202a|4.6 1.1 2.7 0|panel 1 1 moto
+1690.9 147.3|Iglesia|Cruzada Cristiana|#28306e #ffffff #8a94d0|2.8 .8 2.5 0|panel 5 0 cruz
+1736.6 157.5|||#17181b #e8e8e8|3 .5 2.6 0|panel 5 0
+1743.6 161|Almacén Militar|Bordados y artículos militares|#26282b #e8e4d8 #b8b4a4|3.4 1 4 0|panel 2 0
+1753.7 162.6|Bordados|Camibusos, toallas y gorras|#b0202c #ffffff #f2d6a0|4.4 1 3 0|panel 2 2 ropa
+1770.8 164.9|Rillette|Restaurante · Fusión solar|#b81c28 #ffffff #ffffff|5.4 1.3 2.7 0|panel 3 0
+1784.9 166.8|Sigilo||#e6e6e2 #1a1a1a|2.2 .9 3.1 0|panel 2 0
+1867.6 176.2|Barril|Licores mini market|#3a3d3a #b8cc3a #f0f0ea|3.6 .9 3 0|panel 0 0 botella
+1891.2 181.3|Restaurante|Heladería|#f0e6b4 #3a2c20 #c89a3a|2.2 2 3.1 0|panel 2 0 pollo
+1914.8 185.9|||#1a1a1c #ffffff|5 .6 3 0|panel 1 0 bici
+2315.6 250.6|Fruty Helados Emmanuel|Domicilios|#f6c8d4 #c82a78 #3f9440|3.6 1.2 3 -2.5|panel 3 0 fruta
+2315.6 250.6|Buñuelón||#f2d21a #3a2415|3.2 1 3 2.6|panel 3 0 pan
+// Costado sur
+1107.65 87.83|Droguería|Provida|#e89aa4 #ffffff #c8202a|3.4 .9 2.6 0|panel 6 0 cruz esq=1
+1112.72 88.58|A Todos Gracias|La Gran Alianza|#2f8a3f #ffffff #f2e23a|2.6 .9 2.6 .6|panel 3 0
+1112.72 88.58|MINUTOS||#2f8a3f #ffffff|.4 1.3 1 -2|vertical 5
+1163.5 96.13|Gnosis||#2346a0 #f2e02a|2.6 1 2.5 .5|panel 6 0
+1177.3 99.1|Punto Rosita|Panadería y pastelería|#e0521f #f6d431 #f6d431|2.6 .8 2.75 0|panel 6 0 pan
+1184.9 101.1|Punto Rosita|El sabor de siempre|#e0521f #f6d431 #f6d431|2.8 .8 2.75 0|panel 6 0 pan esq=-1
+1207.68 102.88|Drogas La Economía|Droguería · Super baratas|#f2f2f0 #5a2a86 #3f9440|6.5 1.3 2.8 0|panel 4 1 - esq=1
+1215.18 104.08|Carnes de Calidad|y confianza|#a01c24 #ffffff #1a1a1a|3.6 1 2.7 0|panel 3 2 carne
+1218.6 104.6|Miscelánea Colombina|Detalles para toda ocasión|#b4d232 #5a2a86 #5a2a86|3.2 1 2.6 0|panel 4 0
+1218.6 104.6|RECARGAS||#e8401f #1a1a1a|.4 1.7 .8 1.5|vertical 5
+1256.13 110.58|Ebanistería|y carpintería|#f0f0ec #3a2c24 #8a4a2a|2.8 .9 2.6 -1|panel 5 0 martillo
+1293.22 116.58|Barber||#c8202a #ffffff #2346a0|.9 2.4 .5 -1.2|vertical 3
+1317.05 119.1|Los Helados del Bodegón||#c02a86 #ffffff|6.4 .7 2.45 0|toldo 4
+1341.6 121.72|||#1f5a8a #ffffff|3 .6 2.4 0|toldo 0
+1354.1 123.1|||#2f8a4a #ffffff|2.4 .6 2.4 0|toldo 0
+1369.8 124.8|Ortodoncia||#dfe8ee #2a5a8a #c8202a|2.2 .8 2.6 0|panel 5 0
+1380.3 126.3|||#8ac83a #6a2a8a|3 .6 2.6 0|panel 3 0 fruta esq=-1
+1299.4 92.3|Zona Vital|Centro de salud integral|#5a3a9a #ffffff #e4e4ea|5 1.1 2.9 0|panel 3 2
