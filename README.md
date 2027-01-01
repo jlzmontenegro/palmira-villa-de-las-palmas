@@ -88,6 +88,8 @@ La partida se guarda en el navegador (`localStorage`). La historia, las bandas, 
 
 Detrás de vitrinas y ventanas hay cuartos simulados en el shader de fachadas (`src/materiales.js`): paredes, piso, techo, mostradores, mesas, cortinas y gente que se mueve, sin sumar geometría. La gente que se ve adentro es la misma de la calle: al arrancar se fotografían los personajes de pie y caminando y el shader usa esas imágenes (`src/dentro.js`). Son interiores inventados; solo la fachada y el aviso salen de fotos.
 
+La casa de la abuela (`src/abuela.js`, cuadros en `src/laminas.js`) tiene sala, comedor, cocina, patio de ropas, baño y dos alcobas, con paredes divisorias. La distribución y los cuadros son inventados.
+
 Los datos derivados de `datos/` conservan la licencia de su fuente (ODbL para OpenStreetMap, CC BY-SA 4.0 para el catastro). Personajes e historias son ficción. Los sonidos se sintetizan en el navegador, salvo las grabaciones de `datos/sonidos.bin`, recortadas y normalizadas para el juego:
 
 - Disparos: [Gunshot sounds](https://opengameart.org/content/gunshot-sounds), de Vincent Sevedge. La página los publica como CC0 y la nota del archivo como [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/); se da el crédito.
