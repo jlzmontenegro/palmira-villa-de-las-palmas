@@ -1,0 +1,11 @@
+// Se pega en la consola de Google Maps, con la ficha de un sitio abierta (https://www.google.com/maps/search/NOMBRE+Palmira?hl=es).
+// Solo para mirar: arma una hoja numerada con las fotos del sitio y abre cada una con su fecha. No descarga nada.
+//   await hoja_()    hoja de contacto con las fotos numeradas
+//   await ver_(12)   abre la foto 12 y devuelve "Fecha de la imagen: …" (máximo 5 seguidas por llamada)
+window.hoja_=async(v=8,co=7)=>{const d=t=>new Promise(r=>setTimeout(r,t));document.querySelector('button[jsaction*="heroHeaderImage"]')?.click();await d(5000);document.getElementById('hh_')?.remove();
+  const S=()=>[...document.querySelectorAll('a[data-photo-index]')];let c=S()[0];while(c&&!(c.scrollHeight>c.clientHeight+50&&/auto|scroll/.test(getComputedStyle(c).overflowY)))c=c.parentElement;const M=new Map();
+  for(let i=0;i<v;i++){for(const a of S()){const e=[a,...a.querySelectorAll('*')].find(x=>/url/.test(x.style?.backgroundImage||'')),u=e&&e.style.backgroundImage.match(/url\("?([^")]+)/)?.[1];if(u&&/^http/.test(u))M.set(+a.dataset.photoIndex,u)}if(c)c.scrollTop+=c.clientHeight*.9;await d(900)}
+  const h=document.createElement('div');h.id='hh_';h.style.cssText='position:fixed;inset:0;z-index:99999;background:#000;display:grid;gap:3px;grid-template-columns:repeat('+co+',1fr);overflow:hidden;align-content:start';
+  for(const [i,u] of [...M].sort((a,b)=>a[0]-b[0]).slice(0,co*6)){const q=document.createElement('div');q.style.cssText='height:130px;color:#ff0;font:bold 20px Arial;text-shadow:0 0 4px #000;background:center/cover url('+u.replace(/=w.*$/,'=w260-h200-k-no')+')';q.textContent=i;h.append(q)}document.body.append(h);return M.size};
+window.ver_=async i=>{document.getElementById('hh_')?.remove();const d=t=>new Promise(r=>setTimeout(r,t));let c=document.querySelector('a[data-photo-index]');while(c&&!(c.scrollHeight>c.clientHeight+50&&/auto|scroll/.test(getComputedStyle(c).overflowY)))c=c.parentElement;if(c)c.scrollTop=0;let a;
+  for(let k=0;k<14&&!(a=document.querySelector('a[data-photo-index="'+i+'"]'));k++){if(c)c.scrollTop+=c.clientHeight*.7;await d(500)}a?.click();await d(3500);return (document.body.innerText.match(/Fecha de la imagen: [a-z0-9 ]*/)||['sin fecha'])[0]};

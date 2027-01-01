@@ -1,0 +1,1 @@
+const {B}=await import('file:///'+process.cwd().replace(/\\/g,'/')+'/herramientas/avisos/edif.mjs');for(const id of process.argv.slice(2)){const b=B.find(q=>q.id==id);console.log('#'+id,b.P.map(p=>p.map(v=>v.toFixed(1)).join(',')).join(' '))}
