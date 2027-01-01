@@ -9,7 +9,7 @@ import {banderas,COL,VALLE,PALMIRA} from './banderas.js';
 const {hypot,sin,cos,PI,abs,max,min,round,floor}=Math,X0=2.7,Z0=-9.6,A=.157,c_=cos(A),s_=sin(A);
 // Del plano del parque (u hacia la carrera 29, v hacia la calle 30) al mundo
 export const W=(u,v)=>[X0+u*c_-v*s_,Z0+u*s_+v*c_];
-const hz=n=>{const s=sin(n*127.1+11.7)*43758.5453;return s-floor(s)};
+export const hz=n=>{const s=sin(n*127.1+11.7)*43758.5453;return s-floor(s)};
 const AZ=[.20,.27,.34],TP=[.44,.47,.49],CO=[.43,.42,.40],CR=[.60,.56,.47],FU=[.05,.27,.46],NE=[.022,.022,.024],BL=[.74,.74,.72],BZ=[.045,.040,.034];
 // Jardineras, con el sentido del reloj visto desde arriba
 export const JARD=[
@@ -38,16 +38,16 @@ export function sitioParque(M){const Z=M.zonas.find(z=>z.n==='Parque Bolívar');
   CAJA.forEach(([u,v],i)=>pon(u,v,i%4===1?2:1,i%4===1?1.15:1+hz(i)*.2));CUNA.forEach((v,i)=>pon(41,v,2,.85+hz(i+50)*.15));
   for(const [u,v,a] of LAMP){const [x,z]=W(u,v);M.postes.push({x,z,a:a-A,prev:-1,bl:1})}}
 // Luminaria blanca de brazo curvo; el bombillo cae donde lo espera la luz de la calle
-export function luminaria(){const g=new G(),W_=[.66,.66,.64],tira=(P,a)=>{for(let i=1;i<P.length;i++)g.cil(P[i-1],P[i],a-i*.008,a-.008-i*.008,8,W_,0,false)};g.cil([0,-.1,0],[0,.1,0],.24,.22,12,W_,0);g.cil([0,.1,0],[0,2.6,0],.115,.10,10,W_,0,false);tira([[0,2.5,0],[0,4.4,.34],[0,6.2,.80],[0,7.3,1.18],[0,7.84,1.52]],.092);tira([[0,2.5,0],[0,4.2,-.26],[0,5.7,-.62],[0,6.5,-.98],[0,6.72,-1.25]],.084);for(const [y,z] of [[7.76,1.76],[6.66,-1.56]])g.caja(0,y,z,.30,.12,.66,[.075,.08,.085]);return g.geo()}
+export function luminaria(W_=[.66,.66,.64]){const g=new G(),tira=(P,a)=>{for(let i=1;i<P.length;i++)g.cil(P[i-1],P[i],a-i*.008,a-.008-i*.008,8,W_,0,false)};g.cil([0,-.1,0],[0,.1,0],.24,.22,12,W_,0);g.cil([0,.1,0],[0,2.6,0],.115,.10,10,W_,0,false);tira([[0,2.5,0],[0,4.4,.34],[0,6.2,.80],[0,7.3,1.18],[0,7.84,1.52]],.092);tira([[0,2.5,0],[0,4.2,-.26],[0,5.7,-.62],[0,6.5,-.98],[0,6.72,-1.25]],.084);for(const [y,z] of [[7.76,1.76],[6.66,-1.56]])g.caja(0,y,z,.30,.12,.66,[.075,.08,.085]);return g.geo()}
 // Las matas se anotan y al final se siembran todas juntas con hojas recortadas
-const LM=[];const mata=(g,x,y,z,r,h,c,k)=>LM.push({g,x,y,z,r,h,c,k});
+const LM=[];export const mata=(g,x,y,z,r,h,c,k)=>LM.push({g,x,y,z,r,h,c,k});
 function follaje(){const p=[],n=[],c=[],uv=[],ix=[],N=17,v=new T.Vector3(),e=new T.Vector3(),U_=new T.Vector3(),V_=new T.Vector3();for(let i=0;i<N;i++){const y=(i+.5)/N,a=i*2.39996,q=Math.sqrt(1-y*y*.9),k=.66+hz(i+3)*.2,P=[cos(a)*q*k,.16+y*.66,sin(a)*q*k],S=.40+hz(i+40)*.14;v.set(P[0]+(hz(i+9)-.5)*.9,.35+y+(hz(i+19)-.5)*.5,P[2]+(hz(i+29)-.5)*.9).normalize();e.set(hz(i+60)-.5,hz(i+70)-.5,hz(i+80)-.5).normalize();U_.crossVectors(e,v).normalize();V_.crossVectors(v,U_);const so=.42+.62*y+hz(i+90)*.14,b0=p.length/3,m=hypot(P[0]*.8,1,P[2]*.8);
     for(const [u,w,s,t] of [[-1,-1,.01,.01],[1,-1,.49,.01],[1,1,.49,.99],[-1,1,.01,.99]]){p.push(P[0]+(U_.x*u+V_.x*w)*S,max(.02,P[1]+(U_.y*u+V_.y*w)*S),P[2]+(U_.z*u+V_.z*w)*S);n.push(P[0]*.8/m,1/m,P[2]*.8/m);c.push(so,so,so);uv.push(s,t)}ix.push(b0,b0+1,b0+2,b0,b0+2,b0+3)}
   const g=new T.BufferGeometry();for(const [k,d,l] of [['position',p,3],['normal',n,3],['color',c,3],['uv',uv,2]])g.setAttribute(k,new T.Float32BufferAttribute(d,l));g.setIndex(ix);return g}
-function siembraMatas(esc){const im=new T.InstancedMesh(follaje(),MAT.hoja,LM.length),a=new T.Object3D(),v=new T.Vector3(),C=new T.Color();LM.forEach((o,i)=>{const m=o.g.me;v.set(o.x,o.y,o.z).applyAxisAngle(a.up,m.rotation.y).add(m.position);a.position.copy(v);a.rotation.y=hz(o.k)*6.28;a.scale.set(o.r*1.12,o.h*1.05,o.r*1.12);a.updateMatrix();im.setMatrixAt(i,a.matrix);const s=1.9*(.85+hz(o.k+5)*.3);im.setColorAt(i,C.setRGB(o.c[0]*s,o.c[1]*s,o.c[2]*s))});LM.length=0;im.computeBoundingSphere();im.receiveShadow=true;esc.add(im);return im}
+export function siembraMatas(esc){const im=new T.InstancedMesh(follaje(),MAT.hoja,LM.length),a=new T.Object3D(),v=new T.Vector3(),C=new T.Color();LM.forEach((o,i)=>{const m=o.g.me;v.set(o.x,o.y,o.z).applyAxisAngle(a.up,m.rotation.y).add(m.position);a.position.copy(v);a.rotation.y=hz(o.k)*6.28;a.scale.set(o.r*1.12,o.h*1.05,o.r*1.12);a.updateMatrix();im.setMatrixAt(i,a.matrix);const s=1.9*(.85+hz(o.k+5)*.3);im.setColorAt(i,C.setRGB(o.c[0]*s,o.c[1]*s,o.c[2]*s))});LM.length=0;im.computeBoundingSphere();im.receiveShadow=true;esc.add(im);return im}
 const VE=[[.055,.13,.022],[.09,.17,.03],[.15,.20,.035],[.20,.20,.03],[.20,.05,.03],[.07,.15,.045]];
 // Muro con grueso hacia adentro: a→b con la cara exterior a la izquierda del jardín
-function muro(g,a,b,w,y0,y1,c,t){const L=hypot(b[0]-a[0],b[1]-a[1]),nx=(b[1]-a[1])/L,nz=-(b[0]-a[0])/L,i=q=>[q[0]-nx*w,q[1]-nz*w],p=(q,y)=>[q[0],y,q[1]],A_=i(a),B=i(b);
+export function muro(g,a,b,w,y0,y1,c,t){const L=hypot(b[0]-a[0],b[1]-a[1]),nx=(b[1]-a[1])/L,nz=-(b[0]-a[0])/L,i=q=>[q[0]-nx*w,q[1]-nz*w],p=(q,y)=>[q[0],y,q[1]],A_=i(a),B=i(b);
   const m=max(1,round(L/1.5)),en=(k,y)=>[a[0]+(b[0]-a[0])*k/m,y,a[1]+(b[1]-a[1])*k/m];for(let k=0;k<m;k++){const s=.92+hz(k+L*3)*.14;g.cuad(en(k+1,y0),en(k,y0),en(k,y1),en(k+1,y1),c.map(v=>v*s),2)}
   g.cuad(p(A_,y0),p(B,y0),p(B,y1),p(A_,y1),c,2);g.cuad(p(a,y1),p(A_,y1),p(B,y1),p(b,y1),t||c,2);g.cuad(p(a,y0),p(A_,y0),p(A_,y1),p(a,y1),c,2);g.cuad(p(B,y0),p(b,y0),p(b,y1),p(B,y1),c,2)}
 function bolivar(){const b=new G(),BR=BZ,y=-1.72,P=(x,Y,z)=>[x,Y+y,z],c=v=>v+y;
@@ -55,7 +55,7 @@ function bolivar(){const b=new G(),BR=BZ,y=-1.72,P=(x,Y,z)=>[x,Y+y,z],c=v=>v+y;
   for(const [Y,h] of [[1.95,.42],[1.38,.46]]){const d=.95-(Y-.12)*.1423+.03;b.caja(0,Y,d,.62,h,.05,[.03,.027,.022],0)}
   b.cil(P(-.16,4.6,0),P(-.13,5.7,0),.13,.15,8,BR);b.cil(P(.16,4.6,.1),P(.13,5.7,0),.13,.15,8,BR);b.loft([[-.2,.26,c(5.6),c(6.6),.85,0],[0,.32,c(5.55),c(6.7),.85,0],[.2,.24,c(5.6),c(6.6),.85,0]],BR);b.cil(P(0,6.65,0),P(0,7.1,.02),.15,.14,10,BR);b.cil(P(.3,6.45,0),P(.62,6.0,.35),.09,.07,6,BR);b.cil(P(-.3,6.45,0),P(-.45,5.8,.1),.09,.07,6,BR);b.loft([[-.42,.34,c(4.75),c(6.5),.7,0],[-.24,.36,c(4.7),c(6.6),.7,0]],BR);b.cil(P(.62,6,.35),P(.62,5.1,.5),.02,.02,4,BR);return b}
 // PALMIRA en letras gruesas de colores, con un corazón al comienzo
-function letras(){const g=new G(),f=(p,h)=>{const s=new T.Shape(p.map(q=>new T.Vector2(...q)));if(h)s.holes.push(new T.Path(h.map(q=>new T.Vector2(...q))));return s},arco=(cx,cy,rx,ry,a,b,n=8)=>Array.from({length:n+1},(_,i)=>[cx+cos(a+(b-a)*i/n)*rx,cy+sin(a+(b-a)*i/n)*ry]);
+export function letras(CO_,base=NE){const g=new G(),f=(p,h)=>{const s=new T.Shape(p.map(q=>new T.Vector2(...q)));if(h)s.holes.push(new T.Path(h.map(q=>new T.Vector2(...q))));return s},arco=(cx,cy,rx,ry,a,b,n=8)=>Array.from({length:n+1},(_,i)=>[cx+cos(a+(b-a)*i/n)*rx,cy+sin(a+(b-a)*i/n)*ry]);
   const L={P:()=>f([[0,0],[.38,0],[.38,.55],[.62,.55],...arco(.62,1.12,.58,.57,-PI/2,PI/2).slice(1),[0,1.69]],[[.38,.90],[.38,1.34],...arco(.60,1.12,.24,.22,PI/2,-PI/2)]),
     A:()=>f([[0,0],[.40,0],[.50,.36],[.92,.36],[1.02,0],[1.42,0],[.94,1.69],[.48,1.69]],[[.59,.68],[.71,1.16],[.83,.68]]),L:()=>f([[0,0],[1.08,0],[1.08,.38],[.40,.38],[.40,1.69],[0,1.69]]),
     M:()=>f([[0,0],[.36,0],[.36,.98],[.72,.42],[1.08,.98],[1.08,0],[1.44,0],[1.44,1.69],[1.08,1.69],[.72,1.06],[.36,1.69],[0,1.69]]),I:()=>f([[0,0],[.56,0],[.56,1.69],[0,1.69]]),
@@ -64,8 +64,8 @@ function letras(){const g=new G(),f=(p,h)=>{const s=new T.Shape(p.map(q=>new T.V
     const F=s.getPoints(4),H=(s.holes[0]?.getPoints(4)||[]),en=(X,Y)=>{const I=P=>{let r=false;for(let i=0,j=P.length-1;i<P.length;j=i++)if((P[i].y>Y)!==(P[j].y>Y)&&X<(P[j].x-P[i].x)*(Y-P[i].y)/(P[j].y-P[i].y)+P[i].x)r=!r;return r};return I(F)&&!I(H)};
     // grecas y rombos pintados, solo donde hay letra
     for(let Y=.09;Y<1.68;Y+=.17)for(let X=.08;X<1.42;X+=.17){const r=Y<.2||Y>1.5?.062:.042;if([[0,0],[r,0],[-r,0],[0,r],[0,-r]].every(d=>en(X+d[0]*1.15,Y+d[1]*1.15)))for(const S of [1,-1]){const z=S*.178,a=[x+X-r,.22+Y,z],b=[x+X,.22+Y-r,z],d=[x+X+r,.22+Y,z],e_=[x+X,.22+Y+r,z];S>0?g.cuad(a,b,d,e_,c2,0):g.cuad(d,b,a,e_,c2,0)}}};
-  g.caja(5.15,.08,0,12.3,.22,.8,NE,0);let x=.35;const co=Array.from({length:24},(_,i)=>{const t=i/24*6.283;return [.62+.040*16*sin(t)**3,.80+.046*(13*cos(t)-5*cos(2*t)-2*cos(3*t)-cos(4*t))]});mete(f(co),-.75,[.55,.02,.03],[.72,.60,.55]);x=.95;
-  for(const [l,c,d,w] of [['P',[.40,.52,.03],[.50,.05,.03],1.34],['A',[.62,.12,.02],[.70,.46,.03],1.52],['L',[.02,.24,.52],[.10,.46,.62],1.22],['M',[.50,.56,.04],[.50,.05,.03],1.58],['I',[.04,.30,.07],[.60,.58,.04],.72],['R',[.66,.17,.02],[.70,.50,.03],1.36],['A',[.02,.06,.28],[.10,.42,.62],1.45]]){mete(L[l](),x,c,d);x+=w}return g}
+  g.caja(5.15,.08,0,12.3,.22,.8,base,0);let x=.35;const co=Array.from({length:24},(_,i)=>{const t=i/24*6.283;return [.62+.040*16*sin(t)**3,.80+.046*(13*cos(t)-5*cos(2*t)-2*cos(3*t)-cos(4*t))]});mete(f(co),-.75,[.55,.02,.03],[.72,.60,.55]);x=.95;
+  for(const [l,c,d,w] of CO_||[['P',[.40,.52,.03],[.50,.05,.03],1.34],['A',[.62,.12,.02],[.70,.46,.03],1.52],['L',[.02,.24,.52],[.10,.46,.62],1.22],['M',[.50,.56,.04],[.50,.05,.03],1.58],['I',[.04,.30,.07],[.60,.58,.04],.72],['R',[.66,.17,.02],[.70,.50,.03],1.36],['A',[.02,.06,.28],[.10,.42,.62],1.45]]){mete(L[l](),x,c,d);x+=w}return g}
 export function parque(g){const mat=g.mun.mon.mat,g3=[],malla=(o,u,v,y,so=1,h=0)=>{const [x,z]=W(u,v),m=new T.Mesh(o.geo(),mat);m.position.set(x,y??alt(x,z),z);m.rotation.y=h-A;m.castShadow=!!so;m.receiveShadow=true;g.esc.add(m);o.me=m;return m},tope=(P,h,ve=0)=>P.forEach((p,i)=>{const a=W(...p),b=W(...P[(i+1)%P.length]);muroExtra(...a,...b,alt(...a)+h,ve)});
   // jardineras: muro azul grisáceo, césped, seto y matas
   const REJ=[],BAR=[],cp=[],cn=[],cm=[],ci=[];JARD.forEach((P,J)=>{const cu=P.reduce((s,p)=>s+p[0],0)/P.length,cv=P.reduce((s,p)=>s+p[1],0)/P.length,o=new G(),q=P.map(p=>[p[0]-cu,p[1]-cv]),y=alt(...W(cu,cv)),n=P.length,baja=J===3;

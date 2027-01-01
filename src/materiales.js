@@ -1,5 +1,7 @@
 // Texturas PBR generadas por código y materiales de la ciudad.
 import * as T from 'three';
+import {ANDEN,RUTAS} from './factoria-trazo.js';
+const fv=q=>{const f=v=>(+v).toFixed(2);return `vec2(${f(q[0])},${f(q[1])}),vec2(${f(q[2])},${f(q[3])}),${f(q[4])}`};
 import {CIELO} from './cielo.js';
 import {atlasGraf,atlasMural} from './murales.js';
 export const NL=10;
@@ -175,7 +177,7 @@ export function materiales(sueloTex,box){
     color:`{vec2 p=vPW.xz;vec4 rn=texture2D(uRuido,p*.017);vec4 t=tx2(tCon,p*.33);vec3 c=mix(vec3(.345,.335,.315),vec3(.42,.395,.36),rn.r);vec2 pl=vec2(vM.x*vM.z,vM.y);float le=smoothstep(.10,.02,fwidth(vM.y));if(vI.x<.5){if(rn.a>.60){vec2 q=abs(fract(pl/.33)-.5);float da=mod(floor(pl.x/.33)+floor(pl.y/.33),2.);c=mix(vec3(.36,.15,.10),vec3(.33,.31,.29),da*step(.70,rn.a));c=mix(c,vec3(.50,.47,.42),smoothstep(.455,.48,max(q.x,q.y))*le*.8);}else{float q=abs(fract(pl.y/1.4)-.5);c*=1.-.35*smoothstep(.488,.495,q)*le;}}vec3 sp;{float k=mod(floor((vI.x<.5?vM.y:vM.z)/1.15),3.);sp=k<.5?vec3(.42,.09,.07):k<1.5?vec3(.62,.47,.10):vec3(.62,.60,.55);}bool pt=vI.y>.5;if(vI.x>.5&&vI.x<1.5){c=vec3(.42,.41,.385);if(vM.y<.5&&!pt)c*=.8;if(pt)c=sp;}else if(pt&&vI.x<.5&&vM.x*vM.z>vM.z-.17)c=sp;diffuseColor.rgb=c*(.42+t.b*.72);gNt=pn(t,.45);}`,
     rug:`roughnessFactor=.88;`+MOJ,nor:`if(vI.x<.5||vI.x>1.5){vec3 nw=normalize(vec3(gNt.x,gNt.z*1.6,gNt.y));normal=normalize((viewMatrix*vec4(nw,0.)).xyz);}`,sal:SALM});
   // Zonas: césped, canchas, parqueaderos
-  MAT.zona=parche(std({polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-1}),{id:'zona',u:{tPas:{value:TX.pas},tCon:{value:TX.con},tAsf:{value:TX.asf}},...sueloV,cabF:`varying vec4 vM;varying vec4 vI;uniform sampler2D tPas,tCon,tAsf;float gCh=0.,gLiso=.3;vec3 gNt;float ln(float d,float w){return 1.-smoothstep(w,w+fwidth(d)+.01,abs(d));}
+  MAT.zona=parche(std({polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-1}),{id:'zona',u:{tPas:{value:TX.pas},tCon:{value:TX.con},tAsf:{value:TX.asf}},...sueloV,cabF:`varying vec4 vM;varying vec4 vI;uniform sampler2D tPas,tCon,tAsf;float gCh=0.,gLiso=.3;vec3 gNt;float sgm(vec2 p,vec2 a,vec2 b,float r){vec2 e=b-a,q=p-a;return length(q-e*clamp(dot(q,e)/dot(e,e),0.,1.))-r;}float ln(float d,float w){return 1.-smoothstep(w,w+fwidth(d)+.01,abs(d));}
       float rec(vec2 p,vec2 a,vec2 b,float w){vec2 q=step(a-w,p)*step(p,b+w);return max(max(ln(p.x-a.x,w),ln(p.x-b.x,w)),max(ln(p.y-a.y,w),ln(p.y-b.y,w)))*q.x*q.y;}`,
     color:`{float k=vI.x;vec2 p=vPW.xz;vec4 t=texture2D(tPas,p*.3),rn=texture2D(uRuido,p*.012),r2=texture2D(uRuido,p*.06);vec2 q=vM.xy,S=vM.zw;vec3 ver=mix(vec3(.115,.20,.045),vec3(.24,.28,.09),rn.r*.9);vec3 c=ver*(.35+t.b*1.1);c=mix(c,vec3(.36,.26,.17)*(.5+t.b*.7),smoothstep(.60,.72,r2.a)*.7);
       if(k<.5){float cm=min(S.x,S.y);if(cm>14.){float d=abs(q.y-S.y*.5+sin(q.x*.09)*S.y*.12),d2=abs(q.x-S.x*.5+sin(q.y*.11)*S.x*.1);float a=1.-smoothstep(1.1,1.35,min(d,d2));float pl=1.-smoothstep(cm*.13,cm*.13+.2,length(q-S*.5));a=max(a,pl);vec4 u=texture2D(tCon,p*.4);c=mix(c,vec3(.56,.44,.36)*(.42+u.b*.7),a);}}
@@ -184,10 +186,16 @@ export function materiales(sueloTex,box){
       else if(k<5.5){vec4 u=texture2D(tAsf,p*.2);c=(vI.y>1.5?vec3(.50,.20,.12):vec3(.17,.33,.30))*(.6+u.b*.6);float m=1.,w=.05;float l=rec(q,vec2(m),S-m,w);l=max(l,ln(q.x-S.x*.5,w)*step(m,q.y)*step(q.y,S.y-m));l=max(l,ln(length(q-S*.5)-min(S.x,S.y)*.12,w));if(vI.y>.5&&vI.y<1.5){float ex=min(q.x,S.x-q.x);l=max(l,ln(length(vec2(ex-m,q.y-S.y*.5))-S.y*.38,w));l=max(l,rec(vec2(ex,q.y),vec2(m,S.y*.5-1.8),vec2(m+4.6,S.y*.5+1.8),w));}c=mix(c,vec3(.85),l*.9);}
       else if(k<6.5){vec4 u=texture2D(tAsf,p*.23);c=vec3(.21)*(.45+u.b);float fi=mod(q.y,16.);float l=ln(fract(q.x/2.5)*2.5-1.25,.05)*step(fi,5.)*step(1.,q.x);l=max(l,ln(fract(q.x/2.5)*2.5-1.25,.05)*step(11.,fi));c=mix(c,vec3(.78),l*.85);gLiso=1.;}
       else if(k<7.5){vec4 u=texture2D(tCon,p*.35);c=vec3(.40,.30,.245)*(.42+u.b*.75);}
+      else if(k>8.5){/* La Factoría: losas grandes y fajas claras en senderos y plazoletas, andén rosado de la 28 y pasto ralo bajo los árboles */
+        float a=1e3,d=1e3;${ANDEN.map(q=>`a=min(a,sgm(p,${fv(q)}));`).join('')}${RUTAS.map(q=>`d=min(d,sgm(p,${fv(q)}));`).join('')}
+        c=mix(c*.80,vec3(.20,.145,.095)*(.55+t.b*.7),smoothstep(.40,.66,r2.a*.6+rn.g*.4)*.75);float m=min(a,d),pi=smoothstep(.02,-.02,m);
+        if(m<.05){vec2 h=mat2(.9899,-.1415,.1415,.9899)*p;float cf=texture2D(tCon,p*.12).b,an=step(a,d);vec2 lo=an>.5?h/.40:h/1.2;vec2 fj=abs(fract(h/6.)-.5);float ju=step(.025,fract(lo.x))*step(.025,fract(lo.y));vec3 e=mix(vec3(.255,.245,.225),vec3(.335,.32,.29),texture2D(tCon,p*.9).b)*(.86+.24*h21(floor(lo)));e=mix(e,vec3(.43,.415,.38),step(.47,max(fj.x,fj.y))*.75);
+          if(an>.5){float b=mod(floor(h.y/1.6),3.);e=(b<.5?vec3(.30,.175,.15):vec3(.27,.235,.22))*(.88+.22*h21(floor(lo)));e=mix(e,vec3(.52,.38,.05),step(abs(p.x-200.8+(p.y+240.)*(p.y<-240.?.1429:.157)-.7),.2)*.85);}
+          e=mix(e*mix(.72,1.,ju),vec3(.40,.39,.36),step(-.16,m)*(1.-an));c=mix(c,e*(.70+.45*cf)*(.88+.25*rn.r),pi);gLiso=mix(gLiso,.8,pi);}}
       else{/* Parque Bolívar: agregado gris con fajas de ladrillo por dentro; fajas rosa y gris en el andén ancho */vec2 h=p-vec2(2.7,-9.6),o=vec2(h.x*.9877+h.y*.15636,h.y*.9877-h.x*.15636);float cf=texture2D(tCon,p*.12).b,en=step(-36.2,o.x)*step(o.x,36.2)*step(-38.6,o.y)*step(o.y,38.4);vec2 ce=o/2.8,f2=abs(fract(ce)-.5);float fa=step(.40,max(f2.x,f2.y));vec2 lo=o/.40;float ju=step(.03,fract(lo.x))*step(.03,fract(lo.y));vec3 a=mix(vec3(.118,.118,.115),vec3(.185,.184,.178),texture2D(tCon,p*1.6).b)*(.86+.24*h21(floor(ce)));vec3 b=vec3(.175,.088,.070)*(.82+.3*h21(floor(o/vec2(.2,.1))));c=mix(a,b,fa)*mix(.8,1.,ju);
         if(en<.5){float t2=max(abs(o.x)-36.,abs(o.y)-38.4),s2=mod(floor(t2/1.2),3.);vec3 e=s2<.5?vec3(.215,.155,.138):s2<1.5?vec3(.180,.178,.172):vec3(.235,.226,.21);e*=.9+.2*h21(floor(o/.40));vec2 gr=abs(fract(o/3.6)-.5);e=mix(e,vec3(.31,.30,.285),step(.478,max(gr.x,gr.y))*.8);e=mix(e,vec3(.52,.38,.05),step(4.9,t2)*step(t2,5.3)*.85);c=e*mix(.78,1.,ju);}
         c*=(.72+.42*cf)*(.88+.25*rn.r);gLiso=.8;}
-      diffuseColor.rgb=c;gNt=k>7.5?vec3(0.,0.,1.):pn(t,.6);}`,rug:`roughnessFactor=.95;`+MOJ,nor:`{vec3 nw=normalize(vec3(gNt.x,gNt.z*2.,gNt.y));normal=normalize((viewMatrix*vec4(nw,0.)).xyz);}`});
+      diffuseColor.rgb=c;gNt=k>7.5&&k<8.5?vec3(0.,0.,1.):pn(t,.6);}`,rug:`roughnessFactor=.95;`+MOJ,nor:`{vec3 nw=normalize(vec3(gNt.x,gNt.z*2.,gNt.y));normal=normalize((viewMatrix*vec4(nw,0.)).xyz);}`});
   // Terreno base con máscara de uso del suelo
   MAT.terreno=parche(std({}),{id:'terreno',u:{tS:{value:sueloTex},tPas:{value:TX.pas},uBox:{value:new T.Vector4(box.x0,box.z0,box.x1-box.x0,box.z1-box.z0)}},cabF:`uniform sampler2D tS,tPas;uniform vec4 uBox;float gCh=0.,gLiso=.3;vec3 gNt;`,
     color:`{vec2 p=vPW.xz;vec4 rn=texture2D(uRuido,p*.02),rg=texture2D(uRuido,p*.0021);vec2 q=(p-uBox.xy+(rn.rg-.5)*14.)/uBox.zw;vec4 m=texture2D(tS,q);vec4 t=texture2D(tPas,p*.25);
@@ -206,7 +214,7 @@ export function materiales(sueloTex,box){
     sal:`{vec3 V=normalize(cameraPosition-vPW),n=onda(vPW.xz);float F=.02+.98*pow(1.-clamp(dot(V,n),0.,1.),5.);if(uReflOn>.5)outgoingLight=mix(diffuseColor.rgb*max(outgoingLight.g,.0)/max(diffuseColor.g,.01)*1.,reflejo(vPW,n.xz*.08),clamp(F,0.,.95));}`});
   // Vegetación con viento
   const VI=`{float k=max(position.y,0.);vec3 b=vec3(instanceMatrix[3]);float w=sin(uT*1.6+b.x*.35+b.z*.27)+.5*sin(uT*3.7+b.x+position.x*2.);transformed.x+=w*.012*k*(1.+uLlu*2.);transformed.z+=w*.008*k*(1.+uLlu*2.);}`;
-  MAT.hoja=parche(std({vertexColors:true,side:T.DoubleSide,roughness:.8}),{id:'hoja',cabV:`uniform float uT,uLlu;`,v:VI,emi:`{float b=pow(max(dot(normalize(vPW-cameraPosition),uSol),0.),3.);totalEmissiveRadiance+=diffuseColor.rgb*vec3(.9,1.,.3)*b*.5*(1.-uNoche);}`});
+  /* mate: las hojas se enciman mucho y el brillo no se les nota */MAT.hoja=parche(new T.MeshLambertMaterial({vertexColors:true,side:T.DoubleSide}),{id:'hoja',cabV:`uniform float uT,uLlu;`,v:VI,emi:`{float b=pow(max(dot(normalize(vPW-cameraPosition),uSol),0.),3.);totalEmissiveRadiance+=diffuseColor.rgb*vec3(.9,1.,.3)*b*.5*(1.-uNoche);}`});
   MAT.obj=parche(std({vertexColors:true,roughness:.8}),{id:'obj'});
   MAT.objDin=parche(std({vertexColors:true,roughness:.7}),{id:'objd',din:1});
   return MAT}
